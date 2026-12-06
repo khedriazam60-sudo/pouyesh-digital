@@ -135,12 +135,14 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    const form=e.currentTarget,btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='در حال ثبت...';
    const opt=document.getElementById('orderFormat').selectedOptions[0];
    const payload={customer_name:document.getElementById('buyerName').value.trim(),phone:document.getElementById('buyerPhone').value.trim(),email:document.getElementById('buyerEmail').value.trim()||null,product_id:document.getElementById('orderProductId').value,product_title:document.getElementById('orderProductTitle').value,format:opt.value,amount_toman:Number(opt.dataset.price),payment_status:'pending'};
-   const {data,error}=await sb.from('pouyesh_orders').insert(payload).select('order_number').single();
+   const orderNumber='POU-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
+   payload.order_number=orderNumber;
+   const {error}=await sb.from('pouyesh_orders').insert(payload);
    const result=document.getElementById('orderResult');
    if(error){result.textContent='ثبت سفارش انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}
    else{
-     result.innerHTML='<strong>سفارش شما ثبت شد.</strong><br>شماره سفارش: '+esc(data.order_number)+'<br>برای هماهنگی پرداخت و ارسال رسید، از طریق واتساپ پیام دهید.';
-     const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+data.order_number+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان.');
+     result.innerHTML='<strong>سفارش شما ثبت شد.</strong><br>شماره سفارش: '+esc(orderNumber)+'<br>برای هماهنگی پرداخت و ارسال رسید، از طریق واتساپ پیام دهید.';
+     const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان.');
      result.innerHTML+='<br><a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال اطلاعات سفارش در واتساپ</a>';
    }
    btn.disabled=false;btn.textContent='ثبت سفارش';
