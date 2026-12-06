@@ -30,6 +30,10 @@ section{padding:68px 0}.section-head{text-align:center;margin-bottom:32px}.secti
 .edu-panel{background:#fff;border:1px solid #e4edf3;border-radius:22px;padding:26px}.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.edu-card{padding:19px;border-radius:16px;background:#f5f9fc}.edu-card .edu-ico{font-size:25px}.edu-card h3{margin:7px 0 4px;color:var(--navy);font-size:1.02rem}.edu-card p{margin:0;color:var(--muted);font-size:.89rem}.edu-callout{margin-top:18px;padding:13px 15px;border-right:3px solid var(--gold);background:#fff8e9;border-radius:8px;color:#526779;font-size:.88rem}
 @media(max-width:700px){.edu-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.edu-grid{grid-template-columns:1fr}}
 
+
+.order-section{background:#edf5f8}.order-panel{background:#fff;border:1px solid #e1ebf1;border-radius:22px;padding:26px;max-width:850px;margin:auto}.order-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.order-field{display:flex;flex-direction:column;gap:6px}.order-field.full{grid-column:1/-1}.order-field label{font-weight:700;color:var(--navy);font-size:.92rem}.order-field input,.order-field select,.order-field textarea{font:inherit;border:1px solid #d8e4ec;border-radius:11px;padding:11px 13px;background:#fbfdff;color:var(--ink);width:100%}.order-field textarea{min-height:100px;resize:vertical}.order-help{font-size:.85rem;color:var(--muted);margin:12px 0 0}.order-form button{border:0;cursor:pointer;font:inherit}.order-success{display:none;margin-top:12px;padding:12px;background:#e8f7f1;color:#17634f;border-radius:10px;font-size:.9rem}
+@media(max-width:600px){.order-form{grid-template-columns:1fr}.order-field.full{grid-column:auto}.order-panel{padding:18px}}
+
 @media(max-width:760px){.links{display:none}.hero-grid,.highlight-box,.contact-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{max-width:420px;margin:auto}.grid{grid-template-columns:1fr 1fr}.ticks{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.nav>.btn{padding:8px 12px;font-size:.82rem}.brand{font-size:1rem}}
 </style></head>
 <body>
@@ -71,6 +75,28 @@ section{padding:68px 0}.section-head{text-align:center;margin-bottom:32px}.secti
 <article class="edu-card"><div class="edu-ico">📤</div><h3>اسکن و بارگذاری مدارک</h3><p>آماده‌سازی تصویر مدارک و بارگذاری در سامانه‌های موردنیاز.</p></article>
 </div><div class="edu-callout">در خدماتی مانند انتخاب رشته، اطلاعات و اولویت‌های نهایی باید توسط متقاضی بررسی و تأیید شود.</div><div class="proc-actions"><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C%D8%8C%20%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C%DB%8C%20%D9%88%20%D8%AA%D8%A7%DB%8C%D9%BE%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.">درخواست خدمات در واتساپ</a><a class="btn secondary" href="tel:09179143002">تماس تلفنی</a></div></div></div></section>
 
+
+<section class="order-section" id="order"><div class="wrap"><div class="section-head"><span>ثبت درخواست</span><h2>سفارش خدمات به‌صورت آنلاین</h2><p>فرم زیر را تکمیل کنید تا درخواست شما از طریق واتساپ برای پویش ارسال شود.</p></div><div class="order-panel"><form class="order-form" id="orderForm">
+<div class="order-field"><label for="custName">نام و نام خانوادگی</label><input id="custName" name="name" required placeholder="نام شما"></div>
+<div class="order-field"><label for="custPhone">شماره تماس</label><input id="custPhone" name="phone" required inputmode="tel" placeholder="شماره همراه"></div>
+<div class="order-field full"><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب کنید</option><option>ستاد ایران و مناقصات و مزایدات</option><option>مالیات و تأمین اجتماعی</option><option>سخا و تعویض پلاک</option><option>املاک و اسکان و سامانه خودنویس</option><option>خدمات آموزشی و دانشجویی</option><option>تایپ، اسکن و خدمات فایل</option><option>سایر خدمات</option></select></div>
+<div class="order-field full"><label for="custDetails">توضیحات درخواست</label><textarea id="custDetails" name="details" placeholder="مختصراً توضیح دهید چه کاری نیاز دارید..."></textarea></div>
+<div class="order-field full"><button class="btn" type="submit">ارسال درخواست در واتساپ</button></div></form><div class="order-success" id="orderSuccess">درخواست شما آماده ارسال در واتساپ است. لطفاً پیام بازشده را بررسی و ارسال کنید.</div><p class="order-help">با زدن دکمه، واتساپ باز می‌شود و متن درخواست آماده خواهد شد. ارسال نهایی با تأیید شما انجام می‌شود. فعلاً مدارک یا فایل‌های شخصی را در این فرم وارد نکنید.</p></div></div></section>
+
 <section class="highlight" id="about"><div class="wrap highlight-box"><div><span style="color:#13a89e;font-weight:800">چرا پویش پرداز؟</span><h2>یک همراه برای عبور ساده‌تر از مراحل اداری</h2><p style="color:#637789">هدف ما این است که انجام امور اینترنتی و اداری برای شما روشن‌تر، سریع‌تر و کم‌دردسرتر باشد. پیش از شروع هر خدمت، درباره مدارک و مراحل موردنیاز راهنمایی‌تان می‌کنیم.</p><a class="btn" href="tel:09179143002">برای راهنمایی تماس بگیرید</a></div><div class="ticks"><div>پاسخ‌گویی و راهنمایی</div><div>پیگیری مراحل درخواست</div><div>تنوع خدمات آنلاین</div><div>توضیح مدارک موردنیاز</div></div></div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="section-head"><span>ارتباط با ما</span><h2>برای شروع، با ما در تماس باشید</h2><p>پیش از مراجعه، برای هماهنگی و اطلاع از مدارک تماس بگیرید.</p></div><div class="contact-grid"><div class="contact-card"><h3>اطلاعات تماس</h3><p>📞 تلفن: 09179143002</p><p>📍 شیراز، معالی‌آباد، جنب مسجد دستغیب، طبقه فوقانی کلیدسازی اشکان</p><a class="btn" href="tel:09179143002">تماس تلفنی</a><a class="btn" href="https://wa.me/989179143002">واتساپ</a></div><div class="contact-card"><h3>ساعات و مراجعه</h3><p>برای اطلاع از ساعات کاری و هماهنگی مراجعه، لطفاً تماس بگیرید.</p><p>خوشحال می‌شویم پیش از مراجعه، نوع خدمت موردنیازتان را بدانیم تا بهتر راهنمایی‌تان کنیم.</p></div></div></div></section>
-</main><footer>© کافی‌نت پویش پرداز | تمامی حقوق محفوظ است</footer></body></html>
+</main><footer>© کافی‌نت پویش پرداز | تمامی حقوق محفوظ است</footer>
+<script>
+document.getElementById('orderForm')?.addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('custName').value.trim();
+ const phone=document.getElementById('custPhone').value.trim();
+ const service=document.getElementById('custService').value;
+ const details=document.getElementById('custDetails').value.trim();
+ const msg='سلام، برای دریافت خدمات کافی‌نت پویش درخواست دارم.%0Aنام: '+encodeURIComponent(name)+'%0Aشماره تماس: '+encodeURIComponent(phone)+'%0Aخدمت: '+encodeURIComponent(service)+'%0Aتوضیحات: '+encodeURIComponent(details);
+ document.getElementById('orderSuccess').style.display='block';
+ window.open('https://wa.me/989179143002?text='+msg,'_blank','noopener');
+});
+</script>
+
+</body></html>
