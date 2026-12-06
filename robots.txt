@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pouyesh-digital.gerdoo.app/sitemap.xml
