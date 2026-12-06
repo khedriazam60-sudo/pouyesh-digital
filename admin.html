@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت فروشگاه پویش</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a43;--teal:#13a89e;--gold:#f2b84b;--ink:#172b3a;--muted:#637789;--bg:#f4f8fb;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}.wrap{width:min(1100px,94%);margin:auto}header{background:var(--navy);color:white;padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:inherit;text-decoration:none}.btn,button{border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:white;font:700 14px Vazirmatn;cursor:pointer}.btn.secondary,button.secondary{background:#e8eef3;color:var(--navy)}button.danger{background:#b42318}.panel{background:#fff;border:1px solid #e1ebf1;border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 8px 24px #102a4308}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:.92rem}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d5e0e8;border-radius:10px;font:inherit;background:#fff}textarea{min-height:90px}h1,h2,h3{color:var(--navy);margin-top:0}.muted{color:var(--muted);font-size:.9rem}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item{border:1px solid #e1ebf1;border-radius:13px;padding:14px;margin:10px 0}.item h3{margin:0 0 4px}.status{display:inline-block;background:#fff3d4;color:#795500;border-radius:20px;padding:2px 10px;font-size:.8rem}.msg{padding:10px 12px;border-radius:10px;background:#eef8f7;margin-top:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:var(--navy)}@media(max-width:650px){.grid{grid-template-columns:1fr}header .wrap{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><strong>پنل مدیریت فروشگاه پویش</strong><div class="muted" style="color:#d5e5ee">مدیریت محصولات، قیمت‌ها، فایل‌ها و سفارش‌ها</div></div><a class="btn secondary" href="/shop.html">مشاهده فروشگاه</a></div></header>
+<main class="wrap">
+<section id="authPanel" class="panel">
+<h2>ورود مدیر فروشگاه</h2>
+<p class="muted">برای ورود، از حساب کاربری اختصاصی فروشگاه استفاده کنید. اگر حساب ندارید، ابتدا ثبت‌نام کنید. دسترسی مدیریت پس از تأیید مدیر اصلی فعال می‌شود.</p>
+<div class="grid">
+<div class="field"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="password">گذرواژه</label><input id="password" type="password" autocomplete="current-password" required></div>
+</div>
+<div class="row" style="margin-top:14px"><button id="loginBtn">ورود</button><button id="signupBtn" class="secondary">ساخت حساب</button></div>
+<div id="authMsg" class="msg hidden" aria-live="polite"></div>
+</section>
+<section id="appPanel" class="hidden">
+<div class="panel row" style="justify-content:space-between"><div><strong id="userLabel"></strong><div class="muted">دسترسی مدیر تأیید شده است.</div></div><button id="logoutBtn" class="secondary">خروج</button></div>
+<div class="tabs"><button class="active" data-tab="productsTab">محصولات</button><button data-tab="ordersTab">سفارش‌ها</button></div>
+<section id="productsTab" class="panel">
+<h2>افزودن یا ویرایش محصول</h2>
+<form id="productForm" class="grid">
+<input type="hidden" id="productId">
+<div class="field"><label for="title">عنوان محصول</label><input id="title" required></div>
+<div class="field"><label for="slug">شناسه انگلیسی (slug)</label><input id="slug" required placeholder="research-methods"></div>
+<div class="field"><label for="category">دسته‌بندی</label><input id="category" value="جزوه آموزشی"></div>
+<div class="field"><label for="discipline">رشته / حوزه</label><input id="discipline"></div>
+<div class="field full"><label for="description">توضیحات</label><textarea id="description"></textarea></div>
+<div class="field"><label for="pricePdf">قیمت PDF (تومان)</label><input id="pricePdf" type="number" min="0"></div>
+<div class="field"><label for="priceDocx">قیمت Word (تومان)</label><input id="priceDocx" type="number" min="0"></div>
+<div class="field"><label for="pricePptx">قیمت PowerPoint (تومان)</label><input id="pricePptx" type="number" min="0"></div>
+<div class="field"><label for="previewFile">نمونه / پیش‌نمایش (PDF یا تصویر)</label><input id="previewFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp"></div>
+<div class="field"><label for="fullFile">فایل کامل (PDF / Word / PowerPoint)</label><input id="fullFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx"></div>
+<div class="field full"><label><input id="published" type="checkbox" style="width:auto"> انتشار در فروشگاه</label></div>
+<div class="field full row"><button type="submit">ذخیره محصول</button><button type="button" id="resetForm" class="secondary">فرم جدید</button></div>
+</form>
+<div id="productMsg" class="msg hidden"></div>
+</section>
+<section id="ordersTab" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>سفارش‌ها</h2><button id="refreshOrders" class="secondary">به‌روزرسانی</button></div><div id="ordersList">در حال بارگذاری...</div></section>
+<section class="panel"><h2>فهرست محصولات</h2><div id="productsList">در حال بارگذاری...</div></section>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="/supabase-config.js"></script>
+<script>
+const sb=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+function say(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
+async function checkAccess(){
+ const {data:{user}}=await sb.auth.getUser();currentUser=user;
+ if(!user){$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}
+ const {data:role,error}=await sb.from('pouyesh_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error||!role){$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');say('authMsg','حساب شما ساخته شده اما هنوز مجوز مدیریت برای این ایمیل فعال نشده است. ایمیل ثبت‌نام را برای مدیر اصلی اعلام کنید.');return}
+ $('authPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('userLabel').textContent=user.email||'مدیر';loadProducts();loadOrders();
+}
+$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)say('authMsg',error.message);else checkAccess()};
+$('signupBtn').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('email').value.trim(),password:$('password').value});if(error)say('authMsg',error.message);else say('authMsg',data.session?'حساب ساخته شد.':'ایمیل تأیید برای شما ارسال شد. پس از تأیید، وارد شوید.')};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();checkAccess()};
+$('resetForm').onclick=()=>resetForm();
+function resetForm(){ $('productForm').reset();$('productId').value='';$('category').value='جزوه آموزشی'; }
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('productsTab').classList.toggle('hidden',b.dataset.tab!=='productsTab');$('ordersTab').classList.toggle('hidden',b.dataset.tab!=='ordersTab')});
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadProducts(){
+ const {data,error}=await sb.from('pouyesh_products').select('*').order('created_at',{ascending:false});
+ if(error){$('productsList').textContent=error.message;return}
+ $('productsList').innerHTML=data.length?data.map(p=>'<article class="item"><div class="row" style="justify-content:space-between"><div><h3>'+escapeHtml(p.title)+'</h3><div class="muted">'+escapeHtml(p.category)+' · '+escapeHtml(p.slug)+'</div></div><span class="status">'+(p.is_published?'منتشر شده':'پیش‌نویس')+'</span></div><div class="muted">PDF: '+(p.price_pdf_toman??'ـ')+' | Word: '+(p.price_docx_toman??'ـ')+' | PPT: '+(p.price_pptx_toman??'ـ')+' تومان</div><div class="row" style="margin-top:8px"><button class="secondary" onclick="editProduct(\''+p.id+'\')">ویرایش</button><button class="secondary" onclick="toggleProduct(\''+p.id+'\','+(!p.is_published)+')">'+(p.is_published?'پیش‌نویس کردن':'انتشار')+'</button><button class="danger" onclick="deleteProduct(\''+p.id+'\')">حذف</button></div></article>').join(''):'هنوز محصولی ثبت نشده است.';
+ window.productRows=data;
+}
+window.editProduct=id=>{const p=window.productRows.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('title').value=p.title;$('slug').value=p.slug;$('category').value=p.category;$('discipline').value=p.discipline||'';$('description').value=p.description||'';$('pricePdf').value=p.price_pdf_toman??'';$('priceDocx').value=p.price_docx_toman??'';$('pricePptx').value=p.price_pptx_toman??'';$('published').checked=p.is_published;window.scrollTo({top:0,behavior:'smooth'})};
+window.toggleProduct=async(id,pub)=>{const {error}=await sb.from('pouyesh_products').update({is_published:pub}).eq('id',id);if(error)alert(error.message);loadProducts()};
+window.deleteProduct=async id=>{if(!confirm('این محصول حذف شود؟'))return;const {error}=await sb.from('pouyesh_products').delete().eq('id',id);if(error)alert(error.message);loadProducts()};
+async function uploadFile(bucket,file,path){if(!file)return null;const {error}=await sb.storage.from(bucket).upload(path,file,{upsert:true,contentType:file.type});if(error)throw error;return path}
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{
+ const id=$('productId').value||crypto.randomUUID();
+ const payload={id,slug:$('slug').value.trim(),title:$('title').value.trim(),category:$('category').value.trim(),discipline:$('discipline').value.trim()||null,description:$('description').value.trim(),price_pdf_toman:$('pricePdf').value===''?null:Number($('pricePdf').value),price_docx_toman:$('priceDocx').value===''?null:Number($('priceDocx').value),price_pptx_toman:$('pricePptx').value===''?null:Number($('pricePptx').value),is_published:$('published').checked};
+ const {error:saveError}=await sb.from('pouyesh_products').upsert(payload);if(saveError)throw saveError;
+ const preview=$('previewFile').files[0];if(preview){const path=id+'/preview-'+Date.now()+'-'+preview.name;await uploadFile('pouyesh-previews',preview,path);const {error}=await sb.from('pouyesh_products').update({preview_path:path}).eq('id',id);if(error)throw error}
+ const full=$('fullFile').files[0];if(full){const ext=full.name.split('.').pop().toLowerCase();const format=ext==='doc'?'doc':ext==='docx'?'docx':ext==='ppt'?'ppt':ext==='pptx'?'pptx':'pdf';const path=id+'/'+format+'-'+Date.now()+'-'+full.name;await uploadFile('pouyesh-private',full,path);const {error}=await sb.from('pouyesh_product_files').upsert({product_id:id,format,storage_path:path,file_name:full.name,is_active:true},{onConflict:'product_id,format'});if(error)throw error}
+ say('productMsg','محصول ذخیره شد. برای نمایش عمومی، گزینه انتشار را فعال کنید.');resetForm();loadProducts();
+ }catch(err){say('productMsg','خطا: '+err.message)}finally{btn.disabled=false;btn.textContent='ذخیره محصول'}
+};
+async function loadOrders(){
+ const {data,error}=await sb.from('pouyesh_orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){$('ordersList').textContent=error.message;return}
+ $('ordersList').innerHTML=data.length?data.map(o=>'<article class="item"><h3>'+escapeHtml(o.order_number)+' · '+escapeHtml(o.product_title)+'</h3><div class="muted">'+escapeHtml(o.customer_name)+' · '+escapeHtml(o.phone)+' · '+escapeHtml(o.format)+' · '+Number(o.amount_toman).toLocaleString('fa-IR')+' تومان</div><div class="muted">وضعیت: '+escapeHtml(o.payment_status)+' · '+new Date(o.created_at).toLocaleString('fa-IR')+'</div><div class="row" style="margin-top:8px"><button onclick="setOrderStatus(\''+o.id+'\',\'paid\')">تأیید پرداخت</button><button class="danger" onclick="setOrderStatus(\''+o.id+'\',\'rejected\')">رد پرداخت</button></div></article>').join(''):'هنوز سفارشی ثبت نشده است.';
+}
+window.setOrderStatus=async(id,status)=>{const {error}=await sb.from('pouyesh_orders').update({payment_status:status}).eq('id',id);if(error)alert(error.message);loadOrders()};
+$('refreshOrders').onclick=loadOrders;
+sb.auth.onAuthStateChange(()=>setTimeout(checkAccess,0));
+checkAccess();
+</script>
+</body></html>
