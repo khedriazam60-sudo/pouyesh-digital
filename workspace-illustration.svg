@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">فضای کاری دیجیتال پویش</title><desc id="desc">تصویرسازی برداری از میز کار کافی‌نت با مانیتور، فرم‌های اداری و گیاه</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2945"/><stop offset="1" stop-color="#0a7778"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1ce0d0"/><stop offset="1" stop-color="#1477b5"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecf2"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="760" rx="38" fill="url(#bg)"/>
+<circle cx="1000" cy="90" r="220" fill="#24d8c8" opacity=".08"/><circle cx="120" cy="690" r="260" fill="#36b8e4" opacity=".09"/>
+<ellipse cx="600" cy="642" rx="410" ry="48" fill="#001526" opacity=".42" filter="url(#shadow)"/>
+<rect x="290" y="130" width="620" height="390" rx="28" fill="#d9edf3" opacity=".18"/>
+<rect x="315" y="105" width="570" height="365" rx="24" fill="#e6f4f6"/>
+<rect x="334" y="124" width="532" height="327" rx="14" fill="#102d49"/>
+<rect x="354" y="144" width="492" height="287" rx="8" fill="#f3fbfc"/>
+<rect x="354" y="144" width="492" height="58" rx="8" fill="#0d3655"/>
+<circle cx="388" cy="173" r="9" fill="#20d9c8"/><circle cx="416" cy="173" r="9" fill="#6fb8d5"/><circle cx="444" cy="173" r="9" fill="#d2e8ee"/>
+<rect x="385" y="235" width="210" height="22" rx="11" fill="#d5e9ef"/><rect x="385" y="273" width="300" height="14" rx="7" fill="#e1edf1"/><rect x="385" y="301" width="260" height="14" rx="7" fill="#e1edf1"/>
+<rect x="385" y="346" width="126" height="58" rx="12" fill="#e1f7f4"/><rect x="527" y="346" width="126" height="58" rx="12" fill="#e6f1fa"/><rect x="669" y="346" width="145" height="58" rx="12" fill="#e1f7f4"/>
+<rect x="566" y="470" width="68" height="94" rx="12" fill="#d7edf2"/><path d="M470 574h260l35 25H435z" fill="#b9dbe5"/>
+<rect x="164" y="500" width="210" height="135" rx="16" fill="url(#paper)" transform="rotate(-8 164 500)"/><path d="M205 541l120-17M211 566l105-15M218 590l86-13" stroke="#91b5c5" stroke-width="8" stroke-linecap="round"/>
+<rect x="826" y="502" width="180" height="130" rx="16" fill="url(#paper)" transform="rotate(7 826 502)"/><path d="M858 542l105 13M854 568l96 12M850 594l80 10" stroke="#91b5c5" stroke-width="8" stroke-linecap="round"/>
+<path d="M1040 590c-40-72-24-130 6-168 18 52 15 105-6 168Zm-4 0c-6-83 22-140 68-171-4 66-26 121-68 171Z" fill="#20c8ad"/><path d="M1010 614h90l-12 26h-66z" fill="#f0c77c"/>
+<text x="600" y="700" text-anchor="middle" fill="#c9f8f2" font-family="Tahoma,Arial,sans-serif" font-size="24" font-weight="700">POUYESH DIGITAL SERVICES</text>
+</svg>
