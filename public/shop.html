@@ -29,8 +29,27 @@ footer{background:#0b2032;color:#b9c9d5;text-align:center;padding:20px;font-size
 #productCatalog .prices{font-size:.88rem;color:var(--muted);margin:8px 0}
 #productCatalog .card .btn{margin-top:auto;border:0;cursor:pointer;font:inherit}
 @media(max-width:520px){#productOrderForm{grid-template-columns:1fr!important}}
+
+/* Poyesh storefront refinement */
+html{scroll-behavior:smooth}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px)}
+.nav{min-height:72px}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #13a89e35}
+.hero{position:relative;overflow:hidden;padding:66px 0}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;left:-150px;bottom:-240px;pointer-events:none}
+.card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);border-color:#b8e4df;box-shadow:0 16px 34px #102a4312}
+#productCatalog .preview{border-bottom:1px solid #b8e4df}
+#productCatalog .prices{line-height:2}
+#productCatalog .muted,.muted{color:var(--muted)}
+#productOrder{scroll-margin-top:95px}
+#productOrder input:focus,#productOrder select:focus{outline:3px solid #bcece5;border-color:var(--teal)}
+.field-link{box-shadow:0 6px 18px #102a4308}
+@media(max-width:520px){.hero{padding:48px 0}.order{padding:18px}.nav{min-height:62px}}
 </style>
-\n</head>
+
+</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">کافی‌نت پویش پرداز</a><a class="btn" href="/">بازگشت به صفحه اصلی</a></div></header>
 <section class="hero"><div class="wrap"><h1>فروشگاه فایل‌های آموزشی پویش</h1><p>منابع و فایل‌های دیجیتال برای دانشجویان؛ جزوه، پاورپوینت و قالب‌های آموزشی را از اینجا سفارش دهید.</p></div></section>
@@ -53,7 +72,8 @@ footer{background:#0b2032;color:#b9c9d5;text-align:center;padding:20px;font-size
 </form>
 <div id="orderResult" style="margin-top:14px" aria-live="polite"></div>
 </section>
-\n<div class="intro"><h2>دسته‌بندی فایل‌ها</h2><p>فایل‌های آموزشی برای همه رشته‌های دانشگاهی و مدرسه‌ای؛ از علوم انسانی و روان‌شناسی تا مدیریت، فنی‌مهندسی، علوم پایه، هنر و سایر رشته‌ها. فهرست و قیمت هر درس را استعلام کنید.</p></div>
+
+<div class="intro"><h2>دسته‌بندی فایل‌ها</h2><p>فایل‌های آموزشی برای همه رشته‌های دانشگاهی و مدرسه‌ای؛ از علوم انسانی و روان‌شناسی تا مدیریت، فنی‌مهندسی، علوم پایه، هنر و سایر رشته‌ها. فهرست و قیمت هر درس را استعلام کنید.</p></div>
 <div class="cards">
 <article class="card"><div class="icon">📚</div><span class="tag">PDF</span><h3>جزوه‌های آموزشی</h3><p>جزوه‌های درسی و خلاصه‌های آموزشی در قالب PDF، برای رشته‌ها و درس‌های گوناگون، با دسته‌بندی بر اساس موضوع و مقطع.</p><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%81%D9%87%D8%B1%D8%B3%D8%AA%20%D8%AC%D8%B2%D9%88%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C%20PDF%20%D9%88%20%D9%82%DB%8C%D9%85%D8%AA%E2%80%8C%D9%87%D8%A7%20%D8%B1%D8%A7%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.">مشاهده فهرست و قیمت</a></article>
 <article class="card"><div class="icon">📊</div><span class="tag">PPT / PPTX</span><h3>پاورپوینت‌های آموزشی</h3><p>پاورپوینت‌های قابل ویرایش برای رشته‌های مختلف، ارائه کلاسی و پروژه‌های آموزشی.</p><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%81%D9%87%D8%B1%D8%B3%D8%AA%20%D9%BE%D8%A7%D9%88%D8%B1%D9%BE%D9%88%DB%8C%D9%86%D8%AA%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C%20%D9%88%20%D9%82%DB%8C%D9%85%D8%AA%E2%80%8C%D9%87%D8%A7%20%D8%B1%D8%A7%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.">مشاهده فهرست و قیمت</a></article>
@@ -149,4 +169,5 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
  });
 })();
 </script>
-\n</body></html>
+
+</body></html>
