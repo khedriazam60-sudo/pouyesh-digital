@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="t d">
+<title id="t">نشان پویش</title><desc id="d">مانیتور دیجیتال با پیکسل‌های فیروزه‌ای و مدار چرخان</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20e2d0"/><stop offset="1" stop-color="#1685c8"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d8e8"/></linearGradient></defs>
+<path d="M22 98C5 49 48 10 101 15c18 2 31 9 40 20-26-13-57-10-79 7-25 19-33 42-25 68 5 17 17 29 32 36-25-3-41-19-47-48Z" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+<path d="M27 37h94a9 9 0 0 1 9 9v61a9 9 0 0 1-9 9H27a9 9 0 0 1-9-9V46a9 9 0 0 1 9-9Z" fill="#102b46" stroke="url(#m)" stroke-width="7"/>
+<path d="M64 118v12h22v-12M49 133h52" stroke="url(#m)" stroke-width="7" stroke-linecap="round"/>
+<g fill="url(#g)"><path d="M91 52h15v15H91zM71 72h15v15H71zM105 78h12v12h-12zM50 88h11v11H50zM87 96h10v10H87z"/></g>
+</svg>
