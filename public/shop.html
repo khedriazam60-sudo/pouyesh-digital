@@ -85,6 +85,24 @@ main{padding:30px 0 48px}
 .card{border-radius:16px;padding:19px}
 @media(max-width:600px){.brand-mark{width:39px;height:39px}.nav .btn{padding:8px 11px;font-size:.82rem}.hero{padding:34px 0}.cards{grid-template-columns:1fr}}
 </style>
+<style>
+.order-success{background:#f0faf8;border:1px solid #b9e8df;border-radius:18px;padding:20px;text-align:center;color:#17384b}
+.success-mark{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#d8f5ed;color:#07866f;font-size:25px;font-weight:900}
+.order-success>p{margin:6px 0 15px}
+.payment-card{max-width:560px;margin:16px auto 0;padding:18px;background:#fff;border:1px solid #dce9ef;border-radius:15px;text-align:right}
+.payment-kicker{font-size:.78rem;color:#078d87;font-weight:900}
+.payment-card h3{margin:2px 0 14px;color:#102a43}
+.payment-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #edf2f5}
+.payment-amount{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px;background:#eaf8f5;border-radius:11px}
+.payment-amount strong{font-size:1.12rem;color:#087e72}
+.card-label{font-size:.82rem;color:#637789;margin-top:12px}
+.payment-card-number{font-size:clamp(1.25rem,4vw,1.8rem);font-weight:900;letter-spacing:1px;color:#102a43;padding:9px 0;user-select:all}
+.copy-payment-card{border:0;font:inherit}
+.copy-feedback{display:block;color:#07866f;font-size:.82rem;margin-top:6px}
+.payment-steps{padding-right:22px;line-height:2.1;margin:15px 0}
+.payment-warning{font-size:.82rem;color:#8a5a16;background:#fff8e9;padding:10px 12px;border-radius:10px;margin:10px 0 0}
+@media(max-width:520px){.payment-card{padding:14px}.payment-amount{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="نشان پویش"><span class="brand-name"><span>کافی‌نت پویش پرداز</span><small>POUYESH DIGITAL SERVICES</small></span></a><a class="btn" href="index.html">بازگشت به صفحه اصلی</a></div></header>
@@ -197,13 +215,21 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    const result=document.getElementById('orderResult');
    if(error){result.textContent='ثبت سفارش انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}
    else{
-     result.innerHTML='<strong>سفارش شما ثبت شد.</strong><br>شماره سفارش: '+esc(orderNumber)+'<br>برای هماهنگی پرداخت و ارسال رسید، از طریق واتساپ پیام دهید.';
-     const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان.');
-     result.innerHTML+='<br><a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال اطلاعات سفارش در واتساپ</a>';
+     result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش شما با موفقیت ثبت شد.</strong><p>شماره سفارش: <b dir="ltr">'+esc(orderNumber)+'</b></p><div class="payment-card"><span class="payment-kicker">مرحله پرداخت</span><h3>واریز مبلغ سفارش</h3><div class="payment-row"><span>محصول</span><b>'+esc(payload.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(payload.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ قابل پرداخت</span><strong>'+Number(payload.amount_toman).toLocaleString("fa-IR")+' تومان</strong></div><div class="card-label">شماره کارت</div><div class="payment-card-number" dir="ltr">5022-2915-1598-3516</div><button class="btn copy-payment-card" type="button" onclick="copyOrderCard()">کپی شماره کارت</button><span id="orderCardCopyMessage" class="copy-feedback" aria-live="polite"></span><ol class="payment-steps"><li>مبلغ دقیق بالا را به شماره کارت درج‌شده واریز کنید.</li><li>رسید پرداخت را همراه شماره سفارش برای پشتیبانی واتساپ ارسال کنید.</li><li>پس از بررسی و تأیید پرداخت، فایل خریداری‌شده برای شما ارسال می‌شود.</li></ol><p class="payment-warning">پیش از واریز، نام صاحب کارت را در اپلیکیشن بانکی بررسی کنید. در صورت مغایرت یا هر ابهام، ابتدا با پشتیبانی تماس بگیرید.</p></div></div>';
+     const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان. رسید پرداخت را ارسال می‌کنم.');
+     result.innerHTML+='<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال شماره سفارش و رسید در واتساپ</a>';
    }
    btn.disabled=false;btn.textContent='ثبت سفارش';
  });
 })();
 </script>
 
+<script>
+function copyOrderCard(){
+ const n='5022291515983516';
+ const msg=document.getElementById('orderCardCopyMessage');
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(n).then(()=>{if(msg)msg.textContent='شماره کارت کپی شد.'}).catch(()=>{if(msg)msg.textContent='کپی خودکار ممکن نیست؛ شماره کارت را انتخاب و کپی کنید.'})}
+ else if(msg){msg.textContent='شماره کارت را انتخاب و کپی کنید.'}
+}
+</script>
 </body></html>
