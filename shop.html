@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فروشگاه فایل‌های آموزشی | کافی‌نت پویش پرداز</title>
-<meta name="description" content="فروشگاه فایل‌های آموزشی پویش پرداز؛ جزوه‌های PDF، پاورپوینت‌های آموزشی و قالب‌های پروپوزال برای دانشجویان.">
+<meta name="description" content="فروشگاه فایل‌های Word فارسی پویش پرداز؛ جزوه‌های PDF، پاورپوینت‌های آموزشی و قالب‌های پروپوزال برای دانشجویان.">
 <link rel="canonical" href="https://pouyesh-digital.gerdoo.app/shop.html">
 <meta name="theme-color" content="#102a43">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,13 +115,13 @@ main{padding:30px 0 48px}
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-mark" src="https://raw.githubusercontent.com/khedriazam60-sudo/pouyesh-digital/main/logo.svg" alt="نشان پویش"><span class="brand-name"><span>کافی‌نت پویش پرداز</span><small>POUYESH DIGITAL SERVICES</small></span></a><a class="btn" href="index.html">بازگشت به صفحه اصلی</a></div></header>
-<section class="hero"><div class="wrap"><h1>فروشگاه فایل‌های آموزشی پویش</h1><p>منابع و فایل‌های دیجیتال برای دانشجویان؛ جزوه، پاورپوینت و قالب‌های آموزشی را از اینجا سفارش دهید.</p></div></section>
+<section class="hero"><div class="wrap"><h1>فروشگاه فایل‌های آموزشی پویش</h1><p>فرم‌ها، قراردادها و اسناد فارسی قابل ویرایش در Word را سفارش دهید و پس از تأیید پرداخت دریافت کنید.</p></div></section>
 <main class="wrap">
 
-<section id="liveCatalog" style="margin:28px 0">
+<section id="liveCatalog" style="margin:28px 0"><div class="notice">محصولات این فروشگاه فایل Word قابل ویرایش هستند. قولنامه‌های خودرو و موتورسیکلت، الگوهای عمومی‌اند و پیش از استفاده باید با مقررات روز و تشریفات قانونی انتقال تطبیق داده شوند.</div>
 <h2 style="text-align:center;color:var(--navy)">محصولات آماده خرید</h2>
-<p style="text-align:center;color:var(--muted)">پیش‌نمایش رایگان را ببینید و نسخه کامل را در قالب دلخواه سفارش دهید.</p>
-<div id="catalogTools" class="catalog-tools" hidden><input id="catalogSearch" type="search" placeholder="جست‌وجوی نام فایل، رشته یا موضوع..." aria-label="جست‌وجوی محصولات"><div id="catalogFilters" class="catalog-filters" aria-label="فیلتر دسته‌بندی محصولات"></div></div>
+<p style="text-align:center;color:var(--muted)">تمام محصولات این بخش با فرمت Word قابل ویرایش ارائه می‌شوند.</p>
+<div id="catalogTools" class="catalog-tools" hidden><input id="catalogSearch" type="search" placeholder="جست‌وجوی نام سند یا موضوع..." aria-label="جست‌وجوی محصولات"><div id="catalogFilters" class="catalog-filters" aria-label="فیلتر دسته‌بندی محصولات"></div></div>
 <div id="productCatalog" class="cards"><div class="card">در حال دریافت فهرست محصولات...</div></div>
 </section>
 <section id="productOrder" class="order" style="display:none;text-align:right">
@@ -206,9 +206,7 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    if(!filtered.length){catalog.innerHTML='<div class="empty-catalog"><h3>فایلی با این مشخصات پیدا نشد</h3><p>عبارت جست‌وجو یا دسته‌بندی را تغییر دهید.</p></div>';return}
    catalog.innerHTML=filtered.map(p=>{
      const prices=[];
-     if(p.price_pdf_toman!=null)prices.push('PDF: '+Number(p.price_pdf_toman).toLocaleString('fa-IR')+' تومان');
-     if(p.price_docx_toman!=null)prices.push('Word: '+Number(p.price_docx_toman).toLocaleString('fa-IR')+' تومان');
-     if(p.price_pptx_toman!=null)prices.push('PowerPoint: '+Number(p.price_pptx_toman).toLocaleString('fa-IR')+' تومان');
+     if(p.price_docx_toman>0)prices.push('فایل Word قابل ویرایش: '+Number(p.price_docx_toman).toLocaleString('fa-IR')+' تومان');
      const preview=p.preview_path?'<a class="preview" target="_blank" rel="noopener" href="'+esc(sb.storage.from('pouyesh-previews').getPublicUrl(p.preview_path).data.publicUrl)+'">مشاهده پیش‌نمایش رایگان ↗</a>':'<span class="muted">پیش‌نمایش به‌زودی</span>';
      return '<article class="card"><div class="icon">📘</div><span class="tag">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="muted">'+esc(p.discipline||'')+'</div>'+preview+'<div class="prices">'+prices.join('<br>')+'</div><button class="btn" type="button" onclick="choosePouyeshProduct(\''+p.id+'\')">سفارش این فایل</button></article>';
    }).join('');
@@ -221,7 +219,7 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    document.getElementById('orderProductId').value=p.id;
    document.getElementById('orderProductTitle').value=p.title;
    document.getElementById('selectedProductLabel').textContent='محصول انتخاب‌شده: '+p.title;
-   const opts=[['pdf','PDF',p.price_pdf_toman],['docx','Word',p.price_docx_toman],['pptx','PowerPoint',p.price_pptx_toman]].filter(x=>x[2]!=null);
+   const opts=[['docx','Word',p.price_docx_toman]].filter(x=>x[2]!=null && x[2]>0);
    document.getElementById('orderFormat').innerHTML=opts.map(x=>'<option value="'+x[0]+'" data-price="'+x[2]+'">'+x[1]+' · '+Number(x[2]).toLocaleString('fa-IR')+' تومان</option>').join('');
    document.getElementById('orderResult').textContent='';
    document.getElementById('productOrder').style.display='block';
