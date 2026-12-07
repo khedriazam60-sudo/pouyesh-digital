@@ -142,11 +142,72 @@ section{padding:48px 0}
 }
 @media(max-width:420px){.grid{grid-template-columns:1fr}.ticks{grid-template-columns:1fr}}
 </style>
+<style>
+/* POUYESH brand system: compact header and signature hero */
+:root{--navy:#081f38;--navy2:#123b5a;--teal:#10cfc2;--teal-dark:#078d87;--ice:#eaf7f8}
+body{background:#f3f8fb}
+header{background:rgba(7,27,48,.96);border-bottom:1px solid rgba(32,226,208,.22);box-shadow:0 10px 28px rgba(5,25,43,.16)}
+.nav{min-height:70px;padding:9px 0;gap:14px}
+.brand{color:#fff;font-size:1.04rem;gap:10px}
+.brand-mark{width:48px;height:48px;display:block;object-fit:contain;filter:drop-shadow(0 4px 10px #10cfc255)}
+.brand-name{display:flex;flex-direction:column;line-height:1.35}
+.brand-name small{font-size:.62rem;letter-spacing:2.4px;color:#8cece4;font-weight:700;direction:ltr;text-align:right}
+.links{gap:19px;color:#d4e4ee;font-size:.86rem}
+.links a{transition:color .2s}
+.links a:hover{color:var(--teal)}
+.nav>.btn{padding:9px 15px;font-size:.86rem}
+.nav .secondary{background:transparent;color:#e6f4f8;border-color:#ffffff35}
+.hero{padding:58px 0 52px;background:radial-gradient(ellipse at 82% 25%,#0d7180 0,transparent 30%),radial-gradient(ellipse at 5% 90%,#145b82 0,transparent 32%),linear-gradient(125deg,#071d35,#0d3453 58%,#075b61);position:relative}
+.hero-grid{grid-template-columns:1.15fr .85fr;gap:28px}
+.hero h1{font-size:clamp(2rem,3.8vw,3rem);margin:13px 0 9px;max-width:680px}
+.hero p{font-size:1rem;line-height:2;max-width:620px}
+.eyebrow{color:#9df4eb;background:#ffffff10;border-color:#ffffff27}
+.hero .btn{background:linear-gradient(135deg,#12d8c8,#08a99e);color:#06243b;box-shadow:0 10px 24px #10cfc238}
+.hero .secondary{background:#ffffff0b;color:#fff;border-color:#ffffff55}
+.hero-art{position:relative;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:26px;border:1px solid #65e8df55;background:linear-gradient(145deg,#ffffff16,#ffffff06);box-shadow:0 20px 55px #03142655}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #4be6dc38;border-radius:50%;width:310px;height:310px;pointer-events:none}
+.hero-art:after{width:230px;height:230px}
+.hero-art .big{position:relative;z-index:1;line-height:1}
+.hero-logo{width:136px;height:136px;object-fit:contain;filter:drop-shadow(0 12px 24px #10cfc244)}
+.hero-art h3{position:relative;z-index:1;color:#fff;margin:14px 0 0;font-size:1.2rem}
+.hero-art p{position:relative;z-index:1;text-align:center;margin:2px 0 0;color:#c5e7ee;font-size:.82rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+.hero-points span{border:1px solid #ffffff2b;background:#ffffff0d;color:#d9f5f2;padding:6px 11px;border-radius:30px;font-size:.78rem}
+section{padding:52px 0}
+.section-head{margin-bottom:24px}
+.section-head h2{font-size:1.72rem}
+.service{padding:18px;border-radius:16px}
+.service .ico{background:#e2f8f5;color:#087e7a}
+.highlight-box,.tax-panel,.civic-panel,.edu-panel,.order-panel{border-radius:19px}
+.gallery-card{border-radius:16px}
+footer{background:#061a2e}
+@media(max-width:760px){
+ .nav{min-height:62px;flex-wrap:wrap}
+ .brand-mark{width:42px;height:42px}
+ .links{order:3;display:flex;width:100%;overflow-x:auto;gap:17px;padding:4px 0 7px;white-space:nowrap}
+ .nav>.btn{margin-right:auto}
+ .hero{padding:40px 0}
+ .hero-grid{grid-template-columns:1fr;gap:18px}
+ .hero-art{min-height:190px}
+ .hero-logo{width:94px;height:94px}
+ .hero-art h3{font-size:1rem}
+ section{padding:38px 0}
+}
+@media(max-width:460px){
+ .brand-name{font-size:.92rem}
+ .brand-name small{font-size:.54rem}
+ .nav>.btn{padding:7px 10px;font-size:.78rem}
+ .hero h1{font-size:1.85rem}
+ .hero-actions .btn{flex:1}
+ .hero-points{gap:6px}
+ .hero-points span{font-size:.72rem}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><span class="logo">پ</span><span>کافی‌نت پویش پرداز</span></a><nav class="links"><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#gallery">گالری</a><a href="shop.html">فروشگاه فایل</a><a href="#faq">سؤالات</a><a href="#contact">تماس با ما</a></nav><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">پیام در بله</a><a class="btn" href="tel:09179143002">تماس فوری</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html" aria-label="کافی‌نت پویش پرداز، صفحه اصلی"><img class="brand-mark" src="logo.svg" alt="نشان پویش"><span class="brand-name"><span>کافی‌نت پویش پرداز</span><small>POUYESH DIGITAL SERVICES</small></span></a><nav class="links"><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#gallery">گالری</a><a href="shop.html">فروشگاه فایل</a><a href="#faq">سؤالات</a><a href="#contact">تماس با ما</a></nav><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">پیام در بله</a><a class="btn" href="tel:09179143002">تماس فوری</a></div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">همراه مطمئن خدمات آنلاین شما در شیراز</span><h1>کارهای اینترنتی و اداری‌تان را با خیال راحت انجام دهید</h1><p>از ثبت‌نام و پیگیری امور اداری تا خدمات مالیاتی، تأمین اجتماعی، مناقصات و مزایدات؛ پویش پرداز کنار شماست.</p><div class="hero-actions"><a class="btn" href="https://wa.me/989179143002">گفت‌وگو در واتساپ</a><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">گفت‌وگو در بله</a><a class="btn secondary" href="#services">مشاهده خدمات</a></div></div><div class="hero-art"><div class="big">⌘</div><h3>خدمات دیجیتال، ساده و سریع</h3><p>دقت، پیگیری و پاسخ‌گویی</p></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">همراه مطمئن خدمات آنلاین شما در شیراز</span><h1>کارهای اینترنتی و اداری‌تان را با خیال راحت انجام دهید</h1><p>از ثبت‌نام و پیگیری امور اداری تا خدمات مالیاتی، تأمین اجتماعی، مناقصات و مزایدات؛ پویش پرداز کنار شماست.</p><div class="hero-actions"><a class="btn" href="https://wa.me/989179143002">گفت‌وگو در واتساپ</a><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">گفت‌وگو در بله</a><a class="btn secondary" href="#services">مشاهده خدمات</a></div></div><div class="hero-art"><div class="big"><img class="hero-logo" src="logo.svg" alt="لوگوی پویش"></div><h3>پویش، همراه خدمات دیجیتال شما</h3><p>خدمات اینترنتی و اداری، با دقت و پیگیری</p></div><div class="hero-points"><span>ثبت‌نام و امور اداری</span><span>مناقصات و مزایدات</span><span>مالیات و تأمین اجتماعی</span></div></div></div></section>
 <section class="photo-hero" id="visual-showcase"><div class="wrap photo-hero-grid"><div class="photo-hero-copy"><span class="eyebrow">کافی‌نت پویش پرداز | شیراز</span><h2>خدمات اداری و اینترنتی، با همراهی یک تیم پاسخ‌گو</h2><p>برای ثبت درخواست، پیگیری امور سامانه‌ای و آماده‌سازی مدارک، روی پویش حساب کنید.</p><div class="hero-actions"><a class="btn" href="https://wa.me/989179143002">ثبت درخواست در واتساپ</a><a class="btn secondary" href="#services">دیدن خدمات</a></div></div><img src="https://images.pexels.com/photos/6803553/pexels-photo-6803553.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فضای کاری مدرن و خدمات اداری" loading="eager" decoding="async"></div></section>
 <section id="services"><div class="wrap"><div class="section-head"><span>خدمات ما</span><h2>از کارهای روزمره تا امور تخصصی</h2><p>برای دریافت جزئیات هر خدمت با ما تماس بگیرید.</p></div><div class="grid">
 <article class="service"><div class="ico">🏛️</div><h3>ستاد ایران</h3><p>ثبت‌نام، امور سامانه و پیگیری خدمات مرتبط با ستاد ایران.</p><a class="service-more" href="services-setad-iran.html">جزئیات خدمت ←</a></article>
