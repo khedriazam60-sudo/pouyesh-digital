@@ -38,7 +38,7 @@
 <div class="field"><label for="priceDocx">قیمت Word (تومان)</label><input id="priceDocx" type="number" min="0"></div>
 <div class="field"><label for="pricePptx">قیمت PowerPoint (تومان)</label><input id="pricePptx" type="number" min="0"></div>
 <div class="field"><label for="previewFile">نمونه / پیش‌نمایش (PDF یا تصویر)</label><input id="previewFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp"></div>
-<div class="field"><label for="fullFile">فایل کامل (PDF / Word / PowerPoint)</label><input id="fullFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx"></div>
+<div class="field"><label for="fullFile">فایل کامل (PDF / Word / PowerPoint)</label><input id="fullFile" type="file" accept=".pdf,.docx,.pptx"></div>
 <div class="field full"><label><input id="published" type="checkbox" style="width:auto"> انتشار در فروشگاه</label></div>
 <div class="field full row"><button type="submit">ذخیره محصول</button><button type="button" id="resetForm" class="secondary">فرم جدید</button></div>
 </form>
@@ -86,7 +86,7 @@ $('productForm').onsubmit=async e=>{
  const payload={id,slug:$('slug').value.trim(),title:$('title').value.trim(),category:$('category').value.trim(),discipline:$('discipline').value.trim()||null,description:$('description').value.trim(),price_pdf_toman:$('pricePdf').value===''?null:Number($('pricePdf').value),price_docx_toman:$('priceDocx').value===''?null:Number($('priceDocx').value),price_pptx_toman:$('pricePptx').value===''?null:Number($('pricePptx').value),is_published:$('published').checked};
  const {error:saveError}=await sb.from('pouyesh_products').upsert(payload);if(saveError)throw saveError;
  const preview=$('previewFile').files[0];if(preview){const path=id+'/preview-'+Date.now()+'-'+preview.name;await uploadFile('pouyesh-previews',preview,path);const {error}=await sb.from('pouyesh_products').update({preview_path:path}).eq('id',id);if(error)throw error}
- const full=$('fullFile').files[0];if(full){const ext=full.name.split('.').pop().toLowerCase();const format=ext==='doc'?'doc':ext==='docx'?'docx':ext==='ppt'?'ppt':ext==='pptx'?'pptx':'pdf';const path=id+'/'+format+'-'+Date.now()+'-'+full.name;await uploadFile('pouyesh-private',full,path);const {error}=await sb.from('pouyesh_product_files').upsert({product_id:id,format,storage_path:path,file_name:full.name,is_active:true},{onConflict:'product_id,format'});if(error)throw error}
+ const full=$('fullFile').files[0];if(full){const ext=full.name.split('.').pop().toLowerCase();const format=ext==='docx'?'docx':ext==='pptx'?'pptx':ext==='pdf'?'pdf':null;if(!format)throw new Error('فقط فایل‌های PDF، DOCX و PPTX قابل بارگذاری هستند.');const path=id+'/'+format+'-'+Date.now()+'-'+full.name;await uploadFile('pouyesh-private',full,path);const {error}=await sb.from('pouyesh_product_files').upsert({product_id:id,format,storage_path:path,file_name:full.name,is_active:true},{onConflict:'product_id,format'});if(error)throw error}
  say('productMsg','محصول ذخیره شد. برای نمایش عمومی، گزینه انتشار را فعال کنید.');resetForm();loadProducts();
  }catch(err){say('productMsg','خطا: '+err.message)}finally{btn.disabled=false;btn.textContent='ذخیره محصول'}
 };
