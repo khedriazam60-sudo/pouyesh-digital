@@ -61,6 +61,16 @@ main{padding:28px 0 45px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hero{padding:34px 0}.cards{grid-template-columns:1fr}.card{padding:16px}.field-grid{gap:9px}}
 </style>
+<style>
+.empty-catalog{grid-column:1/-1;text-align:center;padding:34px 22px;background:linear-gradient(145deg,#fff,#f1f8fa);border:1px solid #dcebeF;border-radius:20px;box-shadow:0 12px 28px #102a4309}
+.empty-mark{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 10px;border-radius:17px;background:#e4f6f3;color:#0b8d82;font-size:27px}
+.empty-kicker{color:#0b9589;font-size:.82rem;font-weight:900}
+.empty-catalog h3{margin:6px 0;color:#102a43;font-size:1.35rem}
+.empty-catalog p{max-width:620px;margin:0 auto 16px;color:#637789}
+.empty-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.empty-secondary{background:#fff;color:#102a43;border:1px solid #dce7ef}
+.empty-catalog small{display:block;color:#80909d;margin-top:16px}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="">کافی‌نت پویش پرداز</a><a class="btn" href="">بازگشت به صفحه اصلی</a></div></header>
@@ -141,7 +151,7 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
  const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
  const {data,error}=await sb.from('pouyesh_products').select('id,title,description,category,discipline,preview_path,price_pdf_toman,price_docx_toman,price_pptx_toman').eq('is_published',true).order('sort_order').order('created_at',{ascending:false});
  if(error){catalog.textContent='نمایش محصولات در حال حاضر ممکن نیست. لطفاً بعداً دوباره مراجعه کنید.';return}
- if(!data?.length){catalog.innerHTML='<div class="card" style="grid-column:1/-1;text-align:center">به‌زودی محصولات کامل و نمونه‌های رایگان در این بخش قرار می‌گیرند.</div>';return}
+ if(!data?.length){catalog.innerHTML='<div class="empty-catalog" role="status"><div class="empty-mark">✦</div><span class="empty-kicker">فروشگاه پویش</span><h3>در حال آماده‌سازی مجموعه فایل‌ها</h3><p>محصولی هنوز برای خرید منتشر نشده است. اگر فایل یا موضوع مشخصی مدنظرتان است، پیام بدهید تا موجودی و امکان تهیه آن بررسی شود.</p><div class="empty-actions"><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D9%81%D8%A7%DB%8C%D9%84%E2%80%8C%D9%87%D8%A7%DB%8C%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%20%D9%BE%D9%88%DB%8C%D8%B4%20%D9%BE%D8%B1%D8%B3%D8%B4%20%D8%AF%D8%A7%D8%B1%D9%85.">استعلام در واتساپ</a><a class="btn empty-secondary" href="#fields-catalog">دیدن دسته‌بندی‌ها</a></div><small>محصولات فقط پس از ثبت فایل واقعی و تأیید قیمت نمایش داده می‌شوند.</small></div>';return}
  window.pouyeshProducts=data;
  catalog.innerHTML=data.map(p=>{
    const prices=[];
