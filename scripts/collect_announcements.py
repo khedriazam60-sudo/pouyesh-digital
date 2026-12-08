@@ -38,7 +38,7 @@ TRUSTED_HOSTS = {
 }
 
 def norm(s):
-    return re.sub(r"\\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
+    return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
 
 class AnchorParser(HTMLParser):
     def __init__(self):
@@ -48,7 +48,7 @@ class AnchorParser(HTMLParser):
         if tag == "a":
             self.current = {"href": dict(attrs).get("href", ""), "text": ""}
         if tag in ("p", "li", "h1", "h2", "h3", "article", "time"):
-            self.texts.append("\\n")
+            self.texts.append("\n")
     def handle_data(self, data):
         if self.current is not None:
             self.current["text"] += data
@@ -58,7 +58,7 @@ class AnchorParser(HTMLParser):
             self.links.append(self.current)
             self.current = None
         if tag in ("p", "li", "h1", "h2", "h3", "article", "time"):
-            self.texts.append("\\n")
+            self.texts.append("\n")
 
 def fetch(url):
     req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
@@ -69,9 +69,9 @@ def fetch(url):
 
 def explicit_date(html):
     patterns = [
-        r'<time[^>]+datetime=["\\'](\\d{4}-\\d{2}-\\d{2})',
-        r'"datePublished"\\s*:\\s*"([^"]{10})',
-        r'<meta[^>]+(?:property|name)=["\\'](?:article:published_time|date|publishdate)["\\'][^>]+content=["\\'](\\d{4}-\\d{2}-\\d{2})'
+        r"<time[^>]+datetime=['\"](\d{4}-\d{2}-\d{2})",
+        r'"datePublished"\s*:\s*"([^"]{10})',
+        r"<meta[^>]+(?:property|name)=['\"](?:article:published_time|date|publishdate)['\"][^>]+content=['\"](\d{4}-\d{2}-\d{2})"
     ]
     for pattern in patterns:
         match = re.search(pattern, html, re.I)
@@ -104,7 +104,6 @@ def main():
     except (OSError, json.JSONDecodeError):
         existing = {"items": []}
 
-    # Keep manually curated and previously reviewed entries intact.
     curated = {
         item.get("registration_url"): item
         for item in existing.get("items", [])
@@ -114,7 +113,6 @@ def main():
     cutoff = datetime.now(timezone.utc) - timedelta(days=120)
 
     for source_name, base in SOURCES:
-        host = urlparse(base).hostname
         try:
             html = fetch(base)
             parser = AnchorParser()
@@ -165,8 +163,6 @@ def main():
         except Exception as exc:
             errors.append({"source": source_name, "error": str(exc)[:180]})
 
-    # Curated records take precedence; unreviewed candidates are appended but never
-    # labelled as active/verified by the collector.
     merged = dict(curated)
     for url, item in found.items():
         merged.setdefault(url, item)
@@ -177,7 +173,7 @@ def main():
         "items": items,
         "source_errors": errors
     }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Preserved {len(curated)} curated items; discovered {len(found)} review candidates; {len(errors)} source errors.")
 
 if __name__ == "__main__":
