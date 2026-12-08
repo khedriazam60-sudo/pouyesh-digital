@@ -104,6 +104,15 @@ header{backdrop-filter:blur(14px);background:#ffffffed}
 .service p{flex:1}
 .photo-tile img,.gallery-card img{background:linear-gradient(135deg,#dce9ef,#b8d7d9)}
 .photo-tile img[hidden],.gallery-card img[hidden]{display:none}
+
+/* Daily public announcements */
+.announcements{background:#eaf4f8;padding:42px 0}
+.announcement-panel{max-width:900px;margin:auto;background:#fff;border:1px solid #dce9ef;border-radius:18px;padding:22px;box-shadow:0 10px 28px #102a4309}
+.announcement-empty{display:flex;align-items:center;gap:15px;color:var(--navy)}
+.announcement-empty>span{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#e2f8f5;font-size:25px}
+.announcement-empty strong{display:block;font-size:1rem}
+.announcement-empty p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+@media(max-width:520px){.announcement-panel{padding:16px}.announcement-empty{align-items:flex-start}}
 </style><style>
 /* Compact responsive layout */
 section{padding:48px 0}
@@ -214,6 +223,18 @@ footer{background:#061a2e}
 <header><div class="wrap nav"><a class="brand" href="index.html" aria-label="کافی‌نت پویش پرداز، صفحه اصلی"><img class="brand-mark" src="https://raw.githubusercontent.com/khedriazam60-sudo/pouyesh-digital/main/logo.svg" alt="نشان کافی‌نت پویش پرداز" width="48" height="48" fetchpriority="high"><span class="brand-name"><span>کافی‌نت پویش پرداز</span><small>POUYESH DIGITAL SERVICES</small></span></a><nav class="links" aria-label="ناوبری اصلی"><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#gallery">گالری</a><a href="shop.html">فروشگاه فایل</a><a href="#faq">سؤالات</a><a href="#contact">تماس با ما</a></nav><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">پیام در بله</a><a class="btn" href="tel:09179143002" aria-label="تماس فوری با کافی‌نت پویش پرداز">تماس فوری</a></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">همراه مطمئن خدمات آنلاین شما در شیراز</span><h1>کافی‌نت پویش پرداز در شیراز | خدمات اینترنتی و اداری</h1><p>در معالی‌آباد شیراز، برای امور ستاد ایران، مناقصات و مزایدات، سخا و تعویض پلاک، خدمات مالیاتی و تأمین اجتماعی، ثبت‌نام اینترنتی و آماده‌سازی مدارک همراه شما هستیم.</p><div class="hero-actions"><a class="btn" href="https://wa.me/989179143002">گفت‌وگو در واتساپ</a><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">گفت‌وگو در بله</a><a class="btn secondary" href="#services">مشاهده خدمات</a></div></div><div class="hero-art"><div class="big"><img class="hero-logo" src="https://raw.githubusercontent.com/khedriazam60-sudo/pouyesh-digital/main/logo.svg" alt="لوگوی پویش"></div><h3>پویش، همراه خدمات دیجیتال شما</h3><p>خدمات اینترنتی و اداری، با دقت و پیگیری</p></div><div class="hero-points"><span>ثبت‌نام و امور اداری</span><span>مناقصات و مزایدات</span><span>مالیات و تأمین اجتماعی</span></div></div></div></section>
+<section class="announcements" id="announcements" aria-labelledby="announcements-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span>آخرین خبرها و فرصت‌ها</span>
+      <h2 id="announcements-title">اطلاعیه‌های ثبت‌نام</h2>
+      <p>اطلاعیه‌های روز درباره ثبت‌نام‌ها، فراخوان‌ها و مهلت‌های مهم</p>
+    </div>
+    <div class="announcement-panel" aria-live="polite">
+      <div class="announcement-empty"><span aria-hidden="true">📢</span><div><strong>به‌زودی اطلاعیه‌های جدید اینجا منتشر می‌شوند</strong><p>برای اطلاع از آخرین فرصت‌های ثبت‌نام، این بخش را دنبال کنید.</p></div></div>
+    </div>
+  </div>
+</section>
 <section class="photo-hero" id="visual-showcase"><div class="wrap photo-hero-grid"><div class="photo-hero-copy"><span class="eyebrow">کافی‌نت پویش پرداز | شیراز</span><h2>خدمات اداری و اینترنتی، با همراهی یک تیم پاسخ‌گو</h2><p>برای ثبت درخواست، پیگیری امور سامانه‌ای و آماده‌سازی مدارک، روی پویش حساب کنید.</p><div class="hero-actions"><a class="btn" href="https://wa.me/989179143002">ثبت درخواست در واتساپ</a><a class="btn secondary" href="#services">دیدن خدمات</a></div></div><img class="workspace-visual" src="https://raw.githubusercontent.com/khedriazam60-sudo/pouyesh-digital/main/workspace-illustration.svg" alt="تصویر فضای کاری دیجیتال پویش" loading="eager" decoding="async"></div></section>
 <section id="services"><div class="wrap"><div class="section-head"><span>خدمات ما</span><h2>از کارهای روزمره تا امور تخصصی</h2><p>برای دریافت جزئیات هر خدمت با ما تماس بگیرید.</p></div><div class="grid">
 <article class="service"><div class="ico">🏛️</div><h3>ستاد ایران</h3><p>ثبت‌نام، امور سامانه و پیگیری خدمات مرتبط با ستاد ایران.</p><a class="service-more" href="services-setad-iran.html">جزئیات خدمت ←</a></article>
