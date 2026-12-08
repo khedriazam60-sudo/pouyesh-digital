@@ -3,7 +3,7 @@
 Only same-domain official deep links with explicit registration-related wording are emitted.
 Dates are left null unless an explicit Gregorian date is found in the source page.
 """
-import json, re, time
+import json, re, time, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -21,7 +21,7 @@ KEYWORDS = (
     "دفترچه", "انتخاب رشته", "کارت ورود", "نتایج"
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.0 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
-MAX_BYTES = 1_500_000
+MAX_BYTES = 1_500_000\nRSS_SOURCES = [("بانک مرکزی", "https://www.cbi.ir/NewsRss.aspx?ln=fa", "www.cbi.ir")]
 
 def norm(s):
     return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
@@ -55,6 +55,44 @@ def fetch(url):
             return ""
         return res.read(MAX_BYTES).decode(res.headers.get_content_charset() or "utf-8", "replace")
 
+def collect_rss():
+    collected, errors = [], []
+    for source_name, feed_url, allowed_host in RSS_SOURCES:
+        try:
+            req = Request(feed_url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml"})
+            with urlopen(req, timeout=20) as res:
+                raw = res.read(MAX_BYTES)
+            root = ET.fromstring(raw)
+            for item in root.findall(".//item"):
+                title = norm(item.findtext("title"))
+                link = norm(item.findtext("link"))
+                description = norm(item.findtext("description"))
+                pub = norm(item.findtext("pubDate"))
+                if not title or not link or not any(norm(k) in title for k in KEYWORDS):
+                    continue
+                u = urlparse(link)
+                if u.scheme != "https" or u.hostname not in (allowed_host, "www." + allowed_host):
+                    continue
+                published = None
+                if pub:
+                    try:
+                        from email.utils import parsedate_to_datetime
+                        published = parsedate_to_datetime(pub).astimezone(timezone.utc).isoformat()
+                    except Exception:
+                        pass
+                collected.append({
+                    "title": title,
+                    "summary": re.sub(r"<[^>]+>", " ", description)[:360],
+                    "source_name": source_name,
+                    "source_url": feed_url,
+                    "registration_url": link,
+                    "published_at": published,
+                    "checked_at": datetime.now(timezone.utc).isoformat()
+                })
+        except Exception as exc:
+            errors.append({"source": source_name + " RSS", "error": str(exc)[:180]})
+    return collected, errors
+
 def explicit_date(html):
     patterns = [
         r'<time[^>]+datetime=["\'](\d{4}-\d{2}-\d{2})',
@@ -72,7 +110,7 @@ def explicit_date(html):
     return None
 
 def main():
-    found, errors = {}, []
+    found, errors = {}, []\n    rss_items, rss_errors = collect_rss()\n    errors.extend(rss_errors)\n    for item in rss_items:\n        found[item["registration_url"]] = item
     for source_name, base in SOURCES:
         host = urlparse(base).hostname
         try:
