@@ -1,5 +1,6 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-08T18:18:08.622660+00:00",
+  "method": "official-html-with-manual-review",
   "items": [
     {
       "id": "tax-vat-1405-10-01",
@@ -51,6 +52,36 @@
       "registration_url": "https://newsroom.tamin24.ir/news/bsth-hmt-o-stkhdm-tamn-gtmaa-aalm-shd/",
       "source_type": "newsroom_report",
       "review_required": true
+    }
+  ],
+  "source_errors": [
+    {
+      "source": "سازمان سنجش",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "مرکز آزمون جهاد دانشگاهی",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "درگاه ملی مجوزها",
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
+    },
+    {
+      "source": "سازمان امور مالیاتی کشور",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "source": "سازمان تأمین اجتماعی",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "سامانه تدارکات الکترونیکی دولت",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "source": "وزارت آموزش و پرورش",
+      "error": "<urlopen error timed out>"
     }
   ]
 }
