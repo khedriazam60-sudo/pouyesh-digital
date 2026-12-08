@@ -111,7 +111,11 @@ def explicit_date(html):
     return None
 
 def main():
-    found, errors = {}, []\n    rss_items, rss_errors = collect_rss()\n    errors.extend(rss_errors)\n    for item in rss_items:\n        found[item["registration_url"]] = item
+    found, errors = {}, []
+    rss_items, rss_errors = collect_rss()
+    errors.extend(rss_errors)
+    for item in rss_items:
+        found[item["registration_url"]] = item
     for source_name, base in SOURCES:
         host = urlparse(base).hostname
         try:
