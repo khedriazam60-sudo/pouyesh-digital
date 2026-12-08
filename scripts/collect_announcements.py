@@ -120,7 +120,14 @@ def main():
                 time.sleep(0.25)
         except Exception as exc:
             errors.append({"source": source_name, "error": str(exc)[:180]})
-    # Publish only notices with an explicit, recent publication date. Unknown dates are held back.\n    from datetime import timedelta\n    cutoff = datetime.now(timezone.utc) - timedelta(days=120)\n    dated = [x for x in found.values() if x["published_at"] and datetime.fromisoformat(x["published_at"].replace("Z", "+00:00")) >= cutoff]\n    items = sorted(dated, key=lambda x: x["published_at"], reverse=True)[:30]
+    # Publish only notices with an explicit, recent publication date. Unknown dates are held back.
+    from datetime import timedelta
+    cutoff = datetime.now(timezone.utc) - timedelta(days=120)
+    dated = [
+        x for x in found.values()
+        if x["published_at"] and datetime.fromisoformat(x["published_at"].replace("Z", "+00:00")) >= cutoff
+    ]
+    items = sorted(dated, key=lambda x: x["published_at"], reverse=True)[:30]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "method": "official-html",
