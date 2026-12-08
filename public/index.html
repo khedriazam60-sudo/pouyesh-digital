@@ -407,6 +407,7 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
 </script>
 
 <script>
+window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
 (async function loadPouyeshAnnouncements(){
  const box=document.getElementById('announcementList');
  const search=document.getElementById('announcementSearch');
@@ -436,10 +437,18 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
   });
  }
  try{
-  const res=await fetch('./data/announcements.json',{cache:'no-store'});
-  if(!res.ok)throw new Error('feed unavailable');
-  const payload=await res.json();
-  items=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  let dbItems=null;
+  try{
+   const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
+   if(result.error)throw result.error;
+   dbItems=result.data||[];
+  }catch(dbError){
+   const res=await fetch('./data/announcements.json',{cache:'no-store'});
+   if(!res.ok)throw dbError;
+   const payload=await res.json();
+   dbItems=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true);
+  }
+  items=dbItems.filter(x=>x&&x.title&&x.registration_url).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
