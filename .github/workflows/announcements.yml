@@ -1,0 +1,38 @@
+name: Update official announcements
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-announcements
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect notices from official HTML pages
+        run: python scripts/collect_announcements.py
+      - name: Commit updated JSON when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/announcements.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update official registration announcements"
+            git push
+          else
+            echo "No announcement changes."
+          fi
