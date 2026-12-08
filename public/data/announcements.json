@@ -43,13 +43,14 @@
       "id": "tamin-recruitment-plan-1405-09",
       "title": "اعلام برنامه جذب نیروی درمان و نخبگان در تأمین اجتماعی",
       "category": "استخدام و آزمون",
-      "status": "خبر اطلاع‌رسانی",
+      "status": "نیازمند تأیید منبع رسمی",
       "published_at": "2026-11-25",
       "deadline_at": null,
       "source_name": "تأمین ۲۴ به نقل از روابط عمومی سازمان تأمین اجتماعی",
       "summary": "در خبر منتشرشده از برنامه‌ریزی برای آزمون استخدامی جهت جذب بیش از ۴ هزار نیروی حوزه درمان و ۵۰۰ نخبه خبر داده شده است. این خبر به‌معنای آغاز ثبت‌نام نیست؛ تا زمان انتشار دفترچه، شرایط، زمان‌بندی و لینک ثبت‌نام رسمی، آن را صرفاً خبرِ برنامه‌ریزی استخدامی در نظر بگیرید.",
       "registration_url": "https://newsroom.tamin24.ir/news/bsth-hmt-o-stkhdm-tamn-gtmaa-aalm-shd/",
-      "source_type": "newsroom_report"
+      "source_type": "newsroom_report",
+      "review_required": true
     }
   ]
 }
