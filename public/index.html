@@ -402,7 +402,7 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
    const heading=document.createElement('strong');heading.textContent=item.title;
    const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به منبع رسمی مراجعه کنید.';
    const meta=document.createElement('small');meta.textContent=(item.source_name||'منبع رسمی')+' • '+new Date(item.published_at).toLocaleDateString('fa-IR');
-   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده اطلاعیه و سامانه ثبت‌نام ↗';
+   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر و منبع رسمی ↗';
    card.append(heading,desc,meta,link);box.append(card);
   });
  }catch(e){
