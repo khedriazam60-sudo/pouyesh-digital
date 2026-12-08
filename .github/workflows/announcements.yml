@@ -1,7 +1,7 @@
 name: Update official announcements
 
 on:
-  schedule:
+  push:\n    paths:\n      - "scripts/collect_announcements.py"\n      - ".github/workflows/announcements.yml"\n  schedule:
     - cron: "30 4 * * *"
   workflow_dispatch:
 
