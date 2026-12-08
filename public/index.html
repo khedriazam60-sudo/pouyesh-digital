@@ -406,6 +406,8 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
 }
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="/supabase-config.js"></script>
 <script>
 window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
 (async function loadPouyeshAnnouncements(){
