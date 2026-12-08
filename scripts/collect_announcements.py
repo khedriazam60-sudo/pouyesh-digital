@@ -29,7 +29,7 @@ KEYWORDS = (
     "مالیات", "بیمه", "حق بیمه", "صورتحساب"
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.1 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
-MAX_BYTES = 1_500_000
+MAX_BYTES = 800_000
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
@@ -62,7 +62,7 @@ class AnchorParser(HTMLParser):
 
 def fetch(url):
     req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
-    with urlopen(req, timeout=18) as res:
+    with urlopen(req, timeout=8) as res:
         if "html" not in res.headers.get("Content-Type", "").lower():
             return ""
         return res.read(MAX_BYTES).decode(res.headers.get_content_charset() or "utf-8", "replace")
@@ -117,7 +117,7 @@ def main():
             html = fetch(base)
             parser = AnchorParser()
             parser.feed(html)
-            for anchor in parser.links:
+            for anchor in parser.links[:50]:
                 title = norm(anchor["text"])
                 if len(title) < 12 or len(title) > 220:
                     continue
