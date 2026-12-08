@@ -29,14 +29,26 @@ jobs:
           python-version: "3.12"
       - name: Collect notices from official HTML pages
         run: python scripts/collect_announcements.py
-      - name: Commit updated JSON when changed
+      - name: Commit updated JSON with safe retry on concurrent pushes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/announcements.json
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/collect_announcements.py
+            git add public/data/announcements.json
+            if git diff --cached --quiet; then
+              echo "No announcement changes."
+              exit 0
+            fi
             git commit -m "Update official registration announcements"
-            git push
-          else
-            echo "No announcement changes."
-          fi
+            if git push origin HEAD:main; then
+              echo "Announcement feed updated."
+              exit 0
+            fi
+            echo "Concurrent update detected; retrying from latest main (attempt $attempt)."
+            sleep 2
+          done
+          echo "Could not publish feed after three safe attempts."
+          exit 1
