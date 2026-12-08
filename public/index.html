@@ -218,6 +218,26 @@ footer{background:#061a2e}
 .photo-hero-grid .workspace-visual{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;border-radius:22px;border:1px solid #d5e8ed;box-shadow:0 18px 42px #082a4320}
 @media(max-width:680px){.photo-hero-grid .workspace-visual{max-height:260px}}
 </style>
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.announcement-tools{max-width:900px;margin:0 auto 14px;display:grid;gap:12px}
+#announcementSearch{width:100%;border:1px solid #d5e3eb;border-radius:12px;padding:13px 15px;font:inherit;background:#fff;color:var(--navy);outline:none}
+#announcementSearch:focus{border-color:var(--teal);box-shadow:0 0 0 3px #10b9ad20}
+.announcement-filters{display:flex;gap:8px;flex-wrap:wrap}
+.announcement-filter{border:1px solid #d7e5eb;background:#fff;color:#35546a;padding:7px 13px;border-radius:30px;font:inherit;font-size:.82rem;cursor:pointer}
+.announcement-filter[aria-pressed="true"]{background:#0b7777;color:#fff;border-color:#0b7777}
+.announcement-item{padding:17px 0}
+.announcement-item:first-child{padding-top:2px}
+.announcement-item .announcement-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.announcement-tag,.announcement-deadline{display:inline-flex;align-items:center;border-radius:30px;padding:4px 9px;font-size:.75rem;font-weight:700}
+.announcement-tag{background:#e8f6f5;color:#087b75}
+.announcement-deadline{background:#fff4df;color:#8b5a08}
+.announcement-item a{margin-top:9px}
+.announcement-no-results{padding:22px;text-align:center;color:#637789}
+@media(max-width:600px){#announcementSearch{font-size:16px}.announcement-filter{font-size:.76rem}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html" aria-label="کافی‌نت پویش پرداز، صفحه اصلی"><img class="brand-mark" src="https://raw.githubusercontent.com/khedriazam60-sudo/pouyesh-digital/main/logo.svg" alt="نشان کافی‌نت پویش پرداز" width="48" height="48" fetchpriority="high"><span class="brand-name"><span>کافی‌نت پویش پرداز</span><small>POUYESH DIGITAL SERVICES</small></span></a><nav class="links" aria-label="ناوبری اصلی"><a href="#announcements">اخبار و اطلاعیه‌ها</a><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#gallery">گالری</a><a href="shop.html">فروشگاه فایل</a><a href="#faq">سؤالات</a><a href="#contact">تماس با ما</a></nav><a class="btn secondary" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">پیام در بله</a><a class="btn" href="tel:09179143002" aria-label="تماس فوری با کافی‌نت پویش پرداز">تماس فوری</a></div></header>
@@ -228,6 +248,12 @@ footer{background:#061a2e}
       <span>آخرین خبرها و فرصت‌ها</span>
       <h2 id="announcements-title">اخبار و اطلاعیه‌های مهم</h2>
       <p>خبرهای کاربردی و مهلت‌های مهم خدمات اداری، مالیاتی، تأمین اجتماعی، ثبت‌نام‌ها و فراخوان‌ها</p>
+    </div>
+
+    <div class="announcement-tools">
+      <label class="sr-only" for="announcementSearch">جست‌وجو در خبرها</label>
+      <input id="announcementSearch" type="search" placeholder="جست‌وجو در خبرها و اطلاعیه‌ها..." autocomplete="off">
+      <div id="announcementFilters" class="announcement-filters" aria-label="دسته‌بندی خبرها"></div>
     </div>
     <div class="announcement-panel" id="announcementList" aria-live="polite">
       <div class="announcement-empty"><span aria-hidden="true">📢</span><div><strong>در حال دریافت اطلاعیه‌های جدید...</strong><p>اطلاعیه‌های ثبت‌نام اینترنتی از منابع رسمی بررسی می‌شوند.</p></div></div>
@@ -383,34 +409,45 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
 <script>
 (async function loadPouyeshAnnouncements(){
  const box=document.getElementById('announcementList');
+ const search=document.getElementById('announcementSearch');
+ const filters=document.getElementById('announcementFilters');
  if(!box)return;
- try{
-  const res=await fetch('./data/announcements.json',{cache:'no-store'});
-  if(!res.ok)throw new Error('announcements unavailable');
-  const payload=await res.json();
-  const items=Array.isArray(payload.items)?payload.items:[];
+ let items=[];
+ let activeCategory='همه';
+ const escDate=value=>{if(!value)return 'تاریخ انتشار نامشخص';const d=new Date(value);return Number.isNaN(d.getTime())?'تاریخ انتشار نامشخص':d.toLocaleDateString('fa-IR')};
+ function render(){
+  const q=(search?.value||'').trim().toLocaleLowerCase('fa-IR');
+  const visible=items.filter(item=>(activeCategory==='همه'||item.category===activeCategory)&&(!q||[item.title,item.summary,item.category,item.source_name].join(' ').toLocaleLowerCase('fa-IR').includes(q)));
   box.replaceChildren();
-  if(!items.length){
-   const empty=document.createElement('div');empty.className='announcement-empty';
-   const ico=document.createElement('span');ico.textContent='📢';ico.setAttribute('aria-hidden','true');
-   const body=document.createElement('div');const title=document.createElement('strong');title.textContent='در حال حاضر اطلاعیهٔ رسمیِ تأییدشده‌ای برای نمایش پیدا نشده است';
-   const desc=document.createElement('p');desc.textContent='منابع رسمی به‌صورت روزانه بررسی می‌شوند؛ فقط موارد دارای صفحهٔ جزئیات معتبر نمایش داده خواهند شد.';
-   body.append(title,desc);empty.append(ico,body);box.append(empty);return;
-  }
-  items.slice(0,8).forEach(item=>{
-   if(!item.title||!item.registration_url)return;
+  if(!visible.length){const empty=document.createElement('div');empty.className='announcement-no-results';empty.textContent=items.length?'موردی با این جست‌وجو پیدا نشد.':'هنوز اطلاعیه تأییدشده‌ای برای نمایش ثبت نشده است.';box.append(empty);return}
+  visible.slice(0,12).forEach(item=>{
    const card=document.createElement('article');card.className='announcement-item';
-   const heading=document.createElement('strong');heading.textContent=item.title;
-   const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به صفحهٔ رسمی اطلاعیه مراجعه کنید.';
-   const meta=document.createElement('small');
-   const date=item.published_at?new Date(item.published_at).toLocaleDateString('fa-IR'):'تاریخ انتشار در صفحه مشخص نشده';
-   meta.textContent=(item.source_name||'منبع رسمی')+' • '+date;
-   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر و منبع رسمی ↗';
+   const heading=document.createElement('strong');heading.textContent=item.title||'بدون عنوان';
+   const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به منبع اصلی مراجعه کنید.';
+   const meta=document.createElement('div');meta.className='announcement-meta';
+   const category=document.createElement('span');category.className='announcement-tag';category.textContent=item.category||'عمومی';
+   const date=document.createElement('small');date.textContent=(item.source_name||'منبع')+' • '+escDate(item.published_at);
+   meta.append(category,date);
+   if(item.deadline_at){const deadline=document.createElement('span');deadline.className='announcement-deadline';const dt=new Date(item.deadline_at);deadline.textContent='مهلت: '+escDate(item.deadline_at)+(dt.getTime()<Date.now()?' (پایان‌یافته)':'');meta.append(deadline)}
+   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده متن کامل و منبع اصلی ↗';
    card.append(heading,desc,meta,link);box.append(card);
   });
- }catch(e){
-  box.textContent='در حال حاضر دریافت اطلاعیه‌ها ممکن نیست. لطفاً کمی بعد دوباره مراجعه کنید.';
  }
+ try{
+  const res=await fetch('./data/announcements.json',{cache:'no-store'});
+  if(!res.ok)throw new Error('feed unavailable');
+  const payload=await res.json();
+  items=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
+  filters?.replaceChildren();
+  categories.forEach(category=>{
+   const button=document.createElement('button');button.type='button';button.className='announcement-filter';button.textContent=category;button.setAttribute('aria-pressed',String(category===activeCategory));
+   button.addEventListener('click',()=>{activeCategory=category;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===activeCategory)));render()});
+   filters?.append(button);
+  });
+  search?.addEventListener('input',render);
+  render();
+ }catch(error){box.textContent='دریافت خبرها ممکن نشد. لطفاً کمی بعد دوباره مراجعه کنید.'}
 })();
 </script>
 </body></html>
