@@ -21,7 +21,8 @@ KEYWORDS = (
     "دفترچه", "انتخاب رشته", "کارت ورود", "نتایج"
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.0 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
-MAX_BYTES = 1_500_000\nRSS_SOURCES = [("بانک مرکزی", "https://www.cbi.ir/NewsRss.aspx?ln=fa", "www.cbi.ir")]
+MAX_BYTES = 1_500_000
+RSS_SOURCES = [("بانک مرکزی", "https://www.cbi.ir/NewsRss.aspx?ln=fa", "www.cbi.ir")]
 
 def norm(s):
     return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
