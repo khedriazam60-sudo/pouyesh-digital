@@ -206,20 +206,28 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
  };
  document.getElementById('productOrderForm').addEventListener('submit',async e=>{
    e.preventDefault();
-   const form=e.currentTarget,btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='در حال ثبت...';
+   const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),result=document.getElementById('orderResult');
    const opt=document.getElementById('orderFormat').selectedOptions[0];
-   const payload={customer_name:document.getElementById('buyerName').value.trim(),phone:document.getElementById('buyerPhone').value.trim(),email:document.getElementById('buyerEmail').value.trim()||null,product_id:document.getElementById('orderProductId').value,product_title:document.getElementById('orderProductTitle').value,format:opt.value,amount_toman:Number(opt.dataset.price),payment_status:'pending'};
-   const orderNumber='POU-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
-   payload.order_number=orderNumber;
-   const {error}=await sb.from('pouyesh_orders').insert(payload);
-   const result=document.getElementById('orderResult');
-   if(error){result.textContent='ثبت سفارش انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}
-   else{
+   if(!opt){result.textContent='لطفاً ابتدا فرمت فایل را انتخاب کنید.';return}
+   const phone=document.getElementById('buyerPhone').value.trim();
+   if(phone.replace(/\\D/g,'').length<10){result.textContent='لطفاً شماره همراه معتبر وارد کنید.';return}
+   btn.disabled=true;btn.textContent='در حال ثبت...';result.textContent='';
+   try{
+     const payload={customer_name:document.getElementById('buyerName').value.trim(),phone,email:document.getElementById('buyerEmail').value.trim()||null,product_id:document.getElementById('orderProductId').value,product_title:document.getElementById('orderProductTitle').value,format:opt.value,amount_toman:Number(opt.dataset.price),payment_status:'pending'};
+     const orderNumber='POU-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
+     payload.order_number=orderNumber;
+     const {error}=await sb.from('pouyesh_orders').insert(payload);
+     if(error)throw error;
      result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش شما با موفقیت ثبت شد.</strong><p>شماره سفارش: <b dir="ltr">'+esc(orderNumber)+'</b></p><div class="payment-card"><span class="payment-kicker">مرحله بعدی</span><h3>سفارش شما ثبت شد</h3><div class="payment-row"><span>محصول</span><b>'+esc(payload.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(payload.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ سفارش</span><strong>'+Number(payload.amount_toman).toLocaleString("fa-IR")+' تومان</strong></div><p class="payment-warning">برای جلوگیری از واریز اشتباه، اطلاعات پرداخت پس از تأیید پشتیبانی در اختیارتان قرار می‌گیرد. لطفاً تا دریافت تأیید و مشخصات رسمی پرداخت، وجهی واریز نکنید.</p><ol class="payment-steps"><li>شماره سفارش را یادداشت کنید.</li><li>از طریق واتساپ با پشتیبانی تماس بگیرید.</li><li>پس از تأیید پرداخت، فایل Word خریداری‌شده تحویل داده می‌شود.</li></ol></div></div>';
      const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان. رسید پرداخت را ارسال می‌کنم.');
      result.innerHTML+='<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال شماره سفارش و رسید در واتساپ</a>';
+     form.reset();
+   }catch(error){
+     console.error('Pouyesh order submission failed:',error);
+     result.textContent='ثبت سفارش در حال حاضر انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره تلاش کنید یا از واتساپ پیام دهید.';
+   }finally{
+     btn.disabled=false;btn.textContent='ثبت سفارش';
    }
-   btn.disabled=false;btn.textContent='ثبت سفارش';
  });
 })();
 </script>
