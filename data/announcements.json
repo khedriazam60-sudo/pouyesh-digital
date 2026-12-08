@@ -1,6 +1,19 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-08T17:09:57.888494+00:00",
   "method": "official-html",
   "items": [],
-  "source_errors": []
+  "source_errors": [
+    {
+      "source": "سازمان سنجش",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "مرکز آزمون جهاد دانشگاهی",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "درگاه ملی مجوزها",
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
+    }
+  ]
 }
