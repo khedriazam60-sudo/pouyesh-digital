@@ -426,8 +426,10 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
    const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به منبع اصلی مراجعه کنید.';
    const meta=document.createElement('div');meta.className='announcement-meta';
    const category=document.createElement('span');category.className='announcement-tag';category.textContent=item.category||'عمومی';
+   meta.append(category);
+   if(item.status){const state=document.createElement('span');state.className='announcement-tag';state.textContent=item.status;meta.append(state)}
    const date=document.createElement('small');date.textContent=(item.source_name||'منبع')+' • '+escDate(item.published_at);
-   meta.append(category,date);
+   meta.append(date);
    if(item.deadline_at){const deadline=document.createElement('span');deadline.className='announcement-deadline';const dt=new Date(item.deadline_at);deadline.textContent='مهلت: '+escDate(item.deadline_at)+(dt.getTime()<Date.now()?' (پایان‌یافته)':'');meta.append(deadline)}
    const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده متن کامل و منبع اصلی ↗';
    card.append(heading,desc,meta,link);box.append(card);
@@ -437,7 +439,7 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
   const res=await fetch('./data/announcements.json',{cache:'no-store'});
   if(!res.ok)throw new Error('feed unavailable');
   const payload=await res.json();
-  items=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  items=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
