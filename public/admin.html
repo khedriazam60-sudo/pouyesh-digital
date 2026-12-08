@@ -24,7 +24,7 @@
 </section>
 <section id="appPanel" class="hidden">
 <div class="panel row" style="justify-content:space-between"><div><strong id="userLabel"></strong><div class="muted">دسترسی مدیر تأیید شده است.</div></div><button id="logoutBtn" class="secondary">خروج</button></div>
-<div class="tabs"><button class="active" data-tab="productsTab">محصولات</button><button data-tab="ordersTab">سفارش‌ها</button></div>
+<div class="tabs"><button class="active" data-tab="productsTab">محصولات</button><button data-tab="ordersTab">سفارش‌ها</button><button data-tab="announcementsTab">اخبار و اطلاعیه‌ها</button></div>
 <section id="productsTab" class="panel">
 <h2>افزودن یا ویرایش محصول</h2>
 <form id="productForm" class="grid">
@@ -45,6 +45,30 @@
 <div id="productMsg" class="msg hidden"></div>
 </section>
 <section id="ordersTab" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>سفارش‌ها</h2><button id="refreshOrders" class="secondary">به‌روزرسانی</button></div><div id="ordersList">در حال بارگذاری...</div></section>
+<section id="announcementsTab" class="panel hidden">
+ <div class="row" style="justify-content:space-between"><h2>تحریریه اخبار و اطلاعیه‌ها</h2><button id="refreshAnnouncements" class="secondary" type="button">به‌روزرسانی فهرست</button></div>
+ <p class="muted">خبرهای تازه ابتدا پیش‌نویس هستند. فقط پس از بررسی منبع، فعال‌کردن «تأیید شده» و «نمایش عمومی» آن‌ها را منتشر کنید.</p>
+ <form id="announcementForm" class="grid">
+  <input type="hidden" id="announcementId">
+  <div class="field full"><label for="announcementTitle">عنوان خبر</label><input id="announcementTitle" required maxlength="240"></div>
+  <div class="field full"><label for="announcementSummary">خلاصه خبر</label><textarea id="announcementSummary" required></textarea></div>
+  <div class="field"><label for="announcementCategory">دسته‌بندی</label><select id="announcementCategory"><option>استخدام و آزمون</option><option>مالیات</option><option>تأمین اجتماعی</option><option>مناقصات و مزایدات</option><option>مجوزها و کسب‌وکار</option><option>آموزش و دانشجویی</option><option>اطلاعیه عمومی</option></select></div>
+  <div class="field"><label for="announcementStatus">وضعیت نمایشی</label><select id="announcementStatus"><option>نیازمند بررسی</option><option>مهلت فعال</option><option>اطلاع‌رسانی</option><option>خبر اطلاع‌رسانی</option><option>مهلت پایان‌یافته</option></select></div>
+  <div class="field"><label for="announcementSource">نام منبع</label><input id="announcementSource" required></div>
+  <div class="field"><label for="announcementPublished">تاریخ انتشار</label><input id="announcementPublished" type="datetime-local"></div>
+  <div class="field"><label for="announcementDeadline">مهلت نهایی</label><input id="announcementDeadline" type="datetime-local"></div>
+  <div class="field"><label for="announcementSourceUrl">لینک صفحه منبع</label><input id="announcementSourceUrl" type="url" required placeholder="https://..."></div>
+  <div class="field full"><label for="announcementUrl">لینک مشاهده خبر / ثبت‌نام</label><input id="announcementUrl" type="url" required placeholder="https://..."></div>
+  <div class="field full row">
+   <label><input id="announcementReviewed" type="checkbox" style="width:auto"> منبع و اطلاعات خبر بررسی و تأیید شده است</label>
+   <label><input id="announcementActive" type="checkbox" style="width:auto"> نمایش عمومی در سایت</label>
+  </div>
+  <div class="field full row"><button type="submit" id="saveAnnouncementBtn">ذخیره خبر</button><button type="button" class="secondary" id="resetAnnouncementBtn">خبر جدید</button></div>
+ </form>
+ <div id="announcementMsg" class="msg hidden"></div>
+ <div class="divider"></div>
+ <h3>فهرست خبرها</h3><div id="announcementsAdminList">در حال بارگذاری...</div>
+</section>
 <section class="panel"><h2>فهرست محصولات</h2><div id="productsList">در حال بارگذاری...</div></section>
 </section>
 </main>
@@ -60,14 +84,14 @@ async function checkAccess(){
  if(!user){$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}
  const {data:role,error}=await sb.from('pouyesh_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(error||!role){$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');say('authMsg','حساب شما ساخته شده اما هنوز مجوز مدیریت برای این ایمیل فعال نشده است. ایمیل ثبت‌نام را برای مدیر اصلی اعلام کنید.');return}
- $('authPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('userLabel').textContent=user.email||'مدیر';loadProducts();loadOrders();
+ $('authPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('userLabel').textContent=user.email||'مدیر';loadProducts();loadOrders();loadAnnouncements();
 }
 $('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)say('authMsg',error.message);else checkAccess()};
 $('signupBtn').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('email').value.trim(),password:$('password').value});if(error)say('authMsg',error.message);else say('authMsg',data.session?'حساب ساخته شد.':'ایمیل تأیید برای شما ارسال شد. پس از تأیید، وارد شوید.')};
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();checkAccess()};
 $('resetForm').onclick=()=>resetForm();
 function resetForm(){ $('productForm').reset();$('productId').value='';$('category').value='جزوه آموزشی'; }
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('productsTab').classList.toggle('hidden',b.dataset.tab!=='productsTab');$('ordersTab').classList.toggle('hidden',b.dataset.tab!=='ordersTab')});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['productsTab','ordersTab','announcementsTab'].forEach(id=>$(id).classList.toggle('hidden',b.dataset.tab!==id));if(b.dataset.tab==='announcementsTab')loadAnnouncements()});
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function loadProducts(){
  const {data,error}=await sb.from('pouyesh_products').select('*').order('created_at',{ascending:false});
@@ -90,6 +114,62 @@ $('productForm').onsubmit=async e=>{
  say('productMsg','محصول ذخیره شد. برای نمایش عمومی، گزینه انتشار را فعال کنید.');resetForm();loadProducts();
  }catch(err){say('productMsg','خطا: '+err.message)}finally{btn.disabled=false;btn.textContent='ذخیره محصول'}
 };
+
+function localDateTime(value){if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function resetAnnouncementForm(){ $('announcementForm').reset();$('announcementId').value='';$('announcementStatus').value='نیازمند بررسی';$('announcementReviewed').checked=false;$('announcementActive').checked=false;$('saveAnnouncementBtn').textContent='ذخیره خبر'; }
+async function loadAnnouncements(){
+ const {data,error}=await sb.from('pouyesh_announcements').select('*').order('published_at',{ascending:false});
+ if(error){$('announcementsAdminList').textContent='خطا در دریافت خبرها: '+error.message;return}
+ window.announcementRows=data||[];
+ $('announcementsAdminList').innerHTML=window.announcementRows.length?window.announcementRows.map(a=>'<article class="item"><div class="row" style="justify-content:space-between"><div><h3>'+escapeHtml(a.title)+'</h3><div class="muted">'+escapeHtml(a.category||'عمومی')+' · '+escapeHtml(a.source_name||'منبع نامشخص')+'</div></div><span class="status">'+(a.is_active&& !a.review_required?'منتشر شده':a.review_required?'نیازمند بررسی':'پیش‌نویس')+'</span></div><div class="muted">'+escapeHtml(a.status||'')+(a.deadline_at?' · مهلت: '+new Date(a.deadline_at).toLocaleString('fa-IR'):'')+'</div><div class="row" style="margin-top:8px"><button class="secondary" onclick="editAnnouncement(\''+a.id+'\')">ویرایش</button><button class="secondary" onclick="toggleAnnouncement(\''+a.id+'\','+(!a.is_active)+')">'+(a.is_active?'مخفی‌کردن':'فعال‌کردن')+'</button><button class="danger" onclick="deleteAnnouncement(\''+a.id+'\')">حذف</button></div></article>').join(''):'هنوز خبری ثبت نشده است.';
+}
+window.editAnnouncement=id=>{
+ const a=window.announcementRows.find(x=>x.id===id);if(!a)return;
+ $('announcementId').value=a.id;$('announcementTitle').value=a.title||'';$('announcementSummary').value=a.summary||'';
+ $('announcementCategory').value=a.category||'اطلاعیه عمومی';$('announcementStatus').value=a.status||'نیازمند بررسی';
+ $('announcementSource').value=a.source_name||'';$('announcementPublished').value=localDateTime(a.published_at);
+ $('announcementDeadline').value=localDateTime(a.deadline_at||a.expires_at);
+ $('announcementSourceUrl').value=a.source_url||'';$('announcementUrl').value=a.registration_url||'';
+ $('announcementReviewed').checked=!a.review_required;$('announcementActive').checked=!!a.is_active;
+ $('saveAnnouncementBtn').textContent='ذخیره تغییرات';window.scrollTo({top:0,behavior:'smooth'});
+};
+window.toggleAnnouncement=async(id,active)=>{
+ const {error}=await sb.from('pouyesh_announcements').update({is_active:active,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error)alert(error.message);loadAnnouncements();
+};
+window.deleteAnnouncement=async id=>{
+ if(!confirm('این خبر برای همیشه حذف شود؟'))return;
+ const {error}=await sb.from('pouyesh_announcements').delete().eq('id',id);
+ if(error)alert(error.message);loadAnnouncements();
+};
+$('announcementForm').onsubmit=async e=>{
+ e.preventDefault();const btn=$('saveAnnouncementBtn');btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{
+  const id=$('announcementId').value;
+  const deadline=$('announcementDeadline').value;
+  const published=$('announcementPublished').value;
+  const payload={
+   title:$('announcementTitle').value.trim(),summary:$('announcementSummary').value.trim(),
+   category:$('announcementCategory').value,status:$('announcementStatus').value,
+   source_name:$('announcementSource').value.trim(),source_url:$('announcementSourceUrl').value.trim(),
+   registration_url:$('announcementUrl').value.trim(),
+   published_at:published?new Date(published).toISOString():new Date().toISOString(),
+   deadline_at:deadline?new Date(deadline).toISOString():null,
+   expires_at:deadline?new Date(deadline).toISOString():null,
+   review_required:!$('announcementReviewed').checked,is_active:$('announcementActive').checked,
+   updated_at:new Date().toISOString()
+  };
+  if(!payload.source_url.startsWith('https://')||!payload.registration_url.startsWith('https://'))throw new Error('لینک منبع و لینک خبر باید با https شروع شوند.');
+  const result=id?await sb.from('pouyesh_announcements').update(payload).eq('id',id):await sb.from('pouyesh_announcements').insert(payload);
+  if(result.error)throw result.error;
+  say('announcementMsg',payload.is_active&&!payload.review_required?'خبر ذخیره و برای نمایش عمومی آماده شد.':'خبر ذخیره شد اما تا تأیید و فعال‌سازی، عمومی نمایش داده نمی‌شود.');
+  resetAnnouncementForm();await loadAnnouncements();
+ }catch(err){say('announcementMsg','خطا: '+err.message)}
+ finally{btn.disabled=false;btn.textContent='ذخیره خبر'}
+};
+$('refreshAnnouncements').onclick=loadAnnouncements;
+$('resetAnnouncementBtn').onclick=resetAnnouncementForm;
+
 async function loadOrders(){
  const {data,error}=await sb.from('pouyesh_orders').select('*').order('created_at',{ascending:false}).limit(100);
  if(error){$('ordersList').textContent=error.message;return}
