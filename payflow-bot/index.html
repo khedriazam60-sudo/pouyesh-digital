@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>PAYFLOW | Task Center</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2b;--panel2:#172238;--line:#24334c;--muted:#91a2bc;--text:#eef4ff;--cyan:#54d6cf;--green:#62dfa4;--violet:#9b8cff;--amber:#f5c46b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d3154 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.13em}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#50d9d1,#6e82ff);color:#07121d;font-weight:950;font-size:21px;box-shadow:0 8px 30px #4cd4d033}.status{border:1px solid #6b5931;background:#2c2416;color:#f7d58f;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.08em}.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:18px}.card{background:linear-gradient(145deg,#151f33,#101827);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 40px #0002}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:800}.balance{font-size:clamp(34px,5vw,48px);font-weight:850;letter-spacing:-.05em;margin:8px 0}.balance small{font-size:15px;color:#a8b7ce;letter-spacing:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.mini{background:#0d1524;border:1px solid #263650;border-radius:15px;padding:14px}.mini strong{display:block;font-size:21px;margin-top:5px}.green{color:var(--green)}.cyan{color:var(--cyan)}.violet{color:#b4a9ff}.amber{color:var(--amber)}.note{color:var(--muted);font-size:12px;margin-top:12px}.daily{display:flex;flex-direction:column;justify-content:space-between;gap:16px}.daily .rate{font-size:36px;font-weight:850;color:var(--cyan);margin:7px 0}.formula{background:#0d1524;border:1px solid #263650;padding:13px;border-radius:13px;color:#b9c9df;font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.tokens{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.token{display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--text);transition:.2s}.token:hover,.token.active{border-color:#5a9da9;transform:translateY(-2px);background:#17263a}.coin{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}.c1{background:#173f49;color:#6ce4d9}.c2{background:#302954;color:#c0b5ff}.c3{background:#49351e;color:#ffd28a}.c4{background:#1f3b2e;color:#8ce5b1}.token-info{flex:1;min-width:0}.token-info strong{display:block;font-size:15px}.token-info span{color:var(--muted);font-size:12px}.token-arrow{color:#7d91ad;font-size:22px}.task-area{margin-top:16px}.task-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.task{background:#101a2b;border:1px solid var(--line);border-radius:18px;padding:18px}.task-top{display:flex;justify-content:space-between;gap:12px}.task h3{margin:0;font-size:15px}.task p{margin:7px 0 14px;color:var(--muted);font-size:13px}.reward{color:var(--green);font-weight:800;white-space:nowrap}.task button,.primary{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(100deg,#54d6cf,#8ba4ff);color:#07131f;font-weight:850}.task button:disabled{background:#29364a;color:#9aa9bd;cursor:default}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 12px}.tab{border:1px solid var(--line);background:#101827;color:#aebdd2;border-radius:12px;padding:10px 14px}.tab.active{background:#1b3444;color:#79e5dd;border-color:#397e85}.panel{display:none}.panel.active{display:block}.rows{border:1px solid var(--line);border-radius:17px;overflow:hidden}.row{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border-bottom:0}.row span:last-child{color:var(--muted)}.empty{padding:24px;color:var(--muted);text-align:center}.warning{margin-top:20px;border:1px solid #65512b;background:#241e14;color:#e8d2a3;border-radius:15px;padding:14px;font-size:12px}.footer{margin-top:24px;color:#73839b;font-size:11px;text-align:center}@media(max-width:760px){.hero{grid-template-columns:1fr}.tokens,.task-list{grid-template-columns:1fr}.shell{padding:20px 14px 50px}.card{padding:18px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">P</div><div>PAYFLOW <div style="font-size:10px;color:#8fa3bf;letter-spacing:.2em;font-weight:650">TASK ECOSYSTEM</div></div></div><div class="status">DEMO MODE · NO REAL FUNDS</div></header>
+<section class="hero">
+<div class="card">
+<div class="eyebrow">Total demo balance</div><div class="balance" id="totalBalance">1,125.50 <small>USDT</small></div>
+<div class="split">
+<div class="mini"><div class="eyebrow">Principal balance</div><strong id="principal" class="cyan">1,000.00</strong><span class="note">USDT · test value</span></div>
+<div class="mini"><div class="eyebrow">Task rewards</div><strong id="rewards" class="green">125.50</strong><span class="note">USDT · test value</span></div>
+</div><div class="note">Principal and task rewards are tracked separately.</div>
+</div>
+<div class="card daily"><div><div class="eyebrow">Principal return preview</div><div class="rate">1% <span style="font-size:14px;color:#a8b7ce">daily</span></div><div class="note">Calculated on the remaining principal balance, not as investment profit.</div></div><div class="formula">Example only: 1,000.00 × 1% = 10.00 USDT principal returned. Remaining principal: 990.00 USDT.</div></div>
+</section>
+<div class="section-head"><div><h2>Project tokens</h2><p>Choose a project to view its available tasks</p></div><div class="eyebrow">4 PROJECTS</div></div>
+<section class="tokens" id="tokens">
+<button class="token active" data-token="ALPHA"><div class="coin c1">A</div><div class="token-info"><strong>ALPHA</strong><span>Daily activity · 2 tasks</span></div><div class="token-arrow">›</div></button>
+<button class="token" data-token="NOVA"><div class="coin c2">N</div><div class="token-info"><strong>NOVA</strong><span>Community · 2 tasks</span></div><div class="token-arrow">›</div></button>
+<button class="token" data-token="ORBIT"><div class="coin c3">O</div><div class="token-info"><strong>ORBIT</strong><span>Learning · 2 tasks</span></div><div class="token-arrow">›</div></button>
+<button class="token" data-token="ZEN"><div class="coin c4">Z</div><div class="token-info"><strong>ZEN</strong><span>Weekly activity · 2 tasks</span></div><div class="token-arrow">›</div></button>
+</section>
+<section class="task-area"><div class="section-head"><div><h2 id="taskTitle">ALPHA tasks</h2><p>Submit a task for review. Rewards are demo-only.</p></div></div><div class="task-list" id="taskList"></div></section>
+<nav class="tabs"><button class="tab active" data-panel="history">Activity</button><button class="tab" data-panel="withdraw">Withdrawals</button><button class="tab" data-panel="rules">How it works</button></nav>
+<section class="panel active" id="history"><div class="rows" id="activityRows"><div class="empty">No activity yet. Choose a task above to begin.</div></div></section>
+<section class="panel" id="withdraw"><div class="rows"><div class="row"><strong>Task rewards</strong><span>Demo withdrawal flow · disabled</span></div><div class="row"><strong>Principal return</strong><span>Demo calculation · no transfer</span></div><div class="empty">Real withdrawals are not enabled in this prototype.</div></div></section>
+<section class="panel" id="rules"><div class="rows"><div class="row"><strong>Task rewards</strong><span>Earned only after a task is reviewed and approved.</span></div><div class="row"><strong>Principal return</strong><span>1% of the remaining principal balance per day.</span></div><div class="row"><strong>Accounting</strong><span>Separate balances and ledger entries.</span></div><div class="row"><strong>Settlement</strong><span>Weekly settlement is a planned workflow, not an active payment.</span></div></div></section>
+<div class="warning"><strong>Prototype notice:</strong> This interface uses illustrative sample values and local demo interactions. No token is being listed or traded, no real reward is promised, and no deposit, withdrawal, or payment is processed.</div>
+<div class="footer">PAYFLOW · PRIVATE PROJECT PREVIEW · v0.1</div>
+</div>
+<script>
+const data={
+ ALPHA:[['Daily check-in','Open the project and review the daily update','0.50'],['Read the guide','Read the short project introduction','2.00']],
+ NOVA:[['Community pulse','Review the community announcement','1.00'],['Feedback task','Send product feedback for review','3.00']],
+ ORBIT:[['Learning card','Complete the introductory learning card','1.50'],['Knowledge check','Answer the project knowledge questions','2.50']],
+ ZEN:[['Weekly recap','Review this week’s project summary','4.00'],['Weekly feedback','Submit one suggestion for review','5.00']]
+};
+const submitted=new Set();let selected='ALPHA';const activity=[];
+const money=n=>Number(n).toFixed(2);
+function renderTasks(){document.getElementById('taskTitle').textContent=selected+' tasks';document.getElementById('taskList').innerHTML=data[selected].map((t,i)=>{const id=selected+'-'+i,done=submitted.has(id);return '<article class="task"><div class="task-top"><h3>'+t[0]+'</h3><span class="reward">+'+t[2]+' demo USDT</span></div><p>'+t[1]+'</p><button data-task="'+id+'" '+(done?'disabled':'')+'>'+(done?'Submitted for review':'Submit task')+'</button></article>'}).join('')}
+function renderActivity(){const el=document.getElementById('activityRows');el.innerHTML=activity.length?activity.map(a=>'<div class="row"><strong>'+a.name+'</strong><span>'+a.status+' · '+a.time+'</span></div>').join(''):'<div class="empty">No activity yet. Choose a task above to begin.</div>'}
+document.getElementById('tokens').addEventListener('click',e=>{const b=e.target.closest('[data-token]');if(!b)return;selected=b.dataset.token;document.querySelectorAll('.token').forEach(x=>x.classList.toggle('active',x===b));renderTasks()});
+document.getElementById('taskList').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;const id=b.dataset.task;if(submitted.has(id))return;submitted.add(id);activity.unshift({name:id.replace('-',' · ') ,status:'Pending review',time:new Date().toLocaleString()});renderTasks();renderActivity()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-panel]');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});
+renderTasks();
+</script>
+</body></html>
