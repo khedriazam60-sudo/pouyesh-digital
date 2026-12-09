@@ -474,7 +474,7 @@ try {
   const mergedItems=new Map();
   try{
    if(window.pouyeshPublicClient){
-    const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
+    const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,expires_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
     if(result.error)throw result.error;
     (result.data||[]).forEach(item=>{if(item&&item.registration_url)mergedItems.set(item.registration_url,item)});
    }
@@ -504,7 +504,7 @@ try {
    const activeRegistration=Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
    const activeSetadProcurement=Number.isFinite(deadline)&&deadline>now&&x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
    const published=Date.parse(x.published_at||'');
-   const recentRssNews=x.source_type==='rss_news_auto_published'&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000;
+   const recentRssNews=(x.source_type==='rss_news_auto_published'||x.status==='خبر تازه')&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000&&(!x.expires_at||Date.parse(x.expires_at)>now);
    return activeRegistration||activeSetadProcurement||recentRssNews;
   }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='rss_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
    if(a.deadline_at&&b.deadline_at)return Date.parse(a.deadline_at)-Date.parse(b.deadline_at);
