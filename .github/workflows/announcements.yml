@@ -27,9 +27,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect notices from official HTML pages
-        run: python scripts/collect_announcements.py
-      - name: Commit updated JSON with safe retry on concurrent pushes
+      - name: Collect and commit announcements with safe retry on concurrent pushes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
