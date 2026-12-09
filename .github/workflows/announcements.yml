@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: official-announcements
+  group: official-announcements-v2
   cancel-in-progress: false
 
 jobs:
