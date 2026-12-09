@@ -81,6 +81,45 @@ class AnchorParser(HTMLParser):
         if tag in ("p", "li", "h1", "h2", "h3", "article", "time"):
             self.texts.append("\n")
 
+class TelegramMessageParser(HTMLParser):
+    """Extract dated posts from Telegram's public channel preview."""
+    def __init__(self):
+        super().__init__()
+        self.messages = []
+        self.current = None
+
+    def _finish(self):
+        if self.current:
+            body = norm(" ".join(self.current["parts"]))
+            post = self.current.get("post", "")
+            published = self.current.get("published", "")
+            if post and body and published:
+                self.messages.append({
+                    "url": "https://t.me/" + post.lstrip("/"),
+                    "title": body[:180],
+                    "summary": body,
+                    "published": published
+                })
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if tag == "div" and "tgme_widget_message" in classes:
+            self._finish()
+            self.current = {"post": attrs.get("data-post", ""), "published": "", "parts": []}
+        elif self.current and tag == "time":
+            self.current["published"] = attrs.get("datetime", "")
+
+    def handle_data(self, data):
+        if self.current:
+            self.current["parts"].append(data)
+
+    def close(self):
+        super().close()
+        self._finish()
+
+
 def fetch(url):
     global REQUEST_COUNT
     last_error = None
@@ -205,7 +244,9 @@ def main():
             parser = AnchorParser()
             parser.feed(home)
             feed_urls = [urljoin(base, u) for u in parser.feed_links if u]
-            feed_urls.extend(urljoin(base, p) for p in ("/rss.xml", "/feed", "/rss") )
+            # Telegram channel previews are HTML pages, not RSS endpoints.
+            if urlparse(base).hostname != "t.me":
+                feed_urls.extend(urljoin(base, p) for p in ("/rss.xml", "/feed", "/rss"))
             feed_seen = set()
             for feed_url in feed_urls[:2]:
                 if feed_url in feed_seen or not trusted_https(feed_url):
@@ -244,6 +285,45 @@ def main():
                         }
                 except Exception as exc:
                     source_errors.append("feed " + urlparse(feed_url).path + ": " + str(exc)[:100])
+
+            if urlparse(base).hostname == "t.me":
+                telegram_parser = TelegramMessageParser()
+                telegram_parser.feed(home)
+                for post in telegram_parser.messages:
+                    target = post["url"].split("#")[0]
+                    title = post["title"]
+                    published = post["published"]
+                    try:
+                        parsed_date = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                        if parsed_date.tzinfo is None:
+                            parsed_date = parsed_date.replace(tzinfo=timezone.utc)
+                        published = parsed_date.astimezone(timezone.utc).isoformat()
+                    except ValueError:
+                        continue
+                    body = post["summary"]
+                    if (not trusted_https(target) or target in curated or target in found
+                            or len(title) < 12 or not any(norm(w) in norm(body) for w in KEYWORDS)
+                            or datetime.fromisoformat(published) < cutoff):
+                        continue
+                    category = category_for(title, body)
+                    if category not in AUTO_PUBLISH_CATEGORIES:
+                        continue
+                    found[target] = {
+                        "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
+                        "title": title,
+                        "summary": body[:360],
+                        "category": category,
+                        "status": "اطلاع‌رسانی",
+                        "published_at": published,
+                        "deadline_at": None,
+                        "source_name": source_name,
+                        "source_url": base,
+                        "registration_url": target,
+                        "source_type": "official_telegram_auto_published",
+                        "review_required": False,
+                        "is_active": True,
+                        "checked_at": datetime.now(timezone.utc).isoformat()
+                    }
 
             candidate_anchors = []
             for anchor in parser.links:
