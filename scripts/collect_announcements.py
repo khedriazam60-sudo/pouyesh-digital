@@ -55,13 +55,28 @@ def norm(s):
     return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
 
 def telegram_title(body):
-    # Telegram posts often begin with decorative emoji labels; prefer the
-    # first substantive segment instead of publishing a long body excerpt.
+    # Prefer the first meaningful headline segment, not a generic channel
+    # intro or a long body excerpt. Keep the final title on a word boundary.
     parts = [norm(part) for part in re.split(r"[🔷🔶📹🗓️]", body or "")]
     parts = [part for part in parts if len(part) >= 20]
+    parts = [
+        part for part in parts
+        if not re.match(r"^امروز با تأمین اجتماعی$", part)
+        and not re.match(r"^امروز با تامین اجتماعی$", part)
+    ]
     title = parts[0] if parts else norm(body)
     title = re.sub(r"^[^\\wآ-ی]+", "", title).strip(" .،؛:|-")
-    return title[:110].rstrip(" .،؛:|-")
+    limit = 140
+    if len(title) > limit:
+        shortened = title[:limit]
+        # Prefer a complete sentence when punctuation is nearby.
+        sentence_end = max(shortened.rfind("؛"), shortened.rfind("؟"), shortened.rfind("!"), shortened.rfind("."))
+        if sentence_end >= 55:
+            shortened = shortened[:sentence_end + 1]
+        else:
+            shortened = shortened.rsplit(" ", 1)[0]
+        title = shortened
+    return title.rstrip(" .،؛:|-")
 
 def trusted_https(url):
     p = urlparse(url)
