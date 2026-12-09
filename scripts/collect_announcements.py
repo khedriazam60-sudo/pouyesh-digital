@@ -266,6 +266,64 @@ def category_for(title, body):
             return category
     return "اطلاعیه عمومی"
 
+
+PERSIAN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+
+def jalali_to_gregorian(jy, jm, jd):
+    jy += 1595
+    days = -355668 + 365 * jy + (jy // 33) * 8 + ((jy % 33 + 3) // 4) + jd
+    days += (jm - 1) * 31 if jm < 7 else (jm - 7) * 30 + 186
+    gy = 400 * (days // 146097)
+    days %= 146097
+    if days > 36524:
+        gy += 100 * ((days - 1) // 36524)
+        days = (days - 1) % 36524
+        if days >= 365:
+            days += 1
+    gy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        gy += (days - 1) // 365
+        days = (days - 1) % 365
+    gd = days + 1
+    leap = gy % 4 == 0 and (gy % 100 != 0 or gy % 400 == 0)
+    month_days = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    gm = 1
+    while gm <= 12 and gd > month_days[gm - 1]:
+        gd -= month_days[gm - 1]
+        gm += 1
+    return gy, gm, gd
+
+def extract_deadline(text):
+    value = norm(text).translate(PERSIAN_DIGITS)
+    cue = re.search(r"(?:آخرین مهلت|مهلت ثبت.?نام|مهلت ارسال|مهلت دریافت|ثبت.?نام تا|تا تاریخ|تا روز|پایان ثبت.?نام|مهلت)[^0-9]{0,55}((?:14[0-9]{2}|20[0-9]{2})[/-][0-9]{1,2}[/-][0-9]{1,2})", value, re.I)
+    if not cue:
+        return None
+    try:
+        year, month, day = [int(part) for part in cue.group(1).replace("/", "-").split("-")]
+        if 1300 <= year <= 1499:
+            year, month, day = jalali_to_gregorian(year, month, day)
+        return datetime(year, month, day, 23, 59, 59, tzinfo=timezone.utc).isoformat()
+    except (ValueError, OverflowError):
+        return None
+
+REGISTRATION_TERMS = ("ثبت نام", "ثبت‌نام", "نام نویسی", "نام‌نویسی", "استخدام", "آزمون استخدامی", "جذب نیرو", "پذیرش", "انتخاب رشته", "فراخوان جذب", "ثبت درخواست")
+
+def is_active_registration(item, now=None):
+    now = now or datetime.now(timezone.utc)
+    text = norm(item.get("title", "") + " " + item.get("summary", ""))
+    deadline = item.get("deadline_at")
+    if not deadline or not any(term in text for term in REGISTRATION_TERMS):
+        return False
+    try:
+        parsed = datetime.fromisoformat(str(deadline).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed > now
+    except (TypeError, ValueError):
+        return False
+
+
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -323,7 +381,7 @@ def main():
                             "category": category,
                             "status": "اطلاع‌رسانی",
                             "published_at": published,
-                            "deadline_at": None,
+                            "deadline_at": extract_deadline(title + " " + body),
                             "source_name": source_name,
                             "source_url": base,
                             "registration_url": target,
@@ -378,7 +436,7 @@ def main():
                         "category": category,
                         "status": "اطلاع‌رسانی",
                         "published_at": published,
-                        "deadline_at": None,
+                        "deadline_at": extract_deadline(title + " " + body),
                         "source_name": source_name,
                         "source_url": base,
                         "registration_url": target,
@@ -435,7 +493,7 @@ def main():
                     "category": category,
                     "status": "اطلاع‌رسانی",
                     "published_at": published,
-                    "deadline_at": None,
+                    "deadline_at": extract_deadline(title + " " + body),
                     "source_name": source_name,
                     "source_url": base,
                     "registration_url": target,
@@ -453,15 +511,19 @@ def main():
     merged = dict(curated)
     for url, item in found.items():
         merged.setdefault(url, item)
-    items = sorted(merged.values(), key=lambda item: item.get("published_at") or "", reverse=True)[:60]
+    items = [item for item in merged.values() if is_active_registration(item)]
+    for item in items:
+        item["status"] = "ثبت‌نام فعال"
+        item["is_active"] = True
+    items = sorted(items, key=lambda item: item.get("deadline_at") or "")[:60]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "trusted-official-html-rss-atom-auto-publish-with-category-filter",
+        "method": "trusted-official-sources-active-registration-only",
         "items": items,
         "source_errors": errors
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Preserved {len(curated)} curated items; discovered {len(found)} review candidates; {len(errors)} source errors; {REQUEST_COUNT}/{MAX_HTTP_REQUESTS} HTTP attempts used.")
+    print(f"Preserved {len(curated)} curated items; discovered {len(found)} candidates; active registrations published {len(items)}; {len(errors)} source errors; {REQUEST_COUNT}/{MAX_HTTP_REQUESTS} HTTP attempts used.")
 
 if __name__ == "__main__":
     main()
