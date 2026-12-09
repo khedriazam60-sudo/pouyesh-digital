@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Collect dated candidate notices from official Iranian websites.
+"""Collect dated notice candidates from official sources.
 
-Manually curated entries in public/data/announcements.json are preserved.
-Automatically discovered entries are marked as candidates and require review
-before being promoted to verified/active notices.
+Curated entries are preserved. Automated discoveries always require manual
+review before publication.
 """
-import json, re, time
+import json
+import re
+import time
+import hashlib
+import email.utils
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 OUTPUT = Path("public/data/announcements.json")
 SOURCES = [
@@ -28,7 +33,7 @@ KEYWORDS = (
     "دفترچه", "انتخاب رشته", "کارت ورود", "نتایج", "مناقصه", "مزایده",
     "مالیات", "بیمه", "حق بیمه", "صورتحساب"
 )
-USER_AGENT = "PouyeshOfficialNoticeBot/1.1 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
+USER_AGENT = "PouyeshOfficialNoticeBot/1.2 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
@@ -36,19 +41,27 @@ TRUSTED_HOSTS = {
     "tamin.ir", "www.tamin.ir", "setadiran.ir", "www.setadiran.ir",
     "medu.gov.ir", "www.medu.gov.ir"
 }
+FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/xml", "text/xml")
 
 def norm(s):
-    return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
+    return re.sub(r"\\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
+
+def trusted_https(url):
+    p = urlparse(url)
+    return p.scheme == "https" and p.hostname in TRUSTED_HOSTS
 
 class AnchorParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.links, self.current, self.texts = [], None, []
+        self.links, self.current, self.texts, self.feed_links = [], None, [], []
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
         if tag == "a":
-            self.current = {"href": dict(attrs).get("href", ""), "text": ""}
+            self.current = {"href": attrs.get("href", ""), "text": ""}
+        if tag == "link" and "rss" in (attrs.get("type", "") + attrs.get("rel", "")).lower():
+            self.feed_links.append(attrs.get("href", ""))
         if tag in ("p", "li", "h1", "h2", "h3", "article", "time"):
-            self.texts.append("\n")
+            self.texts.append("\\n")
     def handle_data(self, data):
         if self.current is not None:
             self.current["text"] += data
@@ -58,29 +71,88 @@ class AnchorParser(HTMLParser):
             self.links.append(self.current)
             self.current = None
         if tag in ("p", "li", "h1", "h2", "h3", "article", "time"):
-            self.texts.append("\n")
+            self.texts.append("\\n")
 
 def fetch(url):
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
-    with urlopen(req, timeout=8) as res:
-        if "html" not in res.headers.get("Content-Type", "").lower():
-            return ""
-        return res.read(MAX_BYTES).decode(res.headers.get_content_charset() or "utf-8", "replace")
+    last_error = None
+    for attempt in range(2):
+        try:
+            req = Request(url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.5"
+            })
+            with urlopen(req, timeout=8) as res:
+                content_type = res.headers.get("Content-Type", "").lower()
+                if not any(t in content_type for t in ("html",) + FEED_TYPES):
+                    return "", content_type
+                data = res.read(MAX_BYTES)
+                charset = res.headers.get_content_charset() or "utf-8"
+                return data.decode(charset, "replace"), content_type
+        except HTTPError as exc:
+            last_error = exc
+            if exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                break
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+        if attempt == 0:
+            time.sleep(1.0)
+    raise last_error
 
-def explicit_date(html):
+def explicit_date(document):
     patterns = [
-        r"<time[^>]+datetime=['\"](\d{4}-\d{2}-\d{2})",
-        r'"datePublished"\s*:\s*"([^"]{10})',
-        r"<meta[^>]+(?:property|name)=['\"](?:article:published_time|date|publishdate)['\"][^>]+content=['\"](\d{4}-\d{2}-\d{2})"
+        r"<time[^>]+datetime=['\\"](\\d{4}-\\d{2}-\\d{2})",
+        r'"datePublished"\\s*:\\s*"([^"]{10})',
+        r"<meta[^>]+(?:property|name)=['\\"](?:article:published_time|date|publishdate)['\\"][^>]+content=['\\"](\\d{4}-\\d{2}-\\d{2})"
     ]
     for pattern in patterns:
-        match = re.search(pattern, html, re.I)
+        match = re.search(pattern, document, re.I)
         if match:
             try:
                 return datetime.strptime(match.group(1)[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc).isoformat()
             except ValueError:
                 pass
     return None
+
+def parse_feed(document, base):
+    entries = []
+    try:
+        root = ET.fromstring(document)
+    except ET.ParseError:
+        return entries
+    for node in root.iter():
+        tag = node.tag.rsplit("}", 1)[-1].lower()
+        if tag not in ("item", "entry"):
+            continue
+        fields = {}
+        for child in list(node):
+            key = child.tag.rsplit("}", 1)[-1].lower()
+            value = child.attrib.get("href") if key == "link" else "".join(child.itertext())
+            if key == "link" and not value:
+                value = child.attrib.get("href", "")
+            fields[key] = value.strip() if value else ""
+        link = fields.get("link", "")
+        if not link:
+            continue
+        title = norm(fields.get("title", ""))
+        summary = norm(fields.get("description") or fields.get("summary") or fields.get("content", ""))
+        raw_date = fields.get("pubdate") or fields.get("published") or fields.get("updated") or fields.get("date")
+        published = None
+        if raw_date:
+            try:
+                parsed = email.utils.parsedate_to_datetime(raw_date)
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                published = parsed.astimezone(timezone.utc).isoformat()
+            except (TypeError, ValueError, OverflowError):
+                try:
+                    parsed = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                    if parsed.tzinfo is None:
+                        parsed = parsed.replace(tzinfo=timezone.utc)
+                    published = parsed.astimezone(timezone.utc).isoformat()
+                except ValueError:
+                    pass
+        entries.append({"title": title, "url": urljoin(base, link), "summary": summary, "published": published})
+    return entries
 
 def category_for(title, body):
     text = norm(title + " " + body)
@@ -113,26 +185,64 @@ def main():
     cutoff = datetime.now(timezone.utc) - timedelta(days=120)
 
     for source_name, base in SOURCES:
+        source_errors = []
         try:
-            html = fetch(base)
+            home, content_type = fetch(base)
+            if not home:
+                raise ValueError("Homepage returned unsupported content type: " + content_type)
             parser = AnchorParser()
-            parser.feed(html)
-            for anchor in parser.links[:50]:
+            parser.feed(home)
+            feed_urls = [urljoin(base, u) for u in parser.feed_links if u]
+            feed_urls.extend(urljoin(base, p) for p in ("/rss.xml", "/feed", "/rss") )
+            feed_seen = set()
+            for feed_url in feed_urls:
+                if feed_url in feed_seen or not trusted_https(feed_url):
+                    continue
+                feed_seen.add(feed_url)
+                try:
+                    feed_doc, _ = fetch(feed_url)
+                    for entry in parse_feed(feed_doc, base):
+                        target = entry["url"].split("#")[0]
+                        title = entry["title"]
+                        published = entry["published"]
+                        if (not trusted_https(target) or target in curated or target in found
+                                or len(title) < 12 or len(title) > 220
+                                or not any(norm(w) in title for w in KEYWORDS)
+                                or not published or datetime.fromisoformat(published) < cutoff):
+                            continue
+                        body = entry["summary"]
+                        found[target] = {
+                            "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
+                            "title": title,
+                            "summary": body[:360],
+                            "category": category_for(title, body),
+                            "status": "نیازمند بررسی",
+                            "published_at": published,
+                            "deadline_at": None,
+                            "source_name": source_name,
+                            "registration_url": target,
+                            "source_type": "official_rss_candidate",
+                            "review_required": True,
+                            "checked_at": datetime.now(timezone.utc).isoformat()
+                        }
+                except Exception as exc:
+                    source_errors.append("feed " + urlparse(feed_url).path + ": " + str(exc)[:100])
+
+            for anchor in parser.links[:80]:
                 title = norm(anchor["text"])
                 if len(title) < 12 or len(title) > 220:
                     continue
                 if not any(norm(word) in title for word in KEYWORDS):
                     continue
                 target = urljoin(base, anchor["href"]).split("#")[0]
-                parsed = urlparse(target)
-                if parsed.scheme != "https" or parsed.hostname not in TRUSTED_HOSTS or target.rstrip("/") == base.rstrip("/"):
+                if not trusted_https(target) or target.rstrip("/") == base.rstrip("/"):
                     continue
-                if any(part in parsed.path.lower() for part in ("/tag/", "/category/", "/login", "/search")):
+                if any(part in urlparse(target).path.lower() for part in ("/tag/", "/category/", "/login", "/search")):
                     continue
                 if target in curated or target in found:
                     continue
                 try:
-                    detail = fetch(target)
+                    detail, _ = fetch(target)
                 except Exception:
                     continue
                 if not detail:
@@ -146,7 +256,7 @@ def main():
                 if not published or datetime.fromisoformat(published) < cutoff:
                     continue
                 found[target] = {
-                    "id": "auto-" + str(abs(hash(target))),
+                    "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
                     "title": title,
                     "summary": detail_text[:360],
                     "category": category_for(title, detail_text),
@@ -160,6 +270,8 @@ def main():
                     "checked_at": datetime.now(timezone.utc).isoformat()
                 }
                 time.sleep(0.2)
+            if source_errors:
+                errors.append({"source": source_name, "error": " | ".join(source_errors)[:180]})
         except Exception as exc:
             errors.append({"source": source_name, "error": str(exc)[:180]})
 
@@ -169,11 +281,11 @@ def main():
     items = sorted(merged.values(), key=lambda item: item.get("published_at") or "", reverse=True)[:60]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "official-html-with-manual-review",
+        "method": "official-html-rss-atom-with-manual-review",
         "items": items,
         "source_errors": errors
     }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(f"Preserved {len(curated)} curated items; discovered {len(found)} review candidates; {len(errors)} source errors.")
 
 if __name__ == "__main__":
