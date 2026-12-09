@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:22:02.366561+00:00",
+  "updated_at": "2026-12-09T17:26:03.046214+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [],
   "source_errors": [
@@ -25,7 +25,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
