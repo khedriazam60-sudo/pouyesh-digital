@@ -431,45 +431,69 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
 }
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="./supabase-config.js"></script>
 <script>
+try {
+ if(window.supabase?.createClient && window.POUYESH_SUPABASE_URL && window.POUYESH_SUPABASE_KEY){
+  window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
+ }
+}catch(clientInitError){console.warn('Supabase client initialization failed; static announcements remain available.',clientInitError);}
 (async function loadPouyeshAnnouncements(){
  const box=document.getElementById('announcementList');
  const search=document.getElementById('announcementSearch');
  const filters=document.getElementById('announcementFilters');
  const feedMeta=document.getElementById('announcementFeedMeta');
  if(!box)return;
- let items=[],activeCategory='همه';
- const formatDate=value=>{if(!value)return 'تاریخ نامشخص';const d=new Date(value);return Number.isNaN(d.getTime())?'تاریخ نامشخص':d.toLocaleDateString('fa-IR')};
+ let items=[];
+ let activeCategory='همه';
+ const escDate=value=>{if(!value)return 'تاریخ انتشار نامشخص';const d=new Date(value);return Number.isNaN(d.getTime())?'تاریخ انتشار نامشخص':d.toLocaleDateString('fa-IR')};
  function render(){
   const q=(search?.value||'').trim().toLocaleLowerCase('fa-IR');
   const visible=items.filter(item=>(activeCategory==='همه'||item.category===activeCategory)&&(!q||[item.title,item.summary,item.category,item.source_name].join(' ').toLocaleLowerCase('fa-IR').includes(q)));
   box.replaceChildren();
-  if(!visible.length){
-   const empty=document.createElement('div');empty.className='announcement-empty';
-   const ico=document.createElement('span');ico.textContent='🔎';ico.setAttribute('aria-hidden','true');
-   const body=document.createElement('div');const title=document.createElement('strong');title.textContent=items.length?'خبری با این جست‌وجو پیدا نشد':'در حال حاضر ثبت‌نام فعالی با مهلت معتبر و تأییدشده پیدا نشد';
-   const desc=document.createElement('p');desc.textContent='منابع رسمی به‌طور دوره‌ای بررسی می‌شوند؛ موارد پایان‌یافته نمایش داده نمی‌شوند.';
-   body.append(title,desc);empty.append(ico,body);box.append(empty);return;
-  }
+  if(!visible.length){const empty=document.createElement('div');empty.className='announcement-no-results';empty.textContent=items.length?'موردی با این جست‌وجو پیدا نشد.':'در حال حاضر خبر یا اطلاعیه معتبر و تازه‌ای پیدا نشد.';box.append(empty);return}
   visible.slice(0,30).forEach(item=>{
    const card=document.createElement('article');card.className='announcement-item';
    const heading=document.createElement('strong');heading.textContent=item.title||'بدون عنوان';
    const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به منبع اصلی مراجعه کنید.';
    const meta=document.createElement('div');meta.className='announcement-meta';
-   const tag=document.createElement('span');tag.className='announcement-tag';tag.textContent=item.category||'اطلاعیه عمومی';meta.append(tag);
-   if(item.status){const status=document.createElement('span');status.className='announcement-tag';status.textContent=item.status;meta.append(status)}
-   const date=document.createElement('small');date.textContent=(item.source_name||'منبع رسمی')+' • '+formatDate(item.published_at);meta.append(date);
-   if(item.deadline_at){const deadline=document.createElement('span');deadline.className='announcement-deadline';const ended=new Date(item.deadline_at).getTime()<Date.now();deadline.textContent='مهلت: '+formatDate(item.deadline_at)+(ended?' • پایان‌یافته':'');meta.append(deadline)}
-   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر و منبع اصلی ↗';
+   const category=document.createElement('span');category.className='announcement-tag';category.textContent=item.category||'عمومی';
+   meta.append(category);
+   if(item.status){const state=document.createElement('span');state.className='announcement-tag';state.textContent=item.status;meta.append(state)}
+   const date=document.createElement('small');date.textContent=(item.source_name||'منبع')+' • '+escDate(item.published_at);
+   meta.append(date);
+   if(item.deadline_at){const deadline=document.createElement('span');deadline.className='announcement-deadline';const dt=new Date(item.deadline_at);deadline.textContent='مهلت: '+escDate(item.deadline_at)+(dt.getTime()<Date.now()?' (پایان‌یافته)':'');meta.append(deadline)}
+   const link=document.createElement('a');link.href=item.registration_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده متن کامل و منبع اصلی ↗';
    card.append(heading,desc,meta,link);box.append(card);
   });
-  if(visible.length>12){const more=document.createElement('p');more.className='announcement-more';more.textContent='۳۰ خبر نخست نمایش داده شده‌اند. برای دیدن موارد دیگر، جست‌وجو یا فیلتر دسته‌بندی را محدودتر کنید.';box.append(more)}
  }
  try{
-  const res=await fetch('./data/announcements.json',{cache:'no-store'});
-  if(!res.ok)throw new Error('announcements unavailable');
-  const payload=await res.json();
-  items=(Array.isArray(payload.items)?payload.items:[]);
+  const mergedItems=new Map();
+  try{
+   if(window.pouyeshPublicClient){
+    const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,expires_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
+    if(result.error)throw result.error;
+    (result.data||[]).forEach(item=>{if(item&&item.registration_url)mergedItems.set(item.registration_url,item)});
+   }
+  }catch(dbError){
+   console.warn('Public announcements database unavailable; using the static feed.',dbError);
+  }
+  try{
+   const res=await fetch('./data/announcements.json',{cache:'no-store'});
+   if(res.ok){
+    const payload=await res.json();
+    (Array.isArray(payload.items)?payload.items:[]).forEach(item=>{
+     if(item&&item.title&&item.registration_url&&item.review_required!==true&&item.is_active!==false&&!mergedItems.has(item.registration_url)){
+      mergedItems.set(item.registration_url,item);
+     }
+    });
+   }
+  }catch(feedError){
+   console.warn('Static announcement feed unavailable.',feedError);
+  }
+  items=[...mergedItems.values()];
+  if(feedMeta)feedMeta.textContent='تعداد خبرها: '+items.length+' • آخرین بررسی: '+escDate(new Date().toISOString())+' • منابع خبری و رسمی';
   const registrationTerms=['ثبت نام','ثبت‌نام','نام نویسی','نام‌نویسی','استخدام','آزمون استخدامی','جذب نیرو','پذیرش','انتخاب رشته','فراخوان جذب','ثبت درخواست'];
   const now=Date.now();
   items=items.filter(x=>{
@@ -479,7 +503,7 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
    const activeRegistration=Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
    const activeSetadProcurement=Number.isFinite(deadline)&&deadline>now&&x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
    const published=Date.parse(x.published_at||'');
-   const recentRssNews=x.source_type==='rss_news_auto_published'&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000;
+   const recentRssNews=(x.source_type==='rss_news_auto_published'||x.status==='خبر تازه')&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000&&(!x.expires_at||Date.parse(x.expires_at)>now);
    return activeRegistration||activeSetadProcurement||recentRssNews;
   }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='rss_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
    if(a.deadline_at&&b.deadline_at)return Date.parse(a.deadline_at)-Date.parse(b.deadline_at);
@@ -495,14 +519,10 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
    filters?.append(button);
   });
   search?.addEventListener('input',render);
-  feedMeta.textContent='تعداد خبرها: '+items.length+' • آخرین به‌روزرسانی: '+formatDate(payload.updated_at)+' • نمایش بر پایه منابع رسمی';
   render();
- }catch(e){
-  console.warn('Pouyesh news feed unavailable',e);
-  box.textContent='دریافت اخبار در حال حاضر ممکن نیست. لطفاً کمی بعد دوباره مراجعه کنید.';
-  if(feedMeta)feedMeta.textContent='اتصال به سامانه اخبار برقرار نشد.';
- }
+ }catch(error){box.textContent='دریافت خبرها ممکن نشد. لطفاً کمی بعد دوباره مراجعه کنید.'}
 })();
 </script>
+
 <script defer src="/pouyesh-traffic.js"></script>
 </body></html>
