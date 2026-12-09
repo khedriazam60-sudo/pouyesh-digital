@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>PAYFLOW | Admin Review</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2b;--line:#24334c;--muted:#91a2bc;--text:#eef4ff;--cyan:#54d6cf;--green:#62dfa4;--red:#ff8585;--amber:#f5c46b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d3154 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}.shell{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-weight:900;letter-spacing:.13em}.pill{border:1px solid #6b5931;background:#2c2416;color:#f7d58f;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800}.panel,.item{background:linear-gradient(145deg,#151f33,#101827);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}.muted{color:var(--muted)}h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b1424;color:var(--text);margin:7px 0 12px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;background:var(--cyan);color:#06151a}.btn:disabled{opacity:.5;cursor:wait}.btn.red{background:#49232b;color:#ffc4c4}.btn.ghost{background:#202d43;color:var(--text)}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.meta{font-size:12px;color:var(--muted);margin:8px 0}.submission{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1424;border:1px solid var(--line);padding:13px;border-radius:12px;margin:12px 0}.reward{color:var(--green);font-weight:900}.hidden{display:none}.msg{min-height:24px;color:var(--amber);margin:8px 0}.empty{text-align:center;padding:35px;color:var(--muted)}a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div class="brand">PAYFLOW <span class="muted">/ ADMIN</span></div><span class="pill">REVIEW CONTROL</span></header>
+  <section class="panel">
+    <h1>Task submissions</h1>
+    <p class="muted">Review evidence before approving rewards. Approval deducts from the task budget and records a ledger entry atomically.</p>
+    <div id="authBox">
+      <h2>Administrator sign in</h2>
+      <form id="loginForm">
+        <label class="muted" for="email">Email</label>
+        <input class="field" id="email" type="email" autocomplete="username" required>
+        <label class="muted" for="password">Password</label>
+        <input class="field" id="password" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="sessionBox" class="hidden">
+      <div class="row"><span id="who" class="muted"></span><button id="refresh" class="btn ghost">Refresh</button><button id="logout" class="btn ghost">Sign out</button></div>
+      <div id="message" class="msg" role="status"></div>
+    </div>
+  </section>
+  <section id="queue" class="hidden">
+    <div class="row" style="justify-content:space-between;margin:18px 2px"><h2>Pending review</h2><span id="count" class="muted"></span></div>
+    <div id="items"></div>
+  </section>
+  <p class="meta">PAYFLOW is in test mode. No deposits or external payouts are enabled.</p>
+</main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+const supabase = createClient("https://udroqdmiddtmzoocjncs.supabase.co","sb_publishable_4hkyzNlqpLeqRgZ0k1UyIg_ZcgFB0UF");
+const authBox=document.getElementById("authBox"),sessionBox=document.getElementById("sessionBox"),queue=document.getElementById("queue"),items=document.getElementById("items"),message=document.getElementById("message");
+function say(s){message.textContent=s||""}
+function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+async function loadQueue(){
+  say("Loading submissions…");
+  const {data,error}=await supabase.functions.invoke("admin-review",{body:{action:"list",status:"pending"}});
+  if(error){say("Admin access required, or submissions could not be loaded.");items.replaceChildren();document.getElementById("count").textContent="";return}
+  const rows=data?.submissions||[];document.getElementById("count").textContent=rows.length+" waiting";
+  items.replaceChildren();
+  if(!rows.length){items.append(node("div","empty","No pending submissions."));say("");return}
+  for(const row of rows){
+    const card=node("article","item");
+    const title=node("h2","",row.task_title||"Task");
+    const reward=node("span","reward",Number(row.reward_amount).toFixed(2)+" "+(row.reward_currency||"USDT"));
+    const meta=node("div","meta","Submitted: "+new Date(row.submitted_at).toLocaleString()+" · User: "+row.user_id);
+    const evidence=node("div","submission",row.submission_text||"No completion note provided.");
+    const note=node("input","field");note.placeholder="Optional review note (max 1000 characters)";note.maxLength=1000;
+    const actions=node("div","row");
+    const approve=node("button","btn","Approve reward");
+    const reject=node("button","btn red","Reject");
+    async function review(decision,button){
+      if(decision==="approve"&&!confirm("Approve "+reward.textContent+"? This uses the task's remaining budget."))return;
+      approve.disabled=true;reject.disabled=true;say("Saving review…");
+      const {data,error}=await supabase.functions.invoke("admin-review",{body:{action:"review",completion_id:row.completion_id,decision,review_note:note.value}});
+      if(error||data?.error){say(data?.error||"Review failed. Check admin permission and budget.");approve.disabled=false;reject.disabled=false;return}
+      say(decision==="approve"?"Approved and ledger updated.":"Submission rejected.");
+      await loadQueue();
+    }
+    approve.addEventListener("click",()=>review("approve",approve));
+    reject.addEventListener("click",()=>review("reject",reject));
+    actions.append(approve,reject);card.append(title,reward,meta,evidence,note,actions);items.append(card);
+  }
+  say("");
+}
+async function syncSession(){
+  const {data}=await supabase.auth.getSession();const user=data.session?.user;
+  authBox.classList.toggle("hidden",!!user);sessionBox.classList.toggle("hidden",!user);queue.classList.toggle("hidden",!user);
+  if(user){document.getElementById("who").textContent=user.email||"Signed in";await loadQueue()}
+}
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const button=e.submitter;button.disabled=true;
+  const {error}=await supabase.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
+  button.disabled=false;if(error){alert("Sign-in failed: "+error.message);return}await syncSession();
+});
+document.getElementById("refresh").addEventListener("click",loadQueue);
+document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();items.replaceChildren();await syncSession()});
+supabase.auth.onAuthStateChange(()=>{void syncSession()});
+await syncSession();
+</script>
+</body>
+</html>
