@@ -65,7 +65,7 @@ def telegram_title(body):
         and not re.match(r"^امروز با تامین اجتماعی$", part)
     ]
     title = parts[0] if parts else norm(body)
-    title = re.sub(r"^[^\\wآ-ی]+", "", title).strip(" .،؛:|-")
+    title = re.sub(r"^[^\wآ-ی]+", "", title).strip(" .،؛:|-")
     limit = 140
     if len(title) > limit:
         shortened = title[:limit]
