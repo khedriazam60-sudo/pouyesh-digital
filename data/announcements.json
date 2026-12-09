@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T09:48:13.072893+00:00",
+  "updated_at": "2026-12-09T14:42:46.900769+00:00",
   "method": "trusted-official-html-rss-atom-auto-publish-with-category-filter",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T09:47:48.690840+00:00"
+      "checked_at": "2026-12-09T14:42:12.920366+00:00"
     },
     {
       "id": "auto-9bf47b3aba6d06b4",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T09:47:48.690802+00:00"
+      "checked_at": "2026-12-09T14:42:12.920346+00:00"
     },
     {
       "id": "auto-ac824d47b23905bb",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T09:47:48.690718+00:00"
+      "checked_at": "2026-12-09T14:42:12.920297+00:00"
     },
     {
       "id": "tax-vat-1405-10-01",
@@ -74,22 +74,6 @@
       "registration_url": "https://iran.un.org/sites/default/files/2026-12/LRPS-2026-9207624%20Ancillary%20service%202027.pdf",
       "source_type": "official_un_document",
       "review_required": false
-    },
-    {
-      "id": "auto-fc00e990a02ffe0d",
-      "title": "آموزش پرداخت سهم یک درهزار مزد ماهانه برای مهارت آموزی کارگران",
-      "summary": "📹 آموزش پرداخت سهم یک درهزار مزد ماهانه برای مهارت آموزی کارگران 🔶 بر اساس بند «ث» تبصره (۲) قانون بودجه سال ۱۴۰۳ و تصویب نامه ۱۴۰۴/۱۱/۱۹ هیأت وزیران، کارفرمایان و صاحبان صنایع مشمول، می بایست از طریق سامانه خدمات غیرحضوری سازمان تأمین اجتماعی به نشانی es.tamin.ir و با استفاده از بخش «لیست هوشمند»، نسبت به پرداخت سهم یک درهزار مزد ماهانه کارگران برای توسعه آ",
-      "category": "تأمین اجتماعی",
-      "status": "اطلاع‌رسانی",
-      "published_at": "2026-12-06T18:37:02+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/3943",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-09T09:47:48.690209+00:00"
     },
     {
       "id": "iom-rfq-26-263",
