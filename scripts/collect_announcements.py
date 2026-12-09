@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote_plus
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -28,6 +28,17 @@ SOURCES = [
     ("سامانه تدارکات الکترونیکی دولت", "https://www.setadiran.ir/"),
     ("وزارت آموزش و پرورش", "https://www.medu.gov.ir/"),
 ]
+
+GOOGLE_NEWS_QUERIES = [
+    ("Google News • استخدام و آزمون", '"استخدام" OR "آزمون استخدامی" OR "ثبت نام"'),
+    ("Google News • مناقصه و مزایده فارس", '"مناقصه" OR "مزایده" OR "خرید دولتی" شیراز OR فارس'),
+    ("Google News • مالیات و تأمین اجتماعی", '"مالیات" OR "تأمین اجتماعی" OR "حق بیمه" OR "مجوز کسب و کار"'),
+    ("Google News • آموزش و دانشگاه", '"ثبت نام دانشگاه" OR "آموزش و پرورش" OR "پذیرش دانشجو"'),
+]
+SOURCES = [
+    (label, "https://news.google.com/rss/search?q=" + quote_plus(query) + "&hl=fa&gl=IR&ceid=IR:fa")
+    for label, query in GOOGLE_NEWS_QUERIES
+] + SOURCES
 KEYWORDS = (
     "ثبت نام", "ثبت‌نام", "نام نویسی", "نام‌نویسی", "آزمون", "استخدام",
     "فراخوان", "مهلت", "تمدید", "تسهیلات", "وام", "مجوز", "پذیرش",
@@ -41,13 +52,13 @@ AUTO_PUBLISH_CATEGORIES = {
 USER_AGENT = "PouyeshOfficialNoticeBot/1.4 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
 MAX_DETAIL_LINKS_PER_SOURCE = 2
-MAX_HTTP_REQUESTS = 35
+MAX_HTTP_REQUESTS = 50
 REQUEST_COUNT = 0
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
     "tamin.ir", "www.tamin.ir", "t.me", "setadiran.ir", "www.setadiran.ir",
-    "medu.gov.ir", "www.medu.gov.ir"
+    "medu.gov.ir", "www.medu.gov.ir", "news.google.com"
 }
 FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/xml", "text/xml")
 
@@ -344,6 +355,26 @@ def is_active_setad_procurement(item, now=None):
 
 
 
+def is_recent_google_news(item, now=None):
+    """Allow recent, topic-matched Google News discoveries without a deadline."""
+    now = now or datetime.now(timezone.utc)
+    if item.get("source_type") != "google_news_auto_published" or item.get("review_required") is True:
+        return False
+    published = item.get("published_at")
+    if not published:
+        return False
+    try:
+        parsed = datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        if parsed < now - timedelta(days=30) or parsed > now + timedelta(hours=12):
+            return False
+    except (TypeError, ValueError):
+        return False
+    text = norm(item.get("title", "") + " " + item.get("summary", ""))
+    return any(norm(word) in text for word in KEYWORDS)
+
+
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -368,6 +399,49 @@ def main():
             home, content_type = fetch(base)
             if not home:
                 raise ValueError("Homepage returned unsupported content type: " + content_type)
+
+            # Google News RSS is used for discovery across the wider web.
+            # Keep only recent, topic-matched stories and retain the publisher label.
+            if urlparse(base).hostname == "news.google.com":
+                for entry in parse_feed(home, base):
+                    target = entry["url"].split("#")[0]
+                    title = norm(entry.get("title", ""))
+                    body = norm(entry.get("summary", ""))
+                    published = entry.get("published")
+                    if (not trusted_https(target) or target in curated or target in found
+                            or len(title) < 12 or len(title) > 220
+                            or not any(norm(word) in norm(title + " " + body) for word in KEYWORDS)
+                            or not published):
+                        continue
+                    try:
+                        published_dt = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                        if published_dt.tzinfo is None:
+                            published_dt = published_dt.replace(tzinfo=timezone.utc)
+                    except (TypeError, ValueError):
+                        continue
+                    if published_dt < datetime.now(timezone.utc) - timedelta(days=30):
+                        continue
+                    category = category_for(title, body)
+                    if category not in AUTO_PUBLISH_CATEGORIES:
+                        continue
+                    found[target] = {
+                        "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
+                        "title": title,
+                        "summary": body[:500],
+                        "category": category,
+                        "status": "خبر تازه",
+                        "published_at": published_dt.astimezone(timezone.utc).isoformat(),
+                        "deadline_at": extract_deadline(title + " " + body),
+                        "source_name": entry.get("source") or source_name,
+                        "source_url": base,
+                        "registration_url": target,
+                        "source_type": "google_news_auto_published",
+                        "review_required": False,
+                        "is_active": True,
+                        "checked_at": datetime.now(timezone.utc).isoformat()
+                    }
+                continue
+
             parser = AnchorParser()
             parser.feed(home)
             feed_urls = [urljoin(base, u) for u in parser.feed_links if u]
@@ -531,14 +605,19 @@ def main():
     merged = dict(curated)
     for url, item in found.items():
         merged.setdefault(url, item)
-    items = [item for item in merged.values() if is_active_registration(item) or is_active_setad_procurement(item)]
+    items = [item for item in merged.values() if is_active_registration(item) or is_active_setad_procurement(item) or is_recent_google_news(item)]
     for item in items:
-        item["status"] = ("مهلت فعال • " + item.get("procurement_type", "")) if item.get("source_type") == "setad_public_api" else "ثبت‌نام فعال"
+        if item.get("source_type") == "setad_public_api":
+            item["status"] = "مهلت فعال • " + item.get("procurement_type", "")
+        elif item.get("source_type") == "google_news_auto_published":
+            item["status"] = "خبر تازه"
+        else:
+            item["status"] = "ثبت‌نام فعال"
         item["is_active"] = True
     items = sorted(items, key=lambda item: item.get("deadline_at") or "")[:100]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "trusted-official-active-registration-and-shiraz-setad-procurement",
+        "method": "google-news-and-trusted-official-active-registration-and-shiraz-setad-procurement",
         "items": items,
         "source_errors": errors
     }
