@@ -300,7 +300,7 @@ footer{background:#061a2e}
     </div>
 
     <div class="announcement-tools">
-      <label class="sr-only" for="announcementSearch">جست‌وجو در خبرها</label>
+      <label class="sr-only" for="announcementSearch">جست‌وجو در ثبت‌نام‌ها</label>
       <input id="announcementSearch" type="search" placeholder="جست‌وجو در سازمان‌ها، آزمون‌ها و ثبت‌نام‌های فعال..." autocomplete="off">
       <div id="announcementFilters" class="announcement-filters" aria-label="دسته‌بندی خبرها"></div>
     </div>
@@ -343,6 +343,20 @@ document.querySelectorAll('[data-order-service]').forEach(link=>link.addEventLis
   if(option)select.value=option.value;
  }
 }));
+document.getElementById('sendBale')?.addEventListener('click',function(){
+ const form=document.getElementById('orderForm');
+ if(!form.reportValidity())return;
+ const name=document.getElementById('custName').value.trim();
+ const phone=document.getElementById('custPhone').value.trim().replace(/[\s()-]/g,'');
+ const service=document.getElementById('custService').value;
+ const details=document.getElementById('custDetails').value.trim();
+ if(!/^(09\d{9}|\+989\d{9}|00989\d{9})$/.test(phone)){document.getElementById('custPhone').setCustomValidity('شماره همراه معتبر وارد کنید.');document.getElementById('custPhone').reportValidity();document.getElementById('custPhone').setCustomValidity('');return;}
+ const message='سلام، برای دریافت خدمات کافی‌نت پویش درخواست دارم.\nنام: '+name+'\nشماره تماس: '+phone+'\nخدمت: '+service+'\nتوضیحات: '+details;
+ window.open('https://ble.ir/cafenetpouyesh','_blank','noopener');
+ const status=document.getElementById('orderSuccess');
+ const fallback=()=>{const area=document.createElement('textarea');area.value=message;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');status.textContent='متن درخواست کپی شد. در صفحه بله آن را جای‌گذاری و ارسال کنید.';}catch(err){status.textContent='صفحه بله باز شد؛ متن درخواست را از فرم کپی و ارسال کنید.';}area.remove();status.style.display='block';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(()=>{status.textContent='متن درخواست کپی شد. در صفحه بله آن را جای‌گذاری و ارسال کنید.';status.style.display='block';}).catch(fallback);}else{fallback();}
+});
 document.getElementById('orderForm')?.addEventListener('submit',function(e){
  e.preventDefault();
  const name=document.getElementById('custName').value.trim();
