@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T08:16:37.400945+00:00",
+  "updated_at": "2026-12-09T09:48:13.072893+00:00",
   "method": "trusted-official-html-rss-atom-auto-publish-with-category-filter",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T08:16:08.409932+00:00"
+      "checked_at": "2026-12-09T09:47:48.690840+00:00"
     },
     {
       "id": "auto-9bf47b3aba6d06b4",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T08:16:08.409893+00:00"
+      "checked_at": "2026-12-09T09:47:48.690802+00:00"
     },
     {
       "id": "auto-ac824d47b23905bb",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T08:16:08.409809+00:00"
+      "checked_at": "2026-12-09T09:47:48.690718+00:00"
     },
     {
       "id": "tax-vat-1405-10-01",
@@ -89,7 +89,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-09T08:16:08.409294+00:00"
+      "checked_at": "2026-12-09T09:47:48.690209+00:00"
     },
     {
       "id": "iom-rfq-26-263",
