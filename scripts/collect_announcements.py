@@ -35,7 +35,7 @@ KEYWORDS = (
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.2 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
-MAX_DETAIL_LINKS_PER_SOURCE = 1
+MAX_DETAIL_LINKS_PER_SOURCE = 2
 MAX_HTTP_REQUESTS = 35
 REQUEST_COUNT = 0
 TRUSTED_HOSTS = {
@@ -235,12 +235,20 @@ def main():
                 except Exception as exc:
                     source_errors.append("feed " + urlparse(feed_url).path + ": " + str(exc)[:100])
 
-            for anchor in parser.links[:MAX_DETAIL_LINKS_PER_SOURCE]:
+            candidate_anchors = []
+            for anchor in parser.links:
                 title = norm(anchor["text"])
                 if len(title) < 12 or len(title) > 220:
                     continue
                 if not any(norm(word) in title for word in KEYWORDS):
                     continue
+                candidate_url = urljoin(base, anchor["href"]).split("#")[0]
+                if not trusted_https(candidate_url):
+                    continue
+                candidate_anchors.append(anchor)
+
+            for anchor in candidate_anchors[:MAX_DETAIL_LINKS_PER_SOURCE]:
+                title = norm(anchor["text"])
                 target = urljoin(base, anchor["href"]).split("#")[0]
                 if not trusted_https(target) or target.rstrip("/") == base.rstrip("/"):
                     continue
@@ -250,9 +258,11 @@ def main():
                     continue
                 try:
                     detail, _ = fetch(target)
-                except Exception:
+                except Exception as exc:
+                    source_errors.append("detail " + urlparse(target).path[:45] + ": " + str(exc)[:80])
                     continue
                 if not detail:
+                    source_errors.append("detail " + urlparse(target).path[:45] + ": empty or unsupported response")
                     continue
                 detail_parser = AnchorParser()
                 detail_parser.feed(detail)
