@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گزارش بازدید سایت | کافی‌نت پویش</title>
+<style>
+:root{color-scheme:light;--navy:#102a43;--teal:#079b91;--bg:#f3f7fa;--muted:#617487}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#183247;font:15px/1.9 Tahoma,Arial,sans-serif}
+main{width:min(1080px,94%);margin:36px auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.55rem;color:var(--navy);margin:0}.sub{color:var(--muted);margin:4px 0 20px}
+.panel,.metric{background:#fff;border:1px solid #e1eaf0;border-radius:16px;padding:20px;box-shadow:0 8px 22px #102a4309}
+form{display:flex;gap:10px;flex-wrap:wrap}input{font:inherit;padding:11px 13px;border:1px solid #d5e1e9;border-radius:10px;min-width:220px;flex:1}
+button{font:inherit;border:0;border-radius:10px;background:var(--teal);color:white;padding:11px 18px;font-weight:bold;cursor:pointer}
+#status{margin-top:10px;color:var(--muted);font-size:.9rem}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.metric span{color:var(--muted);display:block}.metric strong{font-size:2rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h2{font-size:1.05rem;margin:0 0 12px;color:var(--navy)}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px 5px;border-bottom:1px solid #edf1f4;font-size:.9rem}
+.hidden{display:none}.note{font-size:.82rem;color:var(--muted);margin-top:14px}
+@media(max-width:650px){.metrics,.grid{grid-template-columns:1fr}.metric strong{font-size:1.6rem}}
+</style>
+</head>
+<body><main>
+<div class="head"><h1>داشبورد بازدید سایت پویش</h1><a href="/" style="color:#078f86">بازگشت به سایت ↗</a></div>
+<p class="sub">آمار ۳۰ روز اخیر، بدون ذخیره IP یا اطلاعات شخصی بازدیدکنندگان</p>
+<section class="panel" id="loginPanel">
+<form id="loginForm"><input id="email" type="email" autocomplete="username" placeholder="ایمیل مدیر" required><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button>ورود مدیر</button></form>
+<div id="status" role="status">برای مشاهده گزارش، با حساب مدیر سایت وارد شوید.</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="metrics">
+<div class="metric"><span>بازدید صفحات</span><strong id="views">۰</strong></div>
+<div class="metric"><span>کلیک تماس و ارتباط</span><strong id="clicks">۰</strong></div>
+<div class="metric"><span>دوره گزارش</span><strong>۳۰ روز</strong></div>
+</div>
+<div class="grid">
+<div class="panel"><h2>صفحات پربازدید</h2><table><tbody id="pages"></tbody></table></div>
+<div class="panel"><h2>منابع ورود</h2><table><tbody id="sources"></tbody></table></div>
+<div class="panel" style="grid-column:1/-1"><h2>روند روزانه بازدید</h2><table><tbody id="daily"></tbody></table></div>
+</div>
+<p class="note" id="updated"></p><button id="logout" type="button">خروج</button>
+</section>
+</main>
+<script>
+const URL="https://dudbnqooiapkacflmysr.supabase.co";
+const KEY="sb_publishable_NP0U2hsoRItZ2JUSQSwv-Q_MuBUy8_U";
+let accessToken="";
+const statusEl=document.getElementById("status");
+const fmt=n=>new Intl.NumberFormat("fa-IR").format(n||0);
+function rows(id,items,withDate=false){const el=document.getElementById(id);el.replaceChildren();if(!items.length){const tr=document.createElement("tr"),td=document.createElement("td");td.textContent="هنوز داده‌ای ثبت نشده است";tr.append(td);el.append(tr);return}items.forEach(item=>{const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent=withDate?new Date(item.date+"T00:00:00").toLocaleDateString("fa-IR"):item.label;b.textContent=fmt(item.count);tr.append(a,b);el.append(tr)})}
+async function loadStats(){const r=await fetch(URL+"/functions/v1/pouyesh-traffic",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({action:"stats"})});const d=await r.json();if(!r.ok)throw new Error(d.error||"گزارش دریافت نشد");document.getElementById("views").textContent=fmt(d.page_views);document.getElementById("clicks").textContent=fmt(d.contact_clicks);rows("pages",d.top_pages||[]);rows("sources",d.top_sources||[]);rows("daily",d.daily||[],true);document.getElementById("updated").textContent="آخرین به‌روزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR");}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();statusEl.textContent="در حال ورود…";try{const r=await fetch(URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("password").value})});const d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||"ورود ناموفق بود");accessToken=d.access_token;await loadStats();document.getElementById("loginPanel").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");}catch(err){statusEl.textContent=err.message;}});
+document.getElementById("logout").addEventListener("click",()=>{accessToken="";document.getElementById("dashboard").classList.add("hidden");document.getElementById("loginPanel").classList.remove("hidden");statusEl.textContent="از حساب مدیر خارج شدید."});
+</script></body></html>
