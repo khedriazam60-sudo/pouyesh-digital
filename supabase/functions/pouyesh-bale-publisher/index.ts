@@ -76,6 +76,17 @@ Deno.serve(async (req: Request) => {
     if (!Array.isArray(claimed) || claimed.length === 0) continue;
 
     const a = item.announcement;
+    const procurementCategory = ["مناقصات و مزایدات", "مناقصات", "خرید", "مزایده"].includes(a.category);
+    const announcementText = (safeText(a.title, 900) + " " + safeText(a.summary, 1200));
+    if (procurementCategory && !/(شیراز|استان فارس)/.test(announcementText)) {
+      await fetch(claimUrl, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ status: "skipped", updated_at: new Date().toISOString(), last_error: "Procurement item is not clearly located in Shiraz/Fars" }),
+      });
+      skipped++;
+      continue;
+    }
     const deadline = a.deadline_at ? new Date(a.deadline_at) : null;
     const isExpired = deadline && deadline.getTime() <= Date.now();
     if (!a.is_active || a.review_required || isExpired) {
