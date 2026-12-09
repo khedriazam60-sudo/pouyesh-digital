@@ -6,6 +6,7 @@ they match a supported Poyesh service category and come from a trusted HTTPS hos
 """
 import json
 import re
+import html as html_lib
 import time
 import hashlib
 import email.utils
@@ -241,6 +242,41 @@ def parse_feed(document, base):
     try:
         root = ET.fromstring(document)
     except ET.ParseError:
+        # Some publisher feeds contain unescaped ampersands or HTML fragments.
+        # Fall back to a bounded RSS/Atom tag parser instead of dropping the feed.
+        def tag_text(block, tag):
+            match = re.search(r"<" + re.escape(tag) + r"\\b[^>]*>(.*?)</" + re.escape(tag) + r"\\s*>", block, flags=re.I | re.S)
+            if not match:
+                return ""
+            value = re.sub(r"<!\\[CDATA\\[(.*?)\\]\\]>", r"\\1", match.group(1), flags=re.I | re.S)
+            value = re.sub(r"<[^>]+>", " ", value)
+            return norm(html_lib.unescape(value))
+        blocks = re.findall(r"<(?:item|entry)\\b[^>]*>(.*?)</(?:item|entry)\\s*>", document, flags=re.I | re.S)
+        for block in blocks:
+            title = tag_text(block, "title")
+            link = tag_text(block, "link")
+            if not link:
+                atom_link = re.search(r"<link\\b[^>]*href=[\"']([^\"']+)[\"']", block, flags=re.I)
+                link = atom_link.group(1) if atom_link else ""
+            summary = tag_text(block, "description") or tag_text(block, "summary") or tag_text(block, "content")
+            raw_date = tag_text(block, "pubDate") or tag_text(block, "published") or tag_text(block, "updated") or tag_text(block, "date")
+            published = None
+            if raw_date:
+                try:
+                    parsed = email.utils.parsedate_to_datetime(raw_date)
+                    if parsed.tzinfo is None:
+                        parsed = parsed.replace(tzinfo=timezone.utc)
+                    published = parsed.astimezone(timezone.utc).isoformat()
+                except (TypeError, ValueError, OverflowError):
+                    try:
+                        parsed = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                        if parsed.tzinfo is None:
+                            parsed = parsed.replace(tzinfo=timezone.utc)
+                        published = parsed.astimezone(timezone.utc).isoformat()
+                    except ValueError:
+                        pass
+            if title and link:
+                entries.append({"title": title, "url": urljoin(base, html_lib.unescape(link)), "summary": summary, "published": published})
         return entries
     for node in root.iter():
         tag = node.tag.rsplit("}", 1)[-1].lower()
