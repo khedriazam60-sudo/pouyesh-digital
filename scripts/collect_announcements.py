@@ -24,6 +24,7 @@ SOURCES = [
     ("درگاه ملی مجوزها", "https://mojavez.ir/"),
     ("سازمان امور مالیاتی کشور", "https://www.intamedia.ir/"),
     ("سازمان تأمین اجتماعی", "https://www.tamin.ir/"),
+    ("کانال رسمی سازمان تأمین اجتماعی", "https://t.me/s/tamin_media"),
     ("سامانه تدارکات الکترونیکی دولت", "https://www.setadiran.ir/"),
     ("وزارت آموزش و پرورش", "https://www.medu.gov.ir/"),
 ]
@@ -37,7 +38,7 @@ AUTO_PUBLISH_CATEGORIES = {
     "مالیات", "تأمین اجتماعی", "مناقصات و مزایدات",
     "استخدام و آزمون", "مجوزها و کسب‌وکار", "آموزش و دانشجویی"
 }
-USER_AGENT = "PouyeshOfficialNoticeBot/1.3 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
+USER_AGENT = "PouyeshOfficialNoticeBot/1.4 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
 MAX_DETAIL_LINKS_PER_SOURCE = 2
 MAX_HTTP_REQUESTS = 35
@@ -45,7 +46,7 @@ REQUEST_COUNT = 0
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
-    "tamin.ir", "www.tamin.ir", "setadiran.ir", "www.setadiran.ir",
+    "tamin.ir", "www.tamin.ir", "t.me", "setadiran.ir", "www.setadiran.ir",
     "medu.gov.ir", "www.medu.gov.ir"
 }
 FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/xml", "text/xml")
