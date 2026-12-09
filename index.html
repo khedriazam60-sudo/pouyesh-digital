@@ -42,7 +42,7 @@ section{padding:68px 0}.section-head{text-align:center;margin-bottom:32px}.secti
 @media(max-width:700px){.edu-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.edu-grid{grid-template-columns:1fr}}
 
 
-.order-section{background:#edf5f8}.order-panel{background:#fff;border:1px solid #e1ebf1;border-radius:22px;padding:26px;max-width:850px;margin:auto}.order-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.order-field{display:flex;flex-direction:column;gap:6px}.order-field.full{grid-column:1/-1}.order-field label{font-weight:700;color:var(--navy);font-size:.92rem}.order-field input,.order-field select,.order-field textarea{font:inherit;border:1px solid #d8e4ec;border-radius:11px;padding:11px 13px;background:#fbfdff;color:var(--ink);width:100%}.order-field textarea{min-height:100px;resize:vertical}.order-help{font-size:.85rem;color:var(--muted);margin:12px 0 0}.order-form button{border:0;cursor:pointer;font:inherit}.order-success{display:none;margin-top:12px;padding:12px;background:#e8f7f1;color:#17634f;border-radius:10px;font-size:.9rem}
+.order-section{background:#edf5f8}.order-panel{background:#fff;border:1px solid #e1ebf1;border-radius:22px;padding:26px;max-width:850px;margin:auto}.order-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.order-field{display:flex;flex-direction:column;gap:6px}.order-field.full{grid-column:1/-1}.order-field label{font-weight:700;color:var(--navy);font-size:.92rem}.order-field input,.order-field select,.order-field textarea{font:inherit;border:1px solid #d8e4ec;border-radius:11px;padding:11px 13px;background:#fbfdff;color:var(--ink);width:100%}.order-field textarea{min-height:100px;resize:vertical}.order-help{font-size:.85rem;color:var(--muted);margin:12px 0 0}.order-form button{border:0;cursor:pointer;font:inherit}.order-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}.order-actions .btn{flex:1;min-width:190px}.order-success{display:none;margin-top:12px;padding:12px;background:#e8f7f1;color:#17634f;border-radius:10px;font-size:.9rem}
 @media(max-width:600px){.order-form{grid-template-columns:1fr}.order-field.full{grid-column:auto}.order-panel{padding:18px}}
 
 @media(max-width:760px){.links{display:none}.hero-grid,.highlight-box,.contact-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{max-width:420px;margin:auto}.grid{grid-template-columns:1fr 1fr}.ticks{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.nav>.btn{padding:8px 12px;font-size:.82rem}.brand{font-size:1rem}}
@@ -286,18 +286,18 @@ footer{background:#061a2e}
 <div class="order-field"><label for="custPhone">شماره تماس</label><input id="custPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="(?:09\d{9}|\+989\d{9}|00989\d{9})" title="شماره را به شکل 09123456789 وارد کنید." placeholder="مثلاً 09123456789"></div>
 <div class="order-field full"><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب کنید</option><option>ستاد ایران</option><option>مناقصات و مزایدات</option><option>مالیات و تأمین اجتماعی</option><option>سخا و تعویض پلاک</option><option>املاک و اسکان</option><option>خدمات آموزشی و دانشجویی</option><option>خودنویس و ثبت سند</option><option>خدمات شهرداری</option><option>خدمات اینترنتی و اداری</option><option>سایر خدمات</option></select></div>
 <div class="order-field full"><label for="custDetails">توضیحات درخواست</label><textarea id="custDetails" name="details" placeholder="مختصراً توضیح دهید چه کاری نیاز دارید..."></textarea></div>
-<div class="order-field full"><button class="btn" type="submit">ارسال درخواست در واتساپ</button></div></form><div class="order-success" id="orderSuccess">درخواست شما آماده ارسال در واتساپ است. لطفاً پیام بازشده را بررسی و ارسال کنید.</div><p class="order-help">با زدن دکمه، واتساپ باز می‌شود و متن درخواست آماده خواهد شد. ارسال نهایی با تأیید شما انجام می‌شود. فعلاً مدارک یا فایل‌های شخصی را در این فرم وارد نکنید.</p></div></div></section>
+<div class="order-field full"><div class="order-actions"><button class="btn" type="submit">ارسال درخواست در واتساپ</button><button class="btn secondary" type="button" id="sendBale">ارسال درخواست در بله</button></div></div></form><div class="order-success" id="orderSuccess">درخواست شما آماده ارسال در واتساپ است. لطفاً پیام بازشده را بررسی و ارسال کنید.</div><p class="order-help">با زدن دکمه، واتساپ باز می‌شود و متن درخواست آماده خواهد شد. ارسال نهایی با تأیید شما انجام می‌شود. فعلاً مدارک یا فایل‌های شخصی را در این فرم وارد نکنید.</p></div></div></section>
 
 <section class="announcements" id="announcements" aria-labelledby="announcements-title">
   <div class="wrap">
     <div class="section-head">
       <span>مرکز خبر و فرصت‌های روز</span>
       <h2 id="announcements-title">اخبار و اطلاعیه‌های پویش</h2>
-      <p>آخرین اطلاعیه‌های کاربردی از منابع رسمی، همراه با مهلت‌ها و پیوند منبع اصلی</p>
+      <p>فقط ثبت‌نام‌ها و فرصت‌های استخدامی دارای مهلت باز از منابع رسمی</p>
     </div>
     <div class="announcement-tools">
       <label class="sr-only" for="announcementSearch">جست‌وجو در اخبار</label>
-      <input id="announcementSearch" type="search" placeholder="جست‌وجو در خبرها، سازمان‌ها و موضوعات..." autocomplete="off">
+      <input id="announcementSearch" type="search" placeholder="جست‌وجو در سازمان‌ها، آزمون‌ها و ثبت‌نام‌های فعال..." autocomplete="off">
       <div id="announcementFilters" class="announcement-filters" aria-label="فیلتر دسته‌بندی اخبار"></div>
       <div class="announcement-feed-meta" id="announcementFeedMeta">در حال دریافت آخرین اخبار...</div>
     </div>
@@ -432,8 +432,8 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
   if(!visible.length){
    const empty=document.createElement('div');empty.className='announcement-empty';
    const ico=document.createElement('span');ico.textContent='🔎';ico.setAttribute('aria-hidden','true');
-   const body=document.createElement('div');const title=document.createElement('strong');title.textContent=items.length?'خبری با این جست‌وجو پیدا نشد':'هنوز خبر تأییدشده‌ای برای نمایش ثبت نشده است';
-   const desc=document.createElement('p');desc.textContent='عبارت جست‌وجو یا دسته‌بندی انتخابی را تغییر دهید.';
+   const body=document.createElement('div');const title=document.createElement('strong');title.textContent=items.length?'خبری با این جست‌وجو پیدا نشد':'در حال حاضر ثبت‌نام فعالی با مهلت معتبر و تأییدشده پیدا نشد';
+   const desc=document.createElement('p');desc.textContent='منابع رسمی به‌طور دوره‌ای بررسی می‌شوند؛ موارد پایان‌یافته نمایش داده نمی‌شوند.';
    body.append(title,desc);empty.append(ico,body);box.append(empty);return;
   }
   visible.slice(0,12).forEach(item=>{
@@ -454,7 +454,15 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
   const res=await fetch('./data/announcements.json',{cache:'no-store'});
   if(!res.ok)throw new Error('announcements unavailable');
   const payload=await res.json();
-  items=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true&&x.is_active!==false).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  items=(Array.isArray(payload.items)?payload.items:[]);
+  const registrationTerms=['ثبت نام','ثبت‌نام','نام نویسی','نام‌نویسی','استخدام','آزمون استخدامی','جذب نیرو','پذیرش','انتخاب رشته','فراخوان جذب','ثبت درخواست'];
+  const now=Date.now();
+  items=items.filter(x=>{
+   if(!x||!x.title||!x.registration_url||x.review_required===true||x.is_active===false||!x.deadline_at)return false;
+   const deadline=new Date(x.deadline_at).getTime();
+   const body=(x.title+' '+(x.summary||'')).replace(/ي/g,'ی').replace(/ك/g,'ک');
+   return Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
+  }).map(x=>({...x,status:'ثبت‌نام فعال'})).sort((a,b)=>new Date(a.deadline_at)-new Date(b.deadline_at));
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
