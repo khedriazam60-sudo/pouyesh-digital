@@ -407,9 +407,13 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
-<script src="/supabase-config.js"></script>
+<script src="./supabase-config.js"></script>
 <script>
-window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
+try {
+ if(window.supabase?.createClient && window.POUYESH_SUPABASE_URL && window.POUYESH_SUPABASE_KEY){
+  window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_URL,window.POUYESH_SUPABASE_KEY);
+ }
+}catch(clientInitError){console.warn('Supabase client initialization failed; static announcements remain available.',clientInitError);}
 (async function loadPouyeshAnnouncements(){
  const box=document.getElementById('announcementList');
  const search=document.getElementById('announcementSearch');
@@ -441,9 +445,11 @@ window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_
  try{
   const mergedItems=new Map();
   try{
-   const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
-   if(result.error)throw result.error;
-   (result.data||[]).forEach(item=>{if(item&&item.registration_url)mergedItems.set(item.registration_url,item)});
+   if(window.pouyeshPublicClient){
+    const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
+    if(result.error)throw result.error;
+    (result.data||[]).forEach(item=>{if(item&&item.registration_url)mergedItems.set(item.registration_url,item)});
+   }
   }catch(dbError){
    console.warn('Public announcements database unavailable; using the static feed.',dbError);
   }
