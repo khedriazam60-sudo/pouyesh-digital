@@ -1,0 +1,25 @@
+name: Configure Pouyesh Bale webhook
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register HTTPS webhook
+        env:
+          BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+          BALE_WEBHOOK_SECRET: ${{ secrets.BALE_WEBHOOK_SECRET }}
+          SUPABASE_PROJECT_ID: dudbnqooiapkacflmysr
+        run: |
+          set -euo pipefail
+          test -n "$BALE_BOT_TOKEN"
+          test -n "$BALE_WEBHOOK_SECRET"
+          WEBHOOK_URL="https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/pouyesh-bale-webhook?key=${BALE_WEBHOOK_SECRET}"
+          RESPONSE="$(curl --fail-with-body --silent --show-error \
+            -X POST "https://tapi.bale.ai/bot${BALE_BOT_TOKEN}/setWebhook" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -n --arg url "$WEBHOOK_URL" '{url:$url}')")"
+          echo "$RESPONSE" | jq .
+          echo "$RESPONSE" | jq -e '.ok == true'
