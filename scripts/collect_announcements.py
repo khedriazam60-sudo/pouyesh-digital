@@ -326,11 +326,17 @@ def main():
                     except ValueError:
                         continue
                     body = post["summary"]
+                    # Publish only actionable employer/insured-service notices.
+                    # General statistics, political posts, pension-credit promotions,
+                    # and broad policy commentary stay out of the public feed.
                     social_terms = (
-                        "حق بیمه", "بخشودگی", "مهلت", "سامانه", "بازنشستگان",
-                        "مستمری", "دستمزد", "کارفرمایان", "بیمه شدگان",
-                        "بیمه‌شدگان", "درمان", "ثبت نام", "ثبت‌نام", "تمدید",
-                        "فراخوان", "استخدام", "بخشنامه", "مصوبه", "تسهیلات"
+                        "حق بیمه", "بخشودگی جرایم", "جرایم بیمه",
+                        "دستمزد مقطوع", "سهم یک درهزار", "سهم یک در هزار",
+                        "سامانه خدمات غیرحضوری", "قطعی برنامه ریزی شده",
+                        "قطع برنامه ریزی شده سامانه", "مهلت ثبت",
+                        "ثبت نام بیمه", "ثبت‌نام بیمه", "تمدید بیمه",
+                        "فراخوان استخدام", "آزمون استخدامی",
+                        "لیست هوشمند", "پرداخت حق بیمه"
                     )
                     normalized_body = norm(body)
                     if (not trusted_https(target) or target in curated or target in found
