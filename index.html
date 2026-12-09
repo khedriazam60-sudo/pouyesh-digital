@@ -473,14 +473,20 @@ document.getElementById('orderForm')?.addEventListener('submit',function(e){
   const registrationTerms=['ثبت نام','ثبت‌نام','نام نویسی','نام‌نویسی','استخدام','آزمون استخدامی','جذب نیرو','پذیرش','انتخاب رشته','فراخوان جذب','ثبت درخواست'];
   const now=Date.now();
   items=items.filter(x=>{
-   if(!x||!x.title||!x.registration_url||x.review_required===true||x.is_active===false||!x.deadline_at)return false;
-   const deadline=new Date(x.deadline_at).getTime();
-   if(!Number.isFinite(deadline)||deadline<=now)return false;
+   if(!x||!x.title||!x.registration_url||x.review_required===true||x.is_active===false)return false;
+   const deadline=x.deadline_at?new Date(x.deadline_at).getTime():NaN;
    const body=(x.title+' '+(x.summary||'')).replace(/ي/g,'ی').replace(/ك/g,'ک');
-   const activeRegistration=registrationTerms.some(term=>body.includes(term));
-   const activeSetadProcurement=x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
-   return activeRegistration||activeSetadProcurement;
-  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:'ثبت‌نام فعال'})).sort((a,b)=>new Date(a.deadline_at)-new Date(b.deadline_at));
+   const activeRegistration=Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
+   const activeSetadProcurement=Number.isFinite(deadline)&&deadline>now&&x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
+   const published=Date.parse(x.published_at||'');
+   const recentGoogleNews=x.source_type==='google_news_auto_published'&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000;
+   return activeRegistration||activeSetadProcurement||recentGoogleNews;
+  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='google_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
+   if(a.deadline_at&&b.deadline_at)return Date.parse(a.deadline_at)-Date.parse(b.deadline_at);
+   if(a.deadline_at)return -1;
+   if(b.deadline_at)return 1;
+   return Date.parse(b.published_at||0)-Date.parse(a.published_at||0);
+  });
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
