@@ -505,7 +505,7 @@ try {
    const published=Date.parse(x.published_at||'');
    const recentRssNews=(x.source_type==='rss_news_auto_published'||x.status==='خبر تازه')&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000&&(!x.expires_at||Date.parse(x.expires_at)>now);
    return activeRegistration||activeSetadProcurement||recentRssNews;
-  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='rss_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
+  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:(x.source_type==='rss_news_auto_published'||x.status==='خبر تازه'||x.category==='اخبار سازمان سنجش')?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
    if(a.deadline_at&&b.deadline_at)return Date.parse(a.deadline_at)-Date.parse(b.deadline_at);
    if(a.deadline_at)return -1;
    if(b.deadline_at)return 1;
