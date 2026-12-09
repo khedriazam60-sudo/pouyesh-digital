@@ -1,92 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<title>PAYFLOW | Admin Review</title>
+<title>PAYFLOW | ربات مدیریت</title>
 <style>
 :root{color-scheme:dark;--bg:#090e1b;--panel:#111a2b;--line:#24334c;--muted:#91a2bc;--text:#eef4ff;--cyan:#54d6cf;--green:#62dfa4;--red:#ff8585;--amber:#f5c46b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d3154 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}.shell{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-weight:900;letter-spacing:.13em}.pill{border:1px solid #6b5931;background:#2c2416;color:#f7d58f;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800}.panel,.item{background:linear-gradient(145deg,#151f33,#101827);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}.muted{color:var(--muted)}h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b1424;color:var(--text);margin:7px 0 12px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;background:var(--cyan);color:#06151a}.btn:disabled{opacity:.5;cursor:wait}.btn.red{background:#49232b;color:#ffc4c4}.btn.ghost{background:#202d43;color:var(--text)}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.meta{font-size:12px;color:var(--muted);margin:8px 0}.submission{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1424;border:1px solid var(--line);padding:13px;border-radius:12px;margin:12px 0}.reward{color:var(--green);font-weight:900}.hidden{display:none}.msg{min-height:24px;color:var(--amber);margin:8px 0}.empty{text-align:center;padding:35px;color:var(--muted)}a{color:var(--cyan)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d3154 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.7 Tahoma,Arial,sans-serif}.shell{max-width:1080px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:.08em;direction:ltr}.pill{border:1px solid #6b5931;background:#2c2416;color:#f7d58f;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:800}.panel,.item{background:linear-gradient(145deg,#151f33,#101827);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.muted{color:var(--muted)}h1{font-size:25px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b1424;color:var(--text);margin:7px 0 12px}.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:800;background:var(--cyan);color:#06151a;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.btn.red{background:#49232b;color:#ffc4c4}.btn.ghost{background:#202d43;color:var(--text)}.btn.green{background:#174333;color:#b9ffda}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.meta{font-size:12px;color:var(--muted);margin:7px 0}.hidden{display:none!important}.msg{min-height:22px;color:var(--amber);margin:8px 0}.chatlog{height:320px;overflow:auto;background:#0b1424;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;margin:12px 0}.bubble{max-width:92%;padding:10px 13px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-start;background:#20354b}.bubble.bot{align-self:flex-end;background:#17352f;border:1px solid #285346}.bubble.error{background:#44232b;border:1px solid #63333b}.quick{background:#202d43;color:var(--text);border:1px solid #344763;border-radius:99px;padding:8px 12px;font-size:12px;cursor:pointer}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.stat{background:#0b1424;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;font-size:21px;color:var(--cyan);direction:ltr;text-align:right}.stat span{font-size:12px;color:var(--muted)}.resultlist{display:grid;gap:10px;margin-top:12px}.item{margin:0;padding:14px}.item h3{margin:0 0 5px;font-size:16px}.item .body{background:#0b1424;border:1px solid var(--line);padding:10px;border-radius:10px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.good{color:var(--green);font-weight:800}.warn{color:var(--amber)}.bad{color:var(--red)}.empty{text-align:center;padding:25px;color:var(--muted)}a{color:var(--cyan)}@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sendrow{flex-direction:column}.chatlog{height:280px}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <header class="top"><div class="brand">PAYFLOW <span class="muted">/ ADMIN</span></div><span class="pill">REVIEW CONTROL</span></header>
+  <header class="top"><div class="brand">PAYFLOW <span class="muted">/ ADMIN BOT</span></div><span class="pill">SECURE ADMIN CONSOLE</span></header>
   <section class="panel">
-    <h1>Task submissions</h1>
-    <p class="muted">Review evidence before approving rewards. Approval deducts from the task budget and records a ledger entry atomically.</p>
+    <h1>ربات هوشمند مدیریت PAYFLOW</h1>
+    <p class="muted">فرمان‌ها از طریق نشست احراز هویت‌شده اجرا می‌شوند. فقط حساب‌هایی که در فهرست مدیران ثبت شده‌اند دسترسی دارند.</p>
     <div id="authBox">
-      <h2>Administrator sign in</h2>
+      <h2>ورود مدیر</h2>
       <form id="loginForm">
-        <label class="muted" for="email">Email</label>
+        <label class="muted" for="email">ایمیل</label>
         <input class="field" id="email" type="email" autocomplete="username" required>
-        <label class="muted" for="password">Password</label>
+        <label class="muted" for="password">رمز عبور</label>
         <input class="field" id="password" type="password" autocomplete="current-password" required>
-        <button class="btn" type="submit">Sign in</button>
+        <button class="btn" type="submit">ورود امن</button>
       </form>
     </div>
     <div id="sessionBox" class="hidden">
-      <div class="row"><span id="who" class="muted"></span><button id="refresh" class="btn ghost">Refresh</button><button id="logout" class="btn ghost">Sign out</button></div>
+      <div class="row"><span id="who" class="muted"></span><button id="refresh" class="btn ghost">گزارش وضعیت</button><button id="logout" class="btn ghost">خروج</button></div>
       <div id="message" class="msg" role="status"></div>
     </div>
   </section>
-  <section id="queue" class="hidden">
-    <div class="row" style="justify-content:space-between;margin:18px 2px"><h2>Pending review</h2><span id="count" class="muted"></span></div>
-    <div id="items"></div>
+
+  <section id="botPanel" class="panel hidden">
+    <div class="row" style="justify-content:space-between"><h2>گفت‌وگو با مدیر ربات</h2><span class="meta">دستورهای کنترل‌شده</span></div>
+    <div id="chatlog" class="chatlog" aria-live="polite">
+      <div class="bubble bot">سلام. من ربات مدیریت PAYFLOW هستم. برای شروع «گزارش» یا «راهنما» را بفرستید.</div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="quick" data-command="گزارش">گزارش سیستم</button>
+      <button class="quick" data-command="مأموریت‌ها">فهرست مأموریت‌ها</button>
+      <button class="quick" data-command="درخواست‌های مأموریت">ارسال‌های در انتظار</button>
+      <button class="quick" data-command="درخواست‌های برداشت">برداشت‌های در انتظار</button>
+      <button class="quick" data-command="راهنما">راهنما</button>
+    </div>
+    <form id="chatForm" class="sendrow">
+      <input id="chatInput" class="field" maxlength="1000" placeholder="مثلاً: گزارش، مأموریت‌ها، تأیید مأموریت UUID" autocomplete="off">
+      <button id="sendButton" class="btn" type="submit">ارسال فرمان</button>
+    </form>
+    <div id="resultArea"></div>
   </section>
-  <p class="meta">PAYFLOW is in test mode. No deposits or external payouts are enabled.</p>
+  <p class="meta">حالت آزمایشی فعال است. این ربات انتقال بانکی یا رمزارزی انجام نمی‌دهد. ثبت «پرداخت‌شده» فقط پس از انتقال واقعی و واردکردن شماره پیگیری خارجی مجاز است.</p>
 </main>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
-const supabase = createClient("https://udroqdmiddtmzoocjncs.supabase.co","sb_publishable_4hkyzNlqpLeqRgZ0k1UyIg_ZcgFB0UF");
-const authBox=document.getElementById("authBox"),sessionBox=document.getElementById("sessionBox"),queue=document.getElementById("queue"),items=document.getElementById("items"),message=document.getElementById("message");
+const supabase=createClient("https://udroqdmiddtmzoocjncs.supabase.co","sb_publishable_4hkyzNlqpLeqRgZ0k1UyIg_ZcgFB0UF");
+const authBox=document.getElementById("authBox"),sessionBox=document.getElementById("sessionBox"),botPanel=document.getElementById("botPanel");
+const chatlog=document.getElementById("chatlog"),resultArea=document.getElementById("resultArea"),message=document.getElementById("message");
+let busy=false;
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x}
 function say(s){message.textContent=s||""}
-function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
-async function loadQueue(){
-  say("Loading submissions…");
-  const {data,error}=await supabase.functions.invoke("admin-review",{body:{action:"list",status:"pending"}});
-  if(error){say("Admin access required, or submissions could not be loaded.");items.replaceChildren();document.getElementById("count").textContent="";return}
-  const rows=data?.submissions||[];document.getElementById("count").textContent=rows.length+" waiting";
-  items.replaceChildren();
-  if(!rows.length){items.append(node("div","empty","No pending submissions."));say("");return}
-  for(const row of rows){
-    const card=node("article","item");
-    const title=node("h2","",row.task_title||"Task");
-    const reward=node("span","reward",Number(row.reward_amount).toFixed(2)+" "+(row.reward_currency||"USDT"));
-    const meta=node("div","meta","Submitted: "+new Date(row.submitted_at).toLocaleString()+" · User: "+row.user_id);
-    const evidence=node("div","submission",row.submission_text||"No completion note provided.");
-    const note=node("input","field");note.placeholder="Optional review note (max 1000 characters)";note.maxLength=1000;
-    const actions=node("div","row");
-    const approve=node("button","btn","Approve reward");
-    const reject=node("button","btn red","Reject");
-    async function review(decision,button){
-      if(decision==="approve"&&!confirm("Approve "+reward.textContent+"? This uses the task's remaining budget."))return;
-      approve.disabled=true;reject.disabled=true;say("Saving review…");
-      const {data,error}=await supabase.functions.invoke("admin-review",{body:{action:"review",completion_id:row.completion_id,decision,review_note:note.value}});
-      if(error||data?.error){say(data?.error||"Review failed. Check admin permission and budget.");approve.disabled=false;reject.disabled=false;return}
-      say(decision==="approve"?"Approved and ledger updated.":"Submission rejected.");
-      await loadQueue();
-    }
-    approve.addEventListener("click",()=>review("approve",approve));
-    reject.addEventListener("click",()=>review("reject",reject));
-    actions.append(approve,reject);card.append(title,reward,meta,evidence,note,actions);items.append(card);
+function bubble(text,who="bot",error=false){const b=el("div","bubble "+who+(error?" error":""),text);chatlog.append(b);chatlog.scrollTop=chatlog.scrollHeight}
+function money(n){return Number(n||0).toLocaleString("en-US",{maximumFractionDigits:4})}
+function addStat(parent,label,value){const s=el("div","stat");s.append(el("span","",label),el("b","",typeof value==="number"?money(value):value));parent.append(s)}
+function actionButton(label,cls,command,confirmText){const b=el("button","btn "+(cls||"ghost"),label);b.addEventListener("click",()=>{if(confirmText&&!confirm(confirmText))return;sendCommand(command)});return b}
+function renderResult(data){
+ resultArea.replaceChildren();
+ if(!data)return;
+ if(data.kind==="overview"){
+  const grid=el("div","cards");
+  const fields=[["کاربران",data.data.users],["کل مأموریت‌ها",data.data.tasks_total],["مأموریت فعال",data.data.tasks_active],["ارسال در انتظار",data.data.submissions_pending],["برداشت در انتظار",data.data.withdrawals_pending],["برداشت تأییدشده",data.data.withdrawals_approved],["بودجه باقی‌مانده",money(data.data.task_budget_remaining)+" USDT"],["موجودی اصل سرمایه",money(data.data.principal_balances)+" USDT"],["موجودی پاداش",money(data.data.task_reward_balances)+" USDT"]];
+  for(const [k,v] of fields)addStat(grid,k,v??0);resultArea.append(grid);
+  if(Number(data.data.tasks_unfunded_active)>0)resultArea.append(el("p","warn","هشدار: تعدادی مأموریت فعال بودجه کافی ندارند."));
+ }
+ if(data.kind==="tasks"){
+  const list=el("div","resultlist");
+  for(const t of data.data||[]){
+   const card=el("div","item");card.append(el("h3","",t.task_title+" · "+t.project_code),el("div","meta","شناسه: "+t.task_id),el("div","meta","پاداش: "+money(t.reward_amount)+" "+t.reward_currency+" | بودجه: "+money(t.budget_remaining)));
+   card.append(el("div",t.is_active?"good":"warn",t.is_active?"فعال":"غیرفعال"));
+   const cmd=t.is_active?"غیرفعال‌سازی مأموریت ":"فعال‌سازی مأموریت ";
+   card.append(actionButton(t.is_active?"غیرفعال‌سازی":"فعال‌سازی","ghost",cmd+t.task_id,t.is_active?"این مأموریت غیرفعال شود؟":"فعال‌سازی فقط در صورت داشتن بودجه کافی انجام می‌شود. ادامه؟"));
+   list.append(card);
   }
-  say("");
+  if(!(data.data||[]).length)list.append(el("div","empty","مأموریتی ثبت نشده است."));
+  resultArea.append(list);
+ }
+ if(data.kind==="submissions"){
+  const list=el("div","resultlist");
+  for(const s of data.data||[]){
+   const card=el("div","item");card.append(el("h3","",s.task_title),el("div","meta","شناسه ارسال: "+s.completion_id),el("div","meta","کاربر: "+s.user_id+" | پاداش: "+money(s.reward_amount)+" "+s.reward_currency),el("div","meta","تاریخ: "+new Date(s.submitted_at).toLocaleString()));
+   card.append(el("div","body",s.submission_text||"بدون توضیح"));
+   const row=el("div","row");row.append(actionButton("تأیید پاداش","green","تأیید مأموریت "+s.completion_id,"پاداش از بودجه مأموریت کسر و به موجودی کاربر اضافه می‌شود. تأیید می‌کنید؟"),actionButton("رد درخواست","red","رد مأموریت "+s.completion_id,"این ارسال رد شود؟"));card.append(row);list.append(card);
+  }
+  if(!(data.data||[]).length)list.append(el("div","empty","درخواست در انتظاری وجود ندارد."));
+  resultArea.append(list);
+ }
+ if(data.kind==="withdrawals"){
+  const list=el("div","resultlist");
+  for(const w of data.data||[]){
+   const card=el("div","item");card.append(el("h3","",money(w.amount)+" "+w.currency),el("div","meta","شناسه برداشت: "+w.withdrawal_id),el("div","meta","کاربر: "+w.user_id+" | منبع: "+w.source_bucket),el("div","meta","درخواست: "+new Date(w.requested_at).toLocaleString()));
+   const row=el("div","row");row.append(actionButton("تأیید و رزرو مبلغ","green","تأیید برداشت "+w.withdrawal_id,"با تأیید، موجودی کاربر کسر و مبلغ رزرو می‌شود. آیا ادامه می‌دهید؟"),actionButton("رد برداشت","red","رد برداشت "+w.withdrawal_id,"درخواست برداشت رد شود؟"));card.append(row);list.append(card);
+  }
+  if(!(data.data||[]).length)list.append(el("div","empty","درخواست برداشت در انتظار وجود ندارد."));
+  resultArea.append(list);
+ }
+ if(data.kind==="action"&&data.data?.status==="approved"&&data.data?.withdrawal_id){
+  const card=el("div","item");card.append(el("p","warn","مبلغ رزرو شده است، اما انتقال خارجی انجام نشده. پس از انتقال واقعی، شماره پیگیری را ثبت کنید."));
+  const b=el("button","btn ghost","ثبت شماره پیگیری پرداخت");b.addEventListener("click",()=>{const ref=prompt("شماره پیگیری واقعی انتقال را وارد کنید:");if(ref)sendCommand("ثبت پرداخت "+data.data.withdrawal_id+" "+ref)});card.append(b);resultArea.append(card);
+ }
+}
+async function sendCommand(command){
+ if(busy||!command.trim())return;
+ busy=true;document.getElementById("sendButton").disabled=true;
+ bubble(command,"user");say("ربات در حال بررسی فرمان…");resultArea.replaceChildren();
+ try{
+  const {data,error}=await supabase.functions.invoke("payflow-admin-bot",{body:{message:command}});
+  if(error||data?.error){const txt=data?.error||"ارتباط با ربات برقرار نشد یا دسترسی مدیر ندارید.";bubble(txt,"bot",true);say(txt);return}
+  bubble(data.reply||"فرمان انجام شد.");renderResult(data);say("فرمان پردازش شد.");
+ }catch(e){const txt="خطا در اجرای فرمان.";bubble(txt,"bot",true);say(txt)}
+ finally{busy=false;document.getElementById("sendButton").disabled=false;document.getElementById("chatInput").value=""}
 }
 async function syncSession(){
-  const {data}=await supabase.auth.getSession();const user=data.session?.user;
-  authBox.classList.toggle("hidden",!!user);sessionBox.classList.toggle("hidden",!user);queue.classList.toggle("hidden",!user);
-  if(user){document.getElementById("who").textContent=user.email||"Signed in";await loadQueue()}
+ const {data}=await supabase.auth.getSession();const user=data.session?.user;
+ authBox.classList.toggle("hidden",!!user);sessionBox.classList.toggle("hidden",!user);botPanel.classList.toggle("hidden",!user);
+ if(user){document.getElementById("who").textContent=user.email||"مدیر واردشده";say("در حال بررسی سطح دسترسی…");await sendCommand("گزارش")}
+ else{chatlog.replaceChildren();resultArea.replaceChildren();say("")}
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();const button=e.submitter;button.disabled=true;
-  const {error}=await supabase.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
-  button.disabled=false;if(error){alert("Sign-in failed: "+error.message);return}await syncSession();
+ e.preventDefault();const button=e.submitter;button.disabled=true;
+ const {error}=await supabase.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
+ button.disabled=false;if(error){alert("ورود ناموفق: "+error.message);return}await syncSession();
 });
-document.getElementById("refresh").addEventListener("click",loadQueue);
-document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();items.replaceChildren();await syncSession()});
-supabase.auth.onAuthStateChange(()=>{void syncSession()});
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();sendCommand(document.getElementById("chatInput").value)});
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>sendCommand(b.dataset.command)));
+document.getElementById("refresh").addEventListener("click",()=>sendCommand("گزارش"));
+document.getElementById("logout").addEventListener("click",async()=>{await supabase.auth.signOut();await syncSession()});
+supabase.auth.onAuthStateChange(()=>{setTimeout(()=>syncSession(),0)});
 await syncSession();
 </script>
 </body>
