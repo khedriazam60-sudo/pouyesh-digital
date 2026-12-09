@@ -37,6 +37,8 @@ KEYWORDS = (
     "مالیات", "بیمه", "حق بیمه", "صورتحساب"
 )
 NEWS_KEYWORDS = (
+    "سازمان سنجش", "sanjesh.org", "آزمون کارشناسی ارشد", "آزمون دکتری",
+    "کارت ورود به جلسه", "اعلام نتایج آزمون", "دانشجو معلم", "المپیاد دانشجویی",
     "استخدام", "آزمون استخدامی", "ثبت نام آزمون", "ثبت‌نام آزمون",
     "مناقصه", "مزایده", "خرید دولتی", "مالیات", "تأمین اجتماعی",
     "تامین اجتماعی", "حق بیمه", "درگاه ملی مجوزها", "پروانه کسب",
@@ -49,7 +51,7 @@ NEWS_KEYWORDS = (
     "کارت سوخت", "فراخوان"
 )
 AUTO_PUBLISH_CATEGORIES = {
-    "مالیات", "تأمین اجتماعی", "مناقصات و مزایدات",
+    "اخبار سازمان سنجش", "مالیات", "تأمین اجتماعی", "مناقصات و مزایدات",
     "استخدام و آزمون", "مجوزها و کسب‌وکار", "آموزش و دانشجویی",
     "یارانه و تسهیلات", "خدمات خودرو", "مسکن و املاک",
     "خدمات دولتی و اداری"
@@ -309,6 +311,7 @@ def parse_feed(document, base):
 def category_for(title, body):
     text = norm(title + " " + body)
     rules = [
+        ("اخبار سازمان سنجش", ("سازمان سنجش", "sanjesh.org", "آزمون کارشناسی ارشد", "آزمون دکتری", "کارت ورود به جلسه", "اعلام نتایج آزمون", "دانشجو معلم", "المپیاد دانشجویی")),
         ("مالیات", ("مالیات", "مودیان", "صورتحساب", "ارزش افزوده")),
         ("تأمین اجتماعی", ("تأمین اجتماعی", "تامین اجتماعی", "حق بیمه", "بیمه‌شدگان")),
         ("مناقصات و مزایدات", ("مناقصه", "مزایده", "تدارکات", "خرید دولتی")),
@@ -406,7 +409,7 @@ def is_active_setad_procurement(item, now=None):
 def is_recent_rss_news(item, now=None):
     """Allow recent, topic-matched publisher RSS stories without a deadline."""
     now = now or datetime.now(timezone.utc)
-    if item.get("source_type") != "rss_news_auto_published" or item.get("review_required") is True:
+    if item.get("source_type") not in ("rss_news_auto_published", "official_html_auto_published") or item.get("review_required") is True:
         return False
     published = item.get("published_at")
     if not published:
@@ -664,7 +667,7 @@ def main():
     for item in items:
         if item.get("source_type") == "setad_public_api":
             item["status"] = "مهلت فعال • " + item.get("procurement_type", "")
-        elif item.get("source_type") == "rss_news_auto_published":
+        elif item.get("source_type") in ("rss_news_auto_published", "official_html_auto_published") or item.get("category") == "اخبار سازمان سنجش":
             item["status"] = "خبر تازه"
         else:
             item["status"] = "ثبت‌نام فعال"
