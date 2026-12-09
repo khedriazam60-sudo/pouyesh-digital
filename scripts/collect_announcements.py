@@ -82,25 +82,35 @@ class AnchorParser(HTMLParser):
             self.texts.append("\n")
 
 class TelegramMessageParser(HTMLParser):
-    """Extract dated posts from Telegram's public channel preview."""
+    """Extract only the actual text body and timestamp of public channel posts."""
     def __init__(self):
         super().__init__()
         self.messages = []
         self.current = None
+        self.in_message_text = False
+        self.text_depth = 0
 
     def _finish(self):
         if self.current:
             body = norm(" ".join(self.current["parts"]))
             post = self.current.get("post", "")
             published = self.current.get("published", "")
-            if post and body and published:
-                self.messages.append({
-                    "url": "https://t.me/" + post.lstrip("/"),
-                    "title": body[:180],
-                    "summary": body,
-                    "published": published
-                })
+            noise = ("forwarded from", "view in telegram", "media is too big",
+                     "this media is not supported", "استیضاح", "گردهمایی آموزشی")
+            if post and body and published and not any(x in body.lower() for x in noise):
+                body = re.sub(r"^(سازمان تأمین اجتماعی\s*)+", "", body).strip()
+                body = re.sub(r"\b\d{1,2}:\d{2}\b", "", body).strip()
+                body = norm(body)
+                if body:
+                    self.messages.append({
+                        "url": "https://t.me/" + post.lstrip("/"),
+                        "title": body[:180],
+                        "summary": body,
+                        "published": published
+                    })
         self.current = None
+        self.in_message_text = False
+        self.text_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -110,9 +120,21 @@ class TelegramMessageParser(HTMLParser):
             self.current = {"post": attrs.get("data-post", ""), "published": "", "parts": []}
         elif self.current and tag == "time":
             self.current["published"] = attrs.get("datetime", "")
+        if self.current and tag == "div" and "tgme_widget_message_text" in classes:
+            self.in_message_text = True
+            self.text_depth = 1
+        elif self.in_message_text and tag == "div":
+            self.text_depth += 1
+
+    def handle_endtag(self, tag):
+        if self.in_message_text and tag == "div":
+            self.text_depth -= 1
+            if self.text_depth <= 0:
+                self.in_message_text = False
+                self.text_depth = 0
 
     def handle_data(self, data):
-        if self.current:
+        if self.current and self.in_message_text:
             self.current["parts"].append(data)
 
     def close(self):
@@ -227,10 +249,13 @@ def main():
     except (OSError, json.JSONDecodeError):
         existing = {"items": []}
 
+    # Rebuild Telegram auto-published entries on every run so improved quality
+    # rules can retract earlier false positives instead of preserving them forever.
     curated = {
         item.get("registration_url"): item
         for item in existing.get("items", [])
         if item.get("registration_url")
+        and item.get("source_type") != "official_telegram_auto_published"
     }
     found, errors = {}, []
     cutoff = datetime.now(timezone.utc) - timedelta(days=120)
@@ -301,11 +326,19 @@ def main():
                     except ValueError:
                         continue
                     body = post["summary"]
+                    social_terms = (
+                        "حق بیمه", "بخشودگی", "مهلت", "سامانه", "بازنشستگان",
+                        "مستمری", "دستمزد", "کارفرمایان", "بیمه شدگان",
+                        "بیمه‌شدگان", "درمان", "ثبت نام", "ثبت‌نام", "تمدید",
+                        "فراخوان", "استخدام", "بخشنامه", "مصوبه", "تسهیلات"
+                    )
+                    normalized_body = norm(body)
                     if (not trusted_https(target) or target in curated or target in found
-                            or len(title) < 12 or not any(norm(w) in norm(body) for w in KEYWORDS)
+                            or len(title) < 12
+                            or not any(term in normalized_body for term in social_terms)
                             or datetime.fromisoformat(published) < cutoff):
                         continue
-                    category = category_for(title, body)
+                    category = "تأمین اجتماعی"
                     if category not in AUTO_PUBLISH_CATEGORIES:
                         continue
                     found[target] = {
