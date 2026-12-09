@@ -19,6 +19,7 @@ Deno.serve(async(req:Request)=>{
  ]};
  const send=(text:string)=>call("sendMessage",{chat_id:chat.id,text,reply_markup:menu});
  const action=cb?.data??(m?.text??"").trim();
+ if(action==="/myid"){await call("sendMessage",{chat_id:chat.id,text:"شناسه عددی حساب بله شما:\n"+String(chat.id)+"\nاین شناسه را فقط برای فعال‌سازی دسترسی مدیر پویش به مدیر اصلی اعلام کنید."});return json({ok:true});}
  if(["/start","/menu","/help","menu"].includes(action)){await send("به ربات کافی‌نت پویش خوش آمدید. از منوی زیر انتخاب کنید.");return json({ok:true});}
  if(action==="services"){await send("🧾 خدمات کافی‌نت پویش\nثبت‌نام و پیگیری سامانه‌های دولتی، امور مالیاتی و تأمین اجتماعی، خدمات اینترنتی و پیگیری مناقصه، خرید و مزایده.\nثبت درخواست: "+SITE);return json({ok:true});}
  if(action==="announcements"||action==="tenders"){
