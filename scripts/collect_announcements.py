@@ -35,7 +35,9 @@ KEYWORDS = (
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.2 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
-MAX_DETAIL_LINKS_PER_SOURCE = 20
+MAX_DETAIL_LINKS_PER_SOURCE = 1
+MAX_HTTP_REQUESTS = 35
+REQUEST_COUNT = 0
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
@@ -75,14 +77,18 @@ class AnchorParser(HTMLParser):
             self.texts.append("\n")
 
 def fetch(url):
+    global REQUEST_COUNT
     last_error = None
     for attempt in range(2):
+        if REQUEST_COUNT >= MAX_HTTP_REQUESTS:
+            raise RuntimeError("Global HTTP request budget reached")
+        REQUEST_COUNT += 1
         try:
             req = Request(url, headers={
                 "User-Agent": USER_AGENT,
                 "Accept": "text/html,application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.5"
             })
-            with urlopen(req, timeout=8) as res:
+            with urlopen(req, timeout=5) as res:
                 content_type = res.headers.get("Content-Type", "").lower()
                 if not any(t in content_type for t in ("html",) + FEED_TYPES):
                     return "", content_type
@@ -196,7 +202,7 @@ def main():
             feed_urls = [urljoin(base, u) for u in parser.feed_links if u]
             feed_urls.extend(urljoin(base, p) for p in ("/rss.xml", "/feed", "/rss") )
             feed_seen = set()
-            for feed_url in feed_urls:
+            for feed_url in feed_urls[:2]:
                 if feed_url in feed_seen or not trusted_https(feed_url):
                     continue
                 feed_seen.add(feed_url)
@@ -287,7 +293,7 @@ def main():
         "source_errors": errors
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Preserved {len(curated)} curated items; discovered {len(found)} review candidates; {len(errors)} source errors.")
+    print(f"Preserved {len(curated)} curated items; discovered {len(found)} review candidates; {len(errors)} source errors; {REQUEST_COUNT}/{MAX_HTTP_REQUESTS} HTTP attempts used.")
 
 if __name__ == "__main__":
     main()
