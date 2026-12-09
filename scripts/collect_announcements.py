@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, quote_plus
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -29,16 +29,16 @@ SOURCES = [
     ("وزارت آموزش و پرورش", "https://www.medu.gov.ir/"),
 ]
 
-GOOGLE_NEWS_QUERIES = [
-    ("Google News • استخدام و آزمون", '"استخدام" OR "آزمون استخدامی" OR "ثبت نام"'),
-    ("Google News • مناقصه و مزایده فارس", '"مناقصه" OR "مزایده" OR "خرید دولتی" شیراز OR فارس'),
-    ("Google News • مالیات و تأمین اجتماعی", '"مالیات" OR "تأمین اجتماعی" OR "حق بیمه" OR "مجوز کسب و کار"'),
-    ("Google News • آموزش و دانشگاه", '"ثبت نام دانشگاه" OR "آموزش و پرورش" OR "پذیرش دانشجو"'),
+RSS_NEWS_SOURCES = [
+    ("خبرگزاری ایسنا", "https://www.isna.ir/rss"),
+    ("خبرگزاری مهر", "https://www.mehrnews.com/rss"),
+    ("خبرگزاری خبرآنلاین", "https://www.khabaronline.ir/rss"),
+    ("خبرگزاری ایرنا", "https://www.irna.ir/rss"),
+    ("باشگاه خبرنگاران جوان", "https://www.yjc.ir/fa/rss/allnews"),
+    ("تابناک", "https://www.tabnak.ir/fa/rss/allnews"),
+    ("عصر ایران", "https://www.asriran.com/fa/rss/allnews"),
 ]
-SOURCES = [
-    (label, "https://news.google.com/rss/search?q=" + quote_plus(query) + "&hl=fa&gl=IR&ceid=IR:fa")
-    for label, query in GOOGLE_NEWS_QUERIES
-] + SOURCES
+SOURCES = RSS_NEWS_SOURCES + SOURCES
 KEYWORDS = (
     "ثبت نام", "ثبت‌نام", "نام نویسی", "نام‌نویسی", "آزمون", "استخدام",
     "فراخوان", "مهلت", "تمدید", "تسهیلات", "وام", "مجوز", "پذیرش",
@@ -58,7 +58,11 @@ TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
     "tamin.ir", "www.tamin.ir", "t.me", "setadiran.ir", "www.setadiran.ir",
-    "medu.gov.ir", "www.medu.gov.ir", "news.google.com"
+    "medu.gov.ir", "www.medu.gov.ir",
+    "isna.ir", "www.isna.ir", "mehrnews.com", "www.mehrnews.com",
+    "khabaronline.ir", "www.khabaronline.ir", "irna.ir", "www.irna.ir",
+    "yjc.ir", "www.yjc.ir", "tabnak.ir", "www.tabnak.ir",
+    "asriran.com", "www.asriran.com"
 }
 FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/xml", "text/xml")
 
@@ -355,10 +359,10 @@ def is_active_setad_procurement(item, now=None):
 
 
 
-def is_recent_google_news(item, now=None):
-    """Allow recent, topic-matched Google News discoveries without a deadline."""
+def is_recent_rss_news(item, now=None):
+    """Allow recent, topic-matched publisher RSS stories without a deadline."""
     now = now or datetime.now(timezone.utc)
-    if item.get("source_type") != "google_news_auto_published" or item.get("review_required") is True:
+    if item.get("source_type") != "rss_news_auto_published" or item.get("review_required") is True:
         return False
     published = item.get("published_at")
     if not published:
@@ -400,13 +404,14 @@ def main():
             if not home:
                 raise ValueError("Homepage returned unsupported content type: " + content_type)
 
-            # Google News RSS is used for discovery across the wider web.
-            # Keep only recent, topic-matched stories and retain the publisher label.
-            if urlparse(base).hostname == "news.google.com":
-                for entry in parse_feed(home, base):
+            # Publisher-operated Persian RSS feeds are used instead of Google's
+            # personal/non-commercial News RSS endpoint.
+            if any(feed_type in content_type for feed_type in FEED_TYPES):
+                entries = parse_feed(home, base)
+                for entry in entries:
                     target = entry["url"].split("#")[0]
                     title = norm(entry.get("title", ""))
-                    body = norm(entry.get("summary", ""))
+                    body = norm(re.sub(r"<[^>]+>", " ", entry.get("summary", "")))
                     published = entry.get("published")
                     if (not trusted_https(target) or target in curated or target in found
                             or len(title) < 12 or len(title) > 220
@@ -427,19 +432,21 @@ def main():
                     found[target] = {
                         "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
                         "title": title,
-                        "summary": body[:500],
+                        "summary": body[:240],
                         "category": category,
                         "status": "خبر تازه",
                         "published_at": published_dt.astimezone(timezone.utc).isoformat(),
                         "deadline_at": extract_deadline(title + " " + body),
-                        "source_name": entry.get("source") or source_name,
+                        "source_name": source_name,
                         "source_url": base,
                         "registration_url": target,
-                        "source_type": "google_news_auto_published",
+                        "source_type": "rss_news_auto_published",
                         "review_required": False,
                         "is_active": True,
                         "checked_at": datetime.now(timezone.utc).isoformat()
                     }
+                if not entries:
+                    source_errors.append("RSS feed returned no entries")
                 continue
 
             parser = AnchorParser()
@@ -605,11 +612,11 @@ def main():
     merged = dict(curated)
     for url, item in found.items():
         merged.setdefault(url, item)
-    items = [item for item in merged.values() if is_active_registration(item) or is_active_setad_procurement(item) or is_recent_google_news(item)]
+    items = [item for item in merged.values() if is_active_registration(item) or is_active_setad_procurement(item) or is_recent_rss_news(item)]
     for item in items:
         if item.get("source_type") == "setad_public_api":
             item["status"] = "مهلت فعال • " + item.get("procurement_type", "")
-        elif item.get("source_type") == "google_news_auto_published":
+        elif item.get("source_type") == "rss_news_auto_published":
             item["status"] = "خبر تازه"
         else:
             item["status"] = "ثبت‌نام فعال"
@@ -617,7 +624,7 @@ def main():
     items = sorted(items, key=lambda item: item.get("deadline_at") or "")[:100]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "google-news-and-trusted-official-active-registration-and-shiraz-setad-procurement",
+        "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
         "items": items,
         "source_errors": errors
     }
