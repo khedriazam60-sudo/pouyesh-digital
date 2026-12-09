@@ -54,6 +54,15 @@ FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/xml", 
 def norm(s):
     return re.sub(r"\s+", " ", (s or "").replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")).strip()
 
+def telegram_title(body):
+    # Telegram posts often begin with decorative emoji labels; prefer the
+    # first substantive segment instead of publishing a long body excerpt.
+    parts = [norm(part) for part in re.split(r"[🔷🔶📹🗓️]", body or "")]
+    parts = [part for part in parts if len(part) >= 20]
+    title = parts[0] if parts else norm(body)
+    title = re.sub(r"^[^\\wآ-ی]+", "", title).strip(" .،؛:|-")
+    return title[:110].rstrip(" .،؛:|-")
+
 def trusted_https(url):
     p = urlparse(url)
     return p.scheme == "https" and p.hostname in TRUSTED_HOSTS
@@ -104,7 +113,7 @@ class TelegramMessageParser(HTMLParser):
                 if body:
                     self.messages.append({
                         "url": "https://t.me/" + post.lstrip("/"),
-                        "title": body[:180],
+                        "title": telegram_title(body),
                         "summary": body,
                         "published": published
                     })
