@@ -286,8 +286,8 @@ footer{background:#061a2e}
 
 <section class="order-section" id="order"><div class="wrap"><div class="section-head"><span>ثبت درخواست</span><h2>سفارش خدمات به‌صورت آنلاین</h2><p>فرم زیر را تکمیل کنید تا درخواست شما از طریق واتساپ برای پویش ارسال شود.</p></div><div class="order-panel"><form class="order-form" id="orderForm">
 <div class="order-field"><label for="custName">نام و نام خانوادگی</label><input id="custName" name="name" required placeholder="نام شما"></div>
-<div class="order-field"><label for="custPhone">شماره تماس</label><input id="custPhone" name="phone" required inputmode="tel" placeholder="شماره همراه"></div>
-<div class="order-field full"><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب کنید</option><option>ستاد ایران و مناقصات و مزایدات</option><option>مالیات و تأمین اجتماعی</option><option>سخا و تعویض پلاک</option><option>املاک و اسکان و سامانه خودنویس</option><option>خدمات آموزشی و دانشجویی</option><option>تایپ، اسکن و خدمات فایل</option><option>سایر خدمات</option></select></div>
+<div class="order-field"><label for="custPhone">شماره تماس</label><input id="custPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="(?:09\\d{9}|\\+989\\d{9}|00989\\d{9})" title="شماره را به شکل 09123456789 وارد کنید." placeholder="مثلاً 09123456789"></div>
+<div class="order-field full"><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب کنید</option><option>ستاد ایران</option><option>مناقصات و مزایدات</option><option>مالیات و تأمین اجتماعی</option><option>سخا و تعویض پلاک</option><option>املاک و اسکان</option><option>خدمات آموزشی و دانشجویی</option><option>خودنویس و ثبت سند</option><option>خدمات شهرداری</option><option>خدمات اینترنتی و اداری</option><option>سایر خدمات</option></select></div>
 <div class="order-field full"><label for="custDetails">توضیحات درخواست</label><textarea id="custDetails" name="details" placeholder="مختصراً توضیح دهید چه کاری نیاز دارید..."></textarea></div>
 <div class="order-field full"><button class="btn" type="submit">ارسال درخواست در واتساپ</button></div></form><div class="order-success" id="orderSuccess">درخواست شما آماده ارسال در واتساپ است. لطفاً پیام بازشده را بررسی و ارسال کنید.</div><p class="order-help">با زدن دکمه، واتساپ باز می‌شود و متن درخواست آماده خواهد شد. ارسال نهایی با تأیید شما انجام می‌شود. فعلاً مدارک یا فایل‌های شخصی را در این فرم وارد نکنید.</p></div></div></section>
 
@@ -334,14 +334,23 @@ footer{background:#061a2e}
 </main><a id="bale-float" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener" aria-label="ارتباط با پویش در پیام‌رسان بله">گفت‌وگو در بله</a><style>#bale-float{position:fixed;left:18px;bottom:18px;z-index:20;background:#1769aa;color:#fff;padding:11px 17px;border-radius:999px;font:700 14px Vazirmatn,Tahoma,sans-serif;box-shadow:0 8px 24px #102a4340}#bale-float:hover{filter:brightness(1.08)}@media(max-width:480px){#bale-float{left:12px;bottom:12px;padding:9px 13px;font-size:12px}}</style>
 <footer>© کافی‌نت پویش پرداز | شیراز، معالی‌آباد | تمامی حقوق محفوظ است</footer>
 <script>
+document.querySelectorAll('[data-order-service]').forEach(link=>link.addEventListener('click',function(){
+ const card=this.closest('.service');
+ const serviceName=card?.querySelector('h3')?.textContent?.trim();
+ const select=document.getElementById('custService');
+ if(select&&serviceName){
+  const option=Array.from(select.options).find(item=>item.textContent.trim()===serviceName);
+  if(option)select.value=option.value;
+ }
+}));
 document.getElementById('orderForm')?.addEventListener('submit',function(e){
  e.preventDefault();
  const name=document.getElementById('custName').value.trim();
- const phone=document.getElementById('custPhone').value.trim();
+ const phone=document.getElementById('custPhone').value.trim().replace(/[\\s()-]/g,'');\n if(!/^(09\\d{9}|\\+989\\d{9}|00989\\d{9})$/.test(phone)){document.getElementById('custPhone').setCustomValidity('شماره همراه معتبر وارد کنید.');document.getElementById('custPhone').reportValidity();document.getElementById('custPhone').setCustomValidity('');return;}
  const service=document.getElementById('custService').value;
  const details=document.getElementById('custDetails').value.trim();
  const msg='سلام، برای دریافت خدمات کافی‌نت پویش درخواست دارم.%0Aنام: '+encodeURIComponent(name)+'%0Aشماره تماس: '+encodeURIComponent(phone)+'%0Aخدمت: '+encodeURIComponent(service)+'%0Aتوضیحات: '+encodeURIComponent(details);
- document.getElementById('orderSuccess').style.display='block';
+ document.getElementById('orderSuccess').style.display='block';\n document.getElementById('orderSuccess').textContent='پیام درخواست آماده شد. لطفاً در واتساپ آن را بررسی و ارسال نهایی کنید.';
  window.open('https://wa.me/989179143002?text='+msg,'_blank','noopener');
 });
 </script>
