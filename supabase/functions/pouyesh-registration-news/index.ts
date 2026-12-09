@@ -63,6 +63,7 @@ Deno.serve(async(req:Request)=>{
   for(const match of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
    let target:URL;try{target=new URL(decode(match[1]),channel.url)}catch{continue}
    if(target.protocol!=="https:"||!trusted.some(d=>target.hostname===d||target.hostname.endsWith("."+d)))continue;
+   if(channel.name.includes("سنجش")&&target.pathname.toLowerCase().includes("staging"))continue;
    if(target.pathname==="/"||target.pathname.length<5)continue;
    scanned++;
    const pos=match.index||0;const context=plain(html.slice(Math.max(0,pos-1600),pos));
