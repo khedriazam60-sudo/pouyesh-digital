@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Collect dated notice candidates from official sources.
+"""Collect and automatically publish relevant dated notices from trusted official sources.
 
-Curated entries are preserved. Automated discoveries always require manual
-review before publication.
+Curated entries are preserved. Automated discoveries are published only when
+they match a supported Poyesh service category and come from a trusted HTTPS host.
 """
 import json
 import re
@@ -33,7 +33,11 @@ KEYWORDS = (
     "دفترچه", "انتخاب رشته", "کارت ورود", "نتایج", "مناقصه", "مزایده",
     "مالیات", "بیمه", "حق بیمه", "صورتحساب"
 )
-USER_AGENT = "PouyeshOfficialNoticeBot/1.2 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
+AUTO_PUBLISH_CATEGORIES = {
+    "مالیات", "تأمین اجتماعی", "مناقصات و مزایدات",
+    "استخدام و آزمون", "مجوزها و کسب‌وکار", "آموزش و دانشجویی"
+}
+USER_AGENT = "PouyeshOfficialNoticeBot/1.3 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
 MAX_DETAIL_LINKS_PER_SOURCE = 2
 MAX_HTTP_REQUESTS = 35
@@ -218,18 +222,23 @@ def main():
                                 or not published or datetime.fromisoformat(published) < cutoff):
                             continue
                         body = entry["summary"]
+                        category = category_for(title, body)
+                        if category not in AUTO_PUBLISH_CATEGORIES:
+                            continue
                         found[target] = {
                             "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
                             "title": title,
                             "summary": body[:360],
-                            "category": category_for(title, body),
-                            "status": "نیازمند بررسی",
+                            "category": category,
+                            "status": "اطلاع‌رسانی",
                             "published_at": published,
                             "deadline_at": None,
                             "source_name": source_name,
+                            "source_url": base,
                             "registration_url": target,
-                            "source_type": "official_rss_candidate",
-                            "review_required": True,
+                            "source_type": "official_rss_auto_published",
+                            "review_required": False,
+                            "is_active": True,
                             "checked_at": datetime.now(timezone.utc).isoformat()
                         }
                 except Exception as exc:
@@ -272,18 +281,23 @@ def main():
                 published = explicit_date(detail)
                 if not published or datetime.fromisoformat(published) < cutoff:
                     continue
+                category = category_for(title, detail_text)
+                if category not in AUTO_PUBLISH_CATEGORIES:
+                    continue
                 found[target] = {
                     "id": "auto-" + hashlib.sha256(target.encode()).hexdigest()[:16],
                     "title": title,
                     "summary": detail_text[:360],
-                    "category": category_for(title, detail_text),
-                    "status": "نیازمند بررسی",
+                    "category": category,
+                    "status": "اطلاع‌رسانی",
                     "published_at": published,
                     "deadline_at": None,
                     "source_name": source_name,
+                    "source_url": base,
                     "registration_url": target,
-                    "source_type": "auto_discovered_candidate",
-                    "review_required": True,
+                    "source_type": "official_html_auto_published",
+                    "review_required": False,
+                    "is_active": True,
                     "checked_at": datetime.now(timezone.utc).isoformat()
                 }
                 time.sleep(0.2)
@@ -298,7 +312,7 @@ def main():
     items = sorted(merged.values(), key=lambda item: item.get("published_at") or "", reverse=True)[:60]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "official-html-rss-atom-with-manual-review",
+        "method": "trusted-official-html-rss-atom-auto-publish-with-category-filter",
         "items": items,
         "source_errors": errors
     }
