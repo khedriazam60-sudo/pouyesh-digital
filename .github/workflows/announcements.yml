@@ -35,7 +35,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/collect_announcements.py
-            git add public/data/announcements.json
+            mkdir -p data
+            cp public/data/announcements.json data/announcements.json
+            git add public/data/announcements.json data/announcements.json
             if git diff --cached --quiet; then
               echo "No announcement changes."
               exit 0
