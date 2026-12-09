@@ -409,7 +409,7 @@ def is_active_setad_procurement(item, now=None):
 def is_recent_rss_news(item, now=None):
     """Allow recent, topic-matched publisher RSS stories without a deadline."""
     now = now or datetime.now(timezone.utc)
-    if item.get("source_type") not in ("rss_news_auto_published", "official_html_auto_published") or item.get("review_required") is True:
+    if item.get("source_type") not in ("rss_news_auto_published", "official_html_auto_published", "official_telegram_auto_published") or item.get("review_required") is True:
         return False
     published = item.get("published_at")
     if not published:
