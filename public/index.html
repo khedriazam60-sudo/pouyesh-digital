@@ -499,9 +499,12 @@ try {
   items=items.filter(x=>{
    if(!x||!x.title||!x.registration_url||x.review_required===true||x.is_active===false||!x.deadline_at)return false;
    const deadline=new Date(x.deadline_at).getTime();
+   if(!Number.isFinite(deadline)||deadline<=now)return false;
    const body=(x.title+' '+(x.summary||'')).replace(/ي/g,'ی').replace(/ك/g,'ک');
-   return Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
-  }).map(x=>({...x,status:'ثبت‌نام فعال'})).sort((a,b)=>new Date(a.deadline_at)-new Date(b.deadline_at));
+   const activeRegistration=registrationTerms.some(term=>body.includes(term));
+   const activeSetadProcurement=x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
+   return activeRegistration||activeSetadProcurement;
+  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:'ثبت‌نام فعال'})).sort((a,b)=>new Date(a.deadline_at)-new Date(b.deadline_at));
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
