@@ -35,6 +35,7 @@ KEYWORDS = (
 )
 USER_AGENT = "PouyeshOfficialNoticeBot/1.2 (+https://github.com/khedriazam60-sudo/pouyesh-digital)"
 MAX_BYTES = 800_000
+MAX_DETAIL_LINKS_PER_SOURCE = 20
 TRUSTED_HOSTS = {
     "sanjesh.org", "www.sanjesh.org", "hrtc.ir", "www.hrtc.ir",
     "mojavez.ir", "www.mojavez.ir", "intamedia.ir", "www.intamedia.ir",
@@ -228,7 +229,7 @@ def main():
                 except Exception as exc:
                     source_errors.append("feed " + urlparse(feed_url).path + ": " + str(exc)[:100])
 
-            for anchor in parser.links[:80]:
+            for anchor in parser.links[:MAX_DETAIL_LINKS_PER_SOURCE]:
                 title = norm(anchor["text"])
                 if len(title) < 12 or len(title) > 220:
                     continue
