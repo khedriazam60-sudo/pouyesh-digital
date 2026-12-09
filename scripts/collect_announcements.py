@@ -324,6 +324,26 @@ def is_active_registration(item, now=None):
         return False
 
 
+def is_active_setad_procurement(item, now=None):
+    """Keep only verified Setad public-board notices for Shiraz with a live deadline."""
+    now = now or datetime.now(timezone.utc)
+    if item.get("source_type") != "setad_public_api" or item.get("city_name") != "شیراز":
+        return False
+    if item.get("procurement_type") not in ("مناقصه", "خرید", "مزایده") or item.get("review_required") is True:
+        return False
+    deadline = item.get("deadline_at")
+    if not deadline:
+        return False
+    try:
+        parsed = datetime.fromisoformat(str(deadline).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed > now
+    except (TypeError, ValueError):
+        return False
+
+
+
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -511,14 +531,14 @@ def main():
     merged = dict(curated)
     for url, item in found.items():
         merged.setdefault(url, item)
-    items = [item for item in merged.values() if is_active_registration(item)]
+    items = [item for item in merged.values() if is_active_registration(item) or is_active_setad_procurement(item)]
     for item in items:
-        item["status"] = "ثبت‌نام فعال"
+        item["status"] = ("مهلت فعال • " + item.get("procurement_type", "")) if item.get("source_type") == "setad_public_api" else "ثبت‌نام فعال"
         item["is_active"] = True
-    items = sorted(items, key=lambda item: item.get("deadline_at") or "")[:60]
+    items = sorted(items, key=lambda item: item.get("deadline_at") or "")[:100]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "trusted-official-sources-active-registration-only",
+        "method": "trusted-official-active-registration-and-shiraz-setad-procurement",
         "items": items,
         "source_errors": errors
     }
