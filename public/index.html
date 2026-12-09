@@ -439,18 +439,28 @@ window.pouyeshPublicClient=window.supabase.createClient(window.POUYESH_SUPABASE_
   });
  }
  try{
-  let dbItems=null;
+  const mergedItems=new Map();
   try{
    const result=await window.pouyeshPublicClient.from('pouyesh_announcements').select('id,title,summary,category,status,source_name,registration_url,published_at,deadline_at,is_active,review_required').eq('is_active',true).eq('review_required',false).order('published_at',{ascending:false}).limit(60);
    if(result.error)throw result.error;
-   dbItems=result.data||[];
+   (result.data||[]).forEach(item=>{if(item&&item.registration_url)mergedItems.set(item.registration_url,item)});
   }catch(dbError){
-   const res=await fetch('./data/announcements.json',{cache:'no-store'});
-   if(!res.ok)throw dbError;
-   const payload=await res.json();
-   dbItems=(Array.isArray(payload.items)?payload.items:[]).filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true);
+   console.warn('Public announcements database unavailable; using the static feed.',dbError);
   }
-  items=dbItems.filter(x=>x&&x.title&&x.registration_url).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  try{
+   const res=await fetch('./data/announcements.json',{cache:'no-store'});
+   if(res.ok){
+    const payload=await res.json();
+    (Array.isArray(payload.items)?payload.items:[]).forEach(item=>{
+     if(item&&item.title&&item.registration_url&&item.review_required!==true&&item.is_active!==false&&!mergedItems.has(item.registration_url)){
+      mergedItems.set(item.registration_url,item);
+     }
+    });
+   }
+  }catch(feedError){
+   console.warn('Static announcement feed unavailable.',feedError);
+  }
+  items=[...mergedItems.values()].filter(x=>x&&x.title&&x.registration_url&&x.review_required!==true&&x.is_active!==false).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
   const categories=['همه',...new Set(items.map(x=>x.category).filter(Boolean))];
   filters?.replaceChildren();
   categories.forEach(category=>{
