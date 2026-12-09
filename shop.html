@@ -139,15 +139,8 @@ main{padding:30px 0 48px}
 
 <div class="notice">تمام فایل‌ها باید متعلق به پویش یا دارای مجوز انتشار و فروش باشند. فایل‌های این بخش برای یادگیری و استفاده آموزشی‌اند؛ دانشجو باید کار علمی خود را شخصاً انجام دهد.</div>
 <section class="order"><h2>فایل موردنظرت را پیدا نکردی؟</h2><p>نام رشته، درس یا موضوع فایل را در واتساپ یا بله بفرست تا موجودی و قیمت بررسی شود. پس از تأیید سفارش و پرداخت، فایل از طریق واتساپ تحویل داده می‌شود.</p><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AF%D8%B1%DB%8C%D8%A7%D9%81%D8%AA%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85.">سفارش و استعلام در واتساپ</a></section>
-<section class="order" id="payment"><h2>پرداخت کارت‌به‌کارت</h2><p>پس از استعلام موجودی و دریافت مبلغ نهایی از پشتیبانی، می‌توانید هزینه سفارش را به کارت زیر واریز کنید. لطفاً پیش از پرداخت، نام صاحب کارت و مبلغ را با پشتیبانی تطبیق دهید.</p><div style="background:#f4f8fb;border:1px dashed #13a89e;border-radius:16px;padding:18px;margin:18px auto;max-width:520px"><div style="color:#637789;font-size:.9rem">شماره کارت</div><div id="cardNumber" dir="ltr" style="font-size:clamp(1.25rem,4vw,1.8rem);font-weight:900;letter-spacing:1px;color:#102a43">5022-2915-1598-3516</div><button class="btn" type="button" onclick="copyCard()">کپی شماره کارت</button><div id="copyMessage" style="font-size:.85rem;color:#17634f;margin-top:8px" aria-live="polite"></div></div><p>پس از واریز، تصویر رسید و نام فایل خریداری‌شده را در واتساپ ارسال کنید. فایل پس از بررسی پرداخت برای شما فرستاده می‌شود.</p><a class="btn" href="https://wa.me/989179143002?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%D8%A8%D9%84%D8%BA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%B1%D8%A7%20%D9%88%D8%A7%D8%B1%DB%8C%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%87%E2%80%8C%D8%A7%D9%85.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D8%B1%D8%B3%DB%8C%D8%AF%20%D8%B1%D8%A7%20%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C%20%DA%A9%D9%86%DB%8C%D8%AF.">ارسال رسید در واتساپ</a><a class="btn" href="https://ble.ir/cafenetpouyesh" target="_blank" rel="noopener">پیام‌رسان بله</a></section>
-<script>
-function copyCard(){
- const n='5022291515983516';
- const msg=document.getElementById('copyMessage');
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(n).then(()=>msg.textContent='شماره کارت کپی شد.').catch(()=>msg.textContent='کپی خودکار ممکن نیست؛ شماره کارت را دستی انتخاب کنید.');}
- else {msg.textContent='شماره کارت را انتخاب و کپی کنید.';}
-}
-</script>
+
+
 <script>
 document.getElementById('fieldSearch')?.addEventListener('input',function(){
  const q=this.value.trim().toLocaleLowerCase();
@@ -215,7 +208,7 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    const result=document.getElementById('orderResult');
    if(error){result.textContent='ثبت سفارش انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}
    else{
-     result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش شما با موفقیت ثبت شد.</strong><p>شماره سفارش: <b dir="ltr">'+esc(orderNumber)+'</b></p><div class="payment-card"><span class="payment-kicker">مرحله بعدی</span><h3>سفارش شما ثبت شد</h3><div class="payment-row"><span>محصول</span><b>'+esc(payload.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(payload.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ سفارش</span><strong>'+Number(payload.amount_toman).toLocaleString("fa-IR")+' تومان</strong></div><p class="payment-warning">برای جلوگیری از واریز اشتباه، اطلاعات پرداخت پس از تأیید پشتیبانی در اختیارتان قرار می‌گیرد. لطفاً تا دریافت تأیید و مشخصات رسمی پرداخت، وجهی واریز نکنید.</p><ol class="payment-steps"><li>شماره سفارش را یادداشت کنید.</li><li>از طریق واتساپ با پشتیبانی تماس بگیرید.</li><li>پس از تأیید پرداخت، فایل Word خریداری‌شده تحویل داده می‌شود.</li></ol></div></div>';
+     result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش شما با موفقیت ثبت شد.</strong><p>شماره سفارش: <b dir="ltr">'+esc(orderNumber)+'</b></p><div class="payment-card"><span class="payment-kicker">مرحله بعدی</span><h3>سفارش شما ثبت شد</h3><div class="payment-row"><span>محصول</span><b>'+esc(payload.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(payload.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ سفارش</span><strong>'+Number(payload.amount_toman).toLocaleString("fa-IR")+' تومان</strong></div><p class="payment-warning">برای جلوگیری از واریز اشتباه، شماره کارت فقط پس از ثبت سفارش و در مرحله پرداخت نمایش داده می‌شود. تا مشاهده مشخصات پرداخت در همین صفحه، وجهی واریز نکنید.</p><ol class="payment-steps"><li>شماره سفارش را یادداشت کنید.</li><li>از طریق واتساپ با پشتیبانی تماس بگیرید.</li><li>پس از تأیید پرداخت، فایل Word خریداری‌شده تحویل داده می‌شود.</li></ol></div></div>';
      const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان. رسید پرداخت را ارسال می‌کنم.');
      result.innerHTML+='<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال شماره سفارش و رسید در واتساپ</a>';
    }
