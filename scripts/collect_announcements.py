@@ -30,16 +30,6 @@ SOURCES = [
     ("وزارت آموزش و پرورش", "https://www.medu.gov.ir/"),
 ]
 
-RSS_NEWS_SOURCES = [
-    ("خبرگزاری ایسنا", "https://www.isna.ir/rss"),
-    ("خبرگزاری مهر", "https://www.mehrnews.com/rss"),
-    ("خبرگزاری خبرآنلاین", "https://www.khabaronline.ir/rss"),
-    ("خبرگزاری ایرنا", "https://www.irna.ir/rss"),
-    ("باشگاه خبرنگاران جوان", "https://www.yjc.ir/fa/rss/allnews"),
-    ("تابناک", "https://www.tabnak.ir/fa/rss/allnews"),
-    ("عصر ایران", "https://www.asriran.com/fa/rss/allnews"),
-]
-SOURCES = RSS_NEWS_SOURCES + SOURCES
 KEYWORDS = (
     "ثبت نام", "ثبت‌نام", "نام نویسی", "نام‌نویسی", "آزمون", "استخدام",
     "فراخوان", "مهلت", "تمدید", "تسهیلات", "وام", "مجوز", "پذیرش",
@@ -460,12 +450,8 @@ def main():
 
             # Publisher-operated Persian RSS feeds are used instead of Google's
             # personal/non-commercial News RSS endpoint.
-            if (source_name in {name for name, _ in RSS_NEWS_SOURCES}
-                    or any(feed_type in content_type for feed_type in FEED_TYPES)):
+            if any(feed_type in content_type for feed_type in FEED_TYPES):
                 entries = parse_feed(home, base)
-                print(f"RSS source {source_name}: content_type={content_type}; parsed_entries={len(entries)}; body_chars={len(home)}")
-                if not entries:
-                    source_errors.append("RSS feed parsed zero entries (content-type: " + content_type[:60] + ")")
                 for entry in entries:
                     target = entry["url"].split("#")[0]
                     title = norm(entry.get("title", ""))
