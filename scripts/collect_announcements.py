@@ -421,7 +421,8 @@ def main():
 
             # Publisher-operated Persian RSS feeds are used instead of Google's
             # personal/non-commercial News RSS endpoint.
-            if any(feed_type in content_type for feed_type in FEED_TYPES):
+            if (source_name in {name for name, _ in RSS_NEWS_SOURCES}
+                    or any(feed_type in content_type for feed_type in FEED_TYPES)):
                 entries = parse_feed(home, base)
                 print(f"RSS source {source_name}: content_type={content_type}; parsed_entries={len(entries)}; body_chars={len(home)}")
                 if not entries:
