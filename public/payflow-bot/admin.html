@@ -41,7 +41,7 @@
       <button class="quick" data-command="گزارش">گزارش سیستم</button>
       <button class="quick" data-command="مأموریت‌ها">فهرست مأموریت‌ها</button>
       <button class="quick" data-command="درخواست‌های مأموریت">ارسال‌های در انتظار</button>
-      <button class="quick" data-command="درخواست‌های برداشت">برداشت‌های در انتظار</button>
+      <button class="quick" data-command="درخواست‌های برداشت">برداشت‌های در انتظار</button><button class="quick" data-command="برداشت‌های تأییدشده">برداشت‌های تأییدشده</button>
       <button class="quick" data-command="راهنما">راهنما</button>
     </div>
     <form id="chatForm" class="sendrow">
@@ -99,7 +99,15 @@ function renderResult(data){
   const list=el("div","resultlist");
   for(const w of data.data||[]){
    const card=el("div","item");card.append(el("h3","",money(w.amount)+" "+w.currency),el("div","meta","شناسه برداشت: "+w.withdrawal_id),el("div","meta","کاربر: "+w.user_id+" | منبع: "+w.source_bucket),el("div","meta","درخواست: "+new Date(w.requested_at).toLocaleString()));
-   const row=el("div","row");row.append(actionButton("تأیید و رزرو مبلغ","green","تأیید برداشت "+w.withdrawal_id,"با تأیید، موجودی کاربر کسر و مبلغ رزرو می‌شود. آیا ادامه می‌دهید؟"),actionButton("رد برداشت","red","رد برداشت "+w.withdrawal_id,"درخواست برداشت رد شود؟"));card.append(row);list.append(card);
+   const row=el("div","row");
+   if(w.withdrawal_status==="pending"){
+    row.append(actionButton("تأیید و رزرو مبلغ","green","تأیید برداشت "+w.withdrawal_id,"با تأیید، موجودی کاربر کسر و مبلغ رزرو می‌شود. آیا ادامه می‌دهید؟"),actionButton("رد برداشت","red","رد برداشت "+w.withdrawal_id,"درخواست برداشت رد شود؟"));
+   }else if(w.withdrawal_status==="approved"){
+    row.append(actionButton("ثبت پرداخت پس از انتقال واقعی","green","ثبت پرداخت "+w.withdrawal_id+" "+(prompt("شماره پیگیری واقعی انتقال را وارد کنید:")||""),"فقط اگر انتقال واقعی انجام شده است ادامه دهید."),actionButton("لغو و بازگشت وجه","red","لغو برداشت "+w.withdrawal_id,"اگر انتقال انجام نشده، مبلغ رزروشده به موجودی کاربر برگردد؟"));
+   }else{
+    row.append(el("span","good","وضعیت: "+w.withdrawal_status));
+   }
+   card.append(row);list.append(card);
   }
   if(!(data.data||[]).length)list.append(el("div","empty","درخواست برداشت در انتظار وجود ندارد."));
   resultArea.append(list);
