@@ -197,22 +197,47 @@ document.getElementById('fieldSearch')?.addEventListener('input',function(){
    document.getElementById('productOrder').style.display='block';
    document.getElementById('productOrder').scrollIntoView({behavior:'smooth'});
  };
+
  document.getElementById('productOrderForm').addEventListener('submit',async e=>{
    e.preventDefault();
-   const form=e.currentTarget,btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='در حال ثبت...';
+   const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),result=document.getElementById('orderResult');
    const opt=document.getElementById('orderFormat').selectedOptions[0];
-   const payload={customer_name:document.getElementById('buyerName').value.trim(),phone:document.getElementById('buyerPhone').value.trim(),email:document.getElementById('buyerEmail').value.trim()||null,product_id:document.getElementById('orderProductId').value,product_title:document.getElementById('orderProductTitle').value,format:opt.value,amount_toman:Number(opt.dataset.price),payment_status:'pending'};
-   const orderNumber='POU-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
-   payload.order_number=orderNumber;
-   const {error}=await sb.from('pouyesh_orders').insert(payload);
-   const result=document.getElementById('orderResult');
-   if(error){result.textContent='ثبت سفارش انجام نشد. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.'}
-   else{
-     result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش شما با موفقیت ثبت شد.</strong><p>شماره سفارش: <b dir="ltr">'+esc(orderNumber)+'</b></p><div class="payment-card"><span class="payment-kicker">مرحله بعدی</span><h3>سفارش شما ثبت شد</h3><div class="payment-row"><span>محصول</span><b>'+esc(payload.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(payload.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ سفارش</span><strong>'+Number(payload.amount_toman).toLocaleString("fa-IR")+' تومان</strong></div><p class="payment-warning">برای جلوگیری از واریز اشتباه، شماره کارت فقط پس از ثبت سفارش و در مرحله پرداخت نمایش داده می‌شود. تا مشاهده مشخصات پرداخت در همین صفحه، وجهی واریز نکنید.</p><ol class="payment-steps"><li>شماره سفارش را یادداشت کنید.</li><li>از طریق واتساپ با پشتیبانی تماس بگیرید.</li><li>پس از تأیید پرداخت، فایل Word خریداری‌شده تحویل داده می‌شود.</li></ol></div></div>';
-     const msg=encodeURIComponent('سلام، سفارش فروشگاه پویش ثبت کردم. شماره سفارش: '+orderNumber+'، محصول: '+payload.product_title+'، فرمت: '+payload.format+'، مبلغ: '+payload.amount_toman+' تومان. رسید پرداخت را ارسال می‌کنم.');
-     result.innerHTML+='<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/989179143002?text='+msg+'">ارسال شماره سفارش و رسید در واتساپ</a>';
-   }
-   btn.disabled=false;btn.textContent='ثبت سفارش';
+   if(!opt){result.textContent='لطفاً فرمت فایل را انتخاب کنید.';return}
+   const phone=document.getElementById('buyerPhone').value.trim();
+   if(phone.replace(/\\D/g,'').length<10){result.textContent='لطفاً شماره همراه معتبر وارد کنید.';return}
+   btn.disabled=true;btn.textContent='در حال ثبت سفارش...';result.textContent='';
+   try{
+     const payload={customer_name:document.getElementById('buyerName').value.trim(),phone,email:document.getElementById('buyerEmail').value.trim()||null,product_id:document.getElementById('orderProductId').value,format:opt.value};
+     const response=await fetch(window.POUYESH_SUPABASE_URL+'/functions/v1/pouyesh-payment',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.POUYESH_SUPABASE_KEY},body:JSON.stringify(payload)});
+     const data=await response.json();
+     if(!response.ok||!data.ok) {
+       const messages={file_not_ready:'فایل نهایی این محصول هنوز به فروشگاه متصل نشده است. لطفاً بعداً مراجعه کنید.',product_unavailable:'این محصول در حال حاضر برای خرید فعال نیست.',format_unavailable:'این فرمت فعلاً قابل خرید نیست.'};
+       throw new Error(messages[data.error]||'ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.');
+     }
+     const order=data.order,pay=data.payment;
+     result.innerHTML='<div class="order-success"><div class="success-mark">✓</div><strong>سفارش ثبت شد. اطلاعات کارت فقط برای همین سفارش نمایش داده می‌شود.</strong><p>شماره سفارش: <b dir="ltr">'+esc(order.order_number)+'</b></p><div class="payment-card"><span class="payment-kicker">پرداخت کارت‌به‌کارت</span><h3>واریز مبلغ سفارش</h3><div class="payment-row"><span>محصول</span><b>'+esc(order.product_title)+'</b></div><div class="payment-row"><span>فرمت</span><b>'+esc(order.format.toUpperCase())+'</b></div><div class="payment-amount"><span>مبلغ دقیق</span><strong>'+Number(order.amount_toman).toLocaleString('fa-IR')+' تومان</strong></div><div class="card-label">شماره کارت مقصد</div><div class="payment-card-number" dir="ltr">'+esc(pay.card_number.replace(/(\\d{4})(?=\\d)/g,'$1-'))+'</div><div><b>'+esc(pay.card_holder)+'</b></div><button type="button" class="btn copy-payment-card" id="copyPouyeshCard">کپی شماره کارت</button><span class="copy-feedback" id="copyPouyeshFeedback" aria-live="polite"></span><p class="payment-warning">پس از انتقال وجه، رسید را همین‌جا بارگذاری کنید. فایل پس از بررسی و تأیید مدیر فعال می‌شود. از ارسال رمز کارت یا اطلاعات ورود بانکی خودداری کنید.</p><div style="margin-top:16px"><label for="pouyeshPaymentRef">شماره پیگیری تراکنش (اختیاری)</label><input id="pouyeshPaymentRef" maxlength="100" style="width:100%;padding:11px;border:1px solid #d6e3eb;border-radius:10px;font:inherit"><label for="pouyeshReceiptFile" style="display:block;margin-top:12px">تصویر یا PDF رسید پرداخت</label><input id="pouyeshReceiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" style="width:100%;padding:10px;border:1px solid #d6e3eb;border-radius:10px"><button type="button" class="btn" id="uploadPouyeshReceipt" style="margin-top:12px">ارسال رسید برای بررسی</button><div id="pouyeshReceiptStatus" role="status" style="margin-top:8px"></div></div></div></div>';
+     document.getElementById('copyPouyeshCard').addEventListener('click',async()=>{
+       const feedback=document.getElementById('copyPouyeshFeedback');
+       try{await navigator.clipboard.writeText(pay.card_number);feedback.textContent='شماره کارت کپی شد.'}
+       catch{feedback.textContent='شماره کارت را انتخاب و دستی کپی کنید.'}
+     });
+     document.getElementById('uploadPouyeshReceipt').addEventListener('click',async()=>{
+       const uploadBtn=document.getElementById('uploadPouyeshReceipt'),status=document.getElementById('pouyeshReceiptStatus'),file=document.getElementById('pouyeshReceiptFile').files[0];
+       if(!file){status.textContent='ابتدا فایل رسید را انتخاب کنید.';return}
+       if(file.size>5*1024*1024){status.textContent='حجم فایل باید کمتر از ۵ مگابایت باشد.';return}
+       uploadBtn.disabled=true;uploadBtn.textContent='در حال ارسال...';status.textContent='';
+       try{
+         const fd=new FormData();fd.append('order_number',order.order_number);fd.append('phone',phone);fd.append('payment_reference',document.getElementById('pouyeshPaymentRef').value.trim());fd.append('receipt',file);
+         const up=await fetch(window.POUYESH_SUPABASE_URL+'/functions/v1/pouyesh-payment',{method:'POST',headers:{'apikey':window.POUYESH_SUPABASE_KEY},body:fd});
+         const resultData=await up.json();
+         if(!up.ok||!resultData.ok)throw new Error('ارسال رسید انجام نشد. اطلاعات سفارش و فایل را بررسی کنید.');
+         status.textContent='رسید دریافت شد. پس از بررسی مدیر، نتیجه و لینک دانلود اعلام می‌شود.';
+         uploadBtn.textContent='رسید ارسال شد';
+       }catch(err){status.textContent=err.message;uploadBtn.disabled=false;uploadBtn.textContent='ارسال رسید برای بررسی'}
+     });
+     form.reset();
+   }catch(error){result.textContent=error.message||'خطا در ثبت سفارش.'}
+   finally{btn.disabled=false;btn.textContent='ثبت سفارش'}
  });
 })();
 </script>
