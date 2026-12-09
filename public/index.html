@@ -455,7 +455,7 @@ try {
   const visible=items.filter(item=>(activeCategory==='همه'||item.category===activeCategory)&&(!q||[item.title,item.summary,item.category,item.source_name].join(' ').toLocaleLowerCase('fa-IR').includes(q)));
   box.replaceChildren();
   if(!visible.length){const empty=document.createElement('div');empty.className='announcement-no-results';empty.textContent=items.length?'موردی با این جست‌وجو پیدا نشد.':'در حال حاضر خبر یا اطلاعیه معتبر و تازه‌ای پیدا نشد.';box.append(empty);return}
-  visible.slice(0,12).forEach(item=>{
+  visible.slice(0,30).forEach(item=>{
    const card=document.createElement('article');card.className='announcement-item';
    const heading=document.createElement('strong');heading.textContent=item.title||'بدون عنوان';
    const desc=document.createElement('p');desc.textContent=item.summary||'برای جزئیات به منبع اصلی مراجعه کنید.';
@@ -504,9 +504,9 @@ try {
    const activeRegistration=Number.isFinite(deadline)&&deadline>now&&registrationTerms.some(term=>body.includes(term));
    const activeSetadProcurement=Number.isFinite(deadline)&&deadline>now&&x.source_type==='setad_public_api'&&x.city_name==='شیراز'&&['مناقصه','خرید','مزایده'].includes(x.procurement_type);
    const published=Date.parse(x.published_at||'');
-   const recentGoogleNews=x.source_type==='google_news_auto_published'&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000;
-   return activeRegistration||activeSetadProcurement||recentGoogleNews;
-  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='google_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
+   const recentRssNews=x.source_type==='rss_news_auto_published'&&Number.isFinite(published)&&published<=now+12*60*60*1000&&published>=now-30*86400000;
+   return activeRegistration||activeSetadProcurement||recentRssNews;
+  }).map(x=>({...x,status:x.source_type==='setad_public_api'?'مهلت فعال • '+x.procurement_type:x.source_type==='rss_news_auto_published'?'خبر تازه':'ثبت‌نام فعال'})).sort((a,b)=>{
    if(a.deadline_at&&b.deadline_at)return Date.parse(a.deadline_at)-Date.parse(b.deadline_at);
    if(a.deadline_at)return -1;
    if(b.deadline_at)return 1;
