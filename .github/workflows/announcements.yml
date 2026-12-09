@@ -6,7 +6,7 @@ on:
       - "scripts/collect_announcements.py"
       - ".github/workflows/announcements.yml"
   schedule:
-    - cron: "30 4 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
