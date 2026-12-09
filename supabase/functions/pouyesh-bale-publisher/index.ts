@@ -1,0 +1,1 @@
+// Deployed Edge Function source is maintained in Supabase; see docs/traffic-bot-setup.md.
