@@ -23,12 +23,28 @@ section{padding:76px 0}.section-head{text-align:center;max-width:690px;margin:0 
 .cta{padding:0 0 76px}.cta-box{padding:38px;border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 0,#28526a,transparent 70%),linear-gradient(120deg,#142c43,#10233a);border:1px solid #ffffff20}.cta-box h2{font-size:28px;margin:0 0 8px}.cta-box p{color:#c1cee0;margin:0 auto 22px;max-width:620px}
 footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8ea2ba;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.disclaimer{margin-top:13px;color:#71869f;max-width:900px}
 @media(max-width:780px){.navlinks{display:none}.hero{padding:50px 0}.hero-grid,.visual-grid{grid-template-columns:1fr}.hero-visual,.hero-visual img{min-height:280px}.features,.steps{grid-template-columns:1fr}.section-head h2{font-size:25px}section{padding:55px 0}.cta-box{padding:27px 19px}}@media(min-width:781px){.visual-tile:first-child{grid-row:span 2;min-height:540px}}
+
+.market-section{background:#0b192a;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.market-card{background:linear-gradient(145deg,#142942,#0e1c2e);border:1px solid var(--line);border-radius:16px;padding:17px}
+.market-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.market-name{font-weight:800}.market-symbol{font-size:11px;color:var(--muted);direction:ltr}
+.market-price{font-size:21px;font-weight:900;direction:ltr;text-align:right;margin-top:8px;color:#fff}
+.market-status{font-size:11px;color:var(--muted);margin-top:5px}.market-status.ok{color:var(--cyan)}.market-status.bad{color:#ffadad}
+.market-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:11px}
+.project-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.project-card{padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#13263d,#0e1b2d)}
+.project-code{font-size:12px;letter-spacing:.13em;color:var(--cyan);font-weight:900;direction:ltr}
+.project-card h3{margin:7px 0 5px}.project-card p{font-size:12px;color:var(--muted);min-height:48px;margin:0 0 14px}
+.project-state{display:inline-block;border:1px solid #66552f;background:#2c2518;color:#f6d99c;padding:4px 9px;border-radius:99px;font-size:10px;font-weight:800}
+.project-card a{display:block;margin-top:14px;color:var(--cyan);font-size:12px;font-weight:800}
+@media(max-width:800px){.market-grid,.project-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.market-grid,.project-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="./home.html"><span class="logo">P</span><span>PAYFLOW<small>DIGITAL TASK ECOSYSTEM</small></span></a>
-<nav class="navlinks"><a href="#about">درباره PAYFLOW</a><a href="#features">امکانات</a><a href="#how">نحوهٔ کار</a></nav>
+<nav class="navlinks"><a href="#about">درباره PAYFLOW</a><a href="#features">امکانات</a><a href="#projects">پروژه‌ها</a><a href="#market">قیمت رمزارزها</a><a href="#how">نحوهٔ کار</a></nav>
 <a class="btn" href="./index.html">ورود به پنل کاربری</a>
 </div></header>
 <main>
@@ -56,7 +72,27 @@ footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8ea2ba;font-size:11p
 <div class="visual-tile"><img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901d?auto=format&fit=crop&w=1000&q=85" alt="تصویر بازار دارایی‌های دیجیتال"><div><h3>دارایی‌های دیجیتال</h3><p>آشنایی با مفاهیم و نمادهای دنیای کریپتو</p></div></div>
 <div class="visual-tile"><img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1000&q=85" alt="سکه بیت‌کوین"><div><h3>بیت‌کوین و اکوسیستم کریپتو</h3><p>تصویری از یکی از شناخته‌شده‌ترین نمادهای این حوزه</p></div></div>
 </div></div></section>
-<section id="features"><div class="wrap"><div class="section-head"><span>HOW IT WORKS</span><h2>شروع کار در سه مرحله</h2><p>مسیر استفاده از سامانه کوتاه و قابل فهم طراحی شده است.</p></div>
+
+<section class="market-section" id="market"><div class="wrap">
+<div class="section-head"><span>MARKET WATCH</span><h2>نبض بازار رمزارزها</h2><p>قیمت‌های لحظه‌ای جفت‌ارزهای منتخب در برابر تتر، از منبع عمومی بازار. این داده‌ها صرفاً اطلاع‌رسانی هستند.</p></div>
+<div class="market-grid" id="marketGrid">
+<div class="market-card"><div class="market-name">Bitcoin</div><div class="market-price">در حال دریافت…</div></div>
+<div class="market-card"><div class="market-name">Ethereum</div><div class="market-price">در حال دریافت…</div></div>
+<div class="market-card"><div class="market-name">BNB</div><div class="market-price">در حال دریافت…</div></div>
+<div class="market-card"><div class="market-name">Solana</div><div class="market-price">در حال دریافت…</div></div>
+</div>
+<div class="market-foot"><span id="marketStatus">در حال اتصال به داده‌های بازار…</span><button class="btn outline" id="refreshMarket" type="button">به‌روزرسانی قیمت‌ها</button></div>
+</div></section>
+<section id="projects"><div class="wrap">
+<div class="section-head"><span>PAYFLOW PROJECTS</span><h2>پروژه‌های اکوسیستم PAYFLOW</h2><p>شناسه‌های پروژه در سامانه ثبت شده‌اند. وضعیت فعال بودن وظایف و امکان دریافت پاداش فقط در پنل و پس از تأیید مدیر مشخص می‌شود.</p></div>
+<div class="project-grid">
+<article class="project-card"><div class="project-code">ALPHA</div><h3>Alpha Network</h3><p>پروژهٔ دیجیتال برای فعالیت‌ها و وظایف تعریف‌شده در سامانه.</p><span class="project-state">وظایف فعلاً غیرفعال</span><a href="./index.html">مشاهده در پنل ←</a></article>
+<article class="project-card"><div class="project-code">NOVA</div><h3>Nova Ecosystem</h3><p>فضایی برای پیگیری فعالیت‌ها و ثبت وضعیت انجام وظایف.</p><span class="project-state">وظایف فعلاً غیرفعال</span><a href="./index.html">مشاهده در پنل ←</a></article>
+<article class="project-card"><div class="project-code">ORBIT</div><h3>Orbit Digital</h3><p>پروژه‌ای از فهرست اکوسیستم که اطلاعاتش از پنل کاربری قابل بررسی است.</p><span class="project-state">وظایف فعلاً غیرفعال</span><a href="./index.html">مشاهده در پنل ←</a></article>
+<article class="project-card"><div class="project-code">ZEN</div><h3>Zen Project</h3><p>نمایش و پیگیری فعالیت‌های دیجیتال در محیط یکپارچه PAYFLOW.</p><span class="project-state">وظایف فعلاً غیرفعال</span><a href="./index.html">مشاهده در پنل ←</a></article>
+</div>
+</div></section>
+\n<section id="features"><div class="wrap"><div class="section-head"><span>HOW IT WORKS</span><h2>شروع کار در سه مرحله</h2><p>مسیر استفاده از سامانه کوتاه و قابل فهم طراحی شده است.</p></div>
 <div class="steps" id="how">
 <div class="step"><b>ساخت حساب کاربری</b><p>با ایمیل خود ثبت‌نام کنید و در صورت نیاز ایمیل را تأیید کنید.</p></div>
 <div class="step"><b>مشاهده و ارسال وظیفه</b><p>پروژه‌ها و وظایف فعال را بررسی کنید و اطلاعات موردنیاز را ارسال کنید.</p></div>
@@ -66,4 +102,44 @@ footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8ea2ba;font-size:11p
 </main>
 <footer><div class="wrap"><div class="foot"><strong>PAYFLOW</strong><span>سامانهٔ مدیریت پروژه‌ها و وظایف دیجیتال</span><a href="./index.html">پنل کاربران</a></div>
 <div class="disclaimer">اطلاعیه: تصاویر و محتوای رمزارزی این صفحه جنبهٔ معرفی و آموزشی دارند. PAYFLOW در نسخهٔ فعلی صرافی نیست؛ خریدوفروش رمزارز، واریز، برداشت و انتقال وجه واقعی فعال نشده‌اند. هیچ سود یا بازده مالی تضمین نمی‌شود. هرگونه پاداش احتمالی فقط پس از فعال‌سازی رسمی وظیفه، بررسی و ثبت در حساب قابل نمایش خواهد بود.</div></div></footer>
-</body></html>
+
+<script>
+(function(){
+ const symbols=[
+  {symbol:"BTCUSDT",name:"Bitcoin",ticker:"BTC",icon:"₿"},
+  {symbol:"ETHUSDT",name:"Ethereum",ticker:"ETH",icon:"◆"},
+  {symbol:"BNBUSDT",name:"BNB",ticker:"BNB",icon:"◆"},
+  {symbol:"SOLUSDT",name:"Solana",ticker:"SOL",icon:"◎"}
+ ];
+ const grid=document.getElementById("marketGrid"),status=document.getElementById("marketStatus"),refresh=document.getElementById("refreshMarket");
+ const fmt=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:n>=100?2: n>=1?3:5});
+ async function load(){
+  status.textContent="در حال دریافت قیمت‌ها…";status.className="";
+  try{
+   const url="https://api.binance.com/api/v3/ticker/price?symbols="+encodeURIComponent(JSON.stringify(symbols.map(x=>x.symbol)));
+   const response=await fetch(url,{cache:"no-store"});
+   if(!response.ok)throw new Error("market endpoint unavailable");
+   const rows=await response.json();const map=new Map(rows.map(x=>[x.symbol,Number(x.price)]));
+   grid.replaceChildren();
+   for(const item of symbols){
+    const value=map.get(item.symbol);const card=document.createElement("article");card.className="market-card";
+    const top=document.createElement("div");top.className="market-top";
+    const name=document.createElement("span");name.className="market-name";name.textContent=item.icon+" "+item.name;
+    const ticker=document.createElement("span");ticker.className="market-symbol";ticker.textContent=item.ticker+"/USDT";
+    top.append(name,ticker);
+    const price=document.createElement("div");price.className="market-price";price.textContent=Number.isFinite(value)?"$"+fmt(value):"ناموجود";
+    const note=document.createElement("div");note.className="market-status ok";note.textContent="قیمت بازار · USDT";
+    card.append(top,price,note);grid.append(card);
+   }
+   status.textContent="آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR")+" · به‌روزرسانی خودکار هر ۶۰ ثانیه";
+   status.className="market-status ok";
+  }catch(error){
+   status.textContent="دریافت قیمت‌ها موقتاً ممکن نیست. اتصال اینترنت یا محدودیت سرویس را بررسی کنید.";
+   status.className="market-status bad";
+   if(!grid.children.length)grid.textContent="اطلاعات بازار در دسترس نیست.";
+  }
+ }
+ refresh.addEventListener("click",load);load();setInterval(load,60000);
+})();
+</script>
+\n</body></html>
