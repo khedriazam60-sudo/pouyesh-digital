@@ -32,6 +32,15 @@
     </div>
   </section>
 
+  <section id="cmsPanel" class="panel hidden">
+    <div class="row" style="justify-content:space-between"><h2>مدیریت محتوای صفحه اصلی</h2><span class="meta">ذخیره در پایگاه داده</span></div>
+    <p class="muted">متن تیتر، توضیح اصلی و اعلان صفحه اصلی را ویرایش کنید. تغییرات پس از ذخیره برای بازدیدکنندگان نمایش داده می‌شود.</p>
+    <label class="muted" for="cmsTitle">تیتر اصلی</label><input id="cmsTitle" class="field" maxlength="120">
+    <label class="muted" for="cmsDescription">توضیح صفحه اصلی</label><textarea id="cmsDescription" class="field" rows="3" maxlength="500"></textarea>
+    <label class="muted" for="cmsAnnouncement">اعلان کوتاه</label><input id="cmsAnnouncement" class="field" maxlength="500">
+    <div class="row"><button id="cmsLoad" class="btn ghost" type="button">بارگذاری محتوا</button><button id="cmsSave" class="btn" type="button">ذخیره و انتشار</button></div>
+    <div id="cmsMessage" class="msg" role="status"></div>
+  </section>
   <section id="botPanel" class="panel hidden">
     <div class="row" style="justify-content:space-between"><h2>گفت‌وگو با مدیر ربات</h2><span class="meta">دستورهای کنترل‌شده</span></div>
     <div id="chatlog" class="chatlog" aria-live="polite">
@@ -55,7 +64,7 @@
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 const supabase=createClient("https://udroqdmiddtmzoocjncs.supabase.co","sb_publishable_4hkyzNlqpLeqRgZ0k1UyIg_ZcgFB0UF");
-const authBox=document.getElementById("authBox"),sessionBox=document.getElementById("sessionBox"),botPanel=document.getElementById("botPanel");
+const authBox=document.getElementById("authBox"),sessionBox=document.getElementById("sessionBox"),botPanel=document.getElementById("botPanel"),cmsPanel=document.getElementById("cmsPanel");
 const chatlog=document.getElementById("chatlog"),resultArea=document.getElementById("resultArea"),message=document.getElementById("message");
 let busy=false;
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x}
@@ -130,10 +139,33 @@ async function sendCommand(command){
  }catch(e){const txt="خطا در اجرای فرمان.";bubble(txt,"bot",true);say(txt)}
  finally{busy=false;document.getElementById("sendButton").disabled=false;document.getElementById("chatInput").value=""}
 }
+async function loadCms(){
+ const status=document.getElementById("cmsMessage");status.textContent="در حال بارگذاری…";
+ const {data,error}=await supabase.from("site_content").select("content,is_published").eq("id",1).maybeSingle();
+ if(error||!data){status.textContent="بارگذاری محتوا ناموفق بود. دسترسی مدیر و سیاست‌های پایگاه داده را بررسی کنید.";return}
+ const c=data.content||{};
+ document.getElementById("cmsTitle").value=c.hero_title||"";
+ document.getElementById("cmsDescription").value=c.hero_description||"";
+ document.getElementById("cmsAnnouncement").value=c.announcement||"";
+ status.textContent=data.is_published?"محتوای منتشرشده بارگذاری شد.":"محتوا هنوز منتشر نشده است.";
+}
+async function saveCms(){
+ const button=document.getElementById("cmsSave"),status=document.getElementById("cmsMessage");
+ button.disabled=true;status.textContent="در حال ذخیره…";
+ try{
+  const content={hero_title:document.getElementById("cmsTitle").value,hero_description:document.getElementById("cmsDescription").value,announcement:document.getElementById("cmsAnnouncement").value};
+  const {data,error}=await supabase.functions.invoke("payflow-site-content",{body:{content,is_published:true}});
+  if(error||data?.error)throw new Error(data?.error||error?.message||"خطا در ذخیره");
+  status.textContent="محتوا با موفقیت ذخیره و منتشر شد.";
+ }catch(e){status.textContent="ذخیره انجام نشد: "+(e.message||"خطای نامشخص")}
+ finally{button.disabled=false}
+}
+document.getElementById("cmsLoad").addEventListener("click",loadCms);
+document.getElementById("cmsSave").addEventListener("click",saveCms);
 async function syncSession(){
  const {data}=await supabase.auth.getSession();const user=data.session?.user;
- authBox.classList.toggle("hidden",!!user);sessionBox.classList.toggle("hidden",!user);botPanel.classList.toggle("hidden",!user);
- if(user){document.getElementById("who").textContent=user.email||"مدیر واردشده";say("در حال بررسی سطح دسترسی…");await sendCommand("گزارش")}
+ authBox.classList.toggle("hidden",!!user);sessionBox.classList.toggle("hidden",!user);botPanel.classList.toggle("hidden",!user);cmsPanel.classList.toggle("hidden",!user);
+ if(user){document.getElementById("who").textContent=user.email||"مدیر واردشده";say("در حال بررسی سطح دسترسی…");await sendCommand("گزارش");await loadCms()}
  else{chatlog.replaceChildren();resultArea.replaceChildren();say("")}
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{
