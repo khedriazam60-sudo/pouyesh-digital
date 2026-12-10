@@ -49,7 +49,7 @@ Deno.serve(async(req:Request)=>{
    const dr=await rest("pouyesh_orders?id=eq."+id+"&payment_status=eq.pending",{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({payment_status:"paid",admin_note:"پرداخت توسط مدیر بله تأیید شد."})});
    const changed=dr.ok?await dr.json().catch(()=>[]):[];
    if(!changed.length){await send("این سفارش قبلاً بررسی یا تغییر وضعیت داده شده است.");return json({ok:true});}
-   const download=await storageSign("pouyesh-products",file.storage_path);
+   const download=await storageSign("pouyesh-private",file.storage_path);
    await send("✅ پرداخت سفارش "+o.order_number+" تأیید شد.\n"+(download?"لینک دانلود خصوصی (۱۵ دقیقه):\n"+download:"وضعیت پرداخت ثبت شد، اما ساخت لینک دانلود ناموفق بود. بررسی فنی لازم است.")+"\nاین لینک را فقط برای خریدار همین سفارش ارسال کنید.");
    return json({ok:true,approved:true});
   }
