@@ -21,6 +21,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:a
 <form id="authForm">
 <label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com">
 <label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ نویسه">
+<label id="confirmLabel" for="authPasswordConfirm" style="display:none">تکرار رمز عبور</label><input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کنید" style="display:none">
 <div class="auth-actions"><button class="primary" id="authSubmit" type="submit">ورود</button><button class="tab" id="toggleAuth" type="button">ایجاد حساب</button></div>
 </form><button class="auth-link" id="forgotPassword" type="button">رمز عبورم را فراموش کرده‌ام</button><div class="auth-msg" id="authMsg" aria-live="polite"></div><div class="auth-note">ثبت‌نام با تأیید ایمیل انجام می‌شود. در این نسخه واریز و برداشت واقعی فعال نیست.</div>
 </div></section>
