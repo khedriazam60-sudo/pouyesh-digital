@@ -142,4 +142,17 @@ footer{border-top:1px solid #ffffff14;padding:24px 0;color:#8ea2ba;font-size:11p
  refresh.addEventListener("click",load);load();setInterval(load,60000);
 })();
 </script>
-\n</body></html>
+\n<script>
+(async function(){
+ try{
+  const url="https://udroqdmiddtmzoocjncs.supabase.co/rest/v1/site_content?id=eq.1&select=content";
+  const response=await fetch(url,{headers:{apikey:"sb_publishable_4hkyzNlqpLeqRgZ0k1UyIg_ZcgFB0UF"}});
+  if(!response.ok)return;
+  const rows=await response.json(),c=rows[0]?.content;if(!c)return;
+  if(c.hero_title){const h=document.querySelector(".hero-copy h1");if(h)h.textContent=c.hero_title;}
+  if(c.hero_description){const p=document.querySelector(".hero-copy>p");if(p)p.textContent=c.hero_description;}
+  if(c.announcement){const n=document.querySelector(".hero-copy .subnote");if(n)n.textContent=c.announcement;}
+ }catch(_){}
+})();
+</script>
+</body></html>
