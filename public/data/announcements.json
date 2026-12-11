@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:49:14.976654+00:00",
+  "updated_at": "2026-12-11T04:38:28.486194+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-11T02:48:44.762966+00:00"
+      "checked_at": "2026-12-11T04:37:49.429090+00:00"
     },
     {
       "id": "auto-09ac774c1a0ed08c",
@@ -32,7 +32,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-11T02:48:44.763421+00:00"
+      "checked_at": "2026-12-11T04:37:49.429649+00:00"
+    },
+    {
+      "id": "auto-9d9cea6e2f44d52a",
+      "title": "به مدت ۵ ساعت در بامداد روز جمعه؛ قطعی برنامه ریزی شده کلیه سامانه های سازمان تأمین اجتماعی",
+      "summary": "🔷 به مدت ۵ ساعت در بامداد روز جمعه؛ قطعی برنامه ریزی شده کلیه سامانه های سازمان تأمین اجتماعی 🔶 به منظور ارتقای سطح امنیت و پایداری سرویس های سازمان و رعایت الزامات امنیتی، سامانه های متمرکز درمانی، پرتال متمرکز کاربران، سرویس پیامک و مرکز تماس تلفنی ۱۴۲۰ سازمان تأمین اجتماعی به صورت موقت از دسترس خارج خواهند شد. سامانه های متمرکز درمانی، پرتال متمرکز کاربرا",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-10T17:33:37+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/3986",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-11T04:37:49.429911+00:00"
     }
   ],
   "source_errors": [
