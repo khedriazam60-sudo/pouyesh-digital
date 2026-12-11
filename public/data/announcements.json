@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T16:01:01.992934+00:00",
+  "updated_at": "2026-12-11T17:32:39.335953+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-11T16:00:13.952238+00:00"
+      "checked_at": "2026-12-11T17:32:14.232453+00:00"
     },
     {
       "id": "auto-9d9cea6e2f44d52a",
@@ -32,7 +32,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-11T16:00:13.952682+00:00"
+      "checked_at": "2026-12-11T17:32:14.232886+00:00"
+    },
+    {
+      "id": "auto-dfbd1691189322f8",
+      "title": "بخشودگی جرائم تأخیر ارسال لیست و پرداخت حق بیمه تأمین اجتماعی در راستای حمایت از کارفرمایان و فعالان اقتصادی در شرایط جنگی فرصتی بی سابقه",
+      "summary": "🎥 بخشودگی جرائم تأخیر ارسال لیست و پرداخت حق بیمه تأمین اجتماعی در راستای حمایت از کارفرمایان و فعالان اقتصادی در شرایط جنگی فرصتی بی سابقه برای کارفرمایانی که بدهی ناشی از ارسال لیست یا پرداخت حق بیمه دارند از ابتدای دی ماه ۱۴۰۵ به مدت ۲ ماه 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-11T11:11:52+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/3990",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-11T17:32:14.233193+00:00"
     }
   ],
   "source_errors": [
