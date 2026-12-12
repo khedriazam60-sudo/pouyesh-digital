@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T06:30:52.768586+00:00",
+  "updated_at": "2026-12-12T08:21:55.528269+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T06:30:28.115208+00:00"
+      "checked_at": "2026-12-12T08:21:26.543949+00:00"
     },
     {
       "id": "auto-9d9cea6e2f44d52a",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T06:30:28.115637+00:00"
+      "checked_at": "2026-12-12T08:21:26.544207+00:00"
     },
     {
       "id": "auto-dfbd1691189322f8",
@@ -48,7 +48,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T06:30:28.115958+00:00"
+      "checked_at": "2026-12-12T08:21:26.544392+00:00"
+    },
+    {
+      "id": "auto-97afb58224aa3af3",
+      "title": "به منظور ثبت جلسات دیالیز بیماران مبتلا که به مراکز درمانی ملکی تأمین اجتماعی و مراکز طرف قرارداد مراجعه می کنند، باید شماره تلفن همراه به",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 به منظور ثبت جلسات دیالیز بیماران مبتلا که به مراکز درمانی ملکی تأمین اجتماعی و مراکز طرف قرارداد مراجعه می کنند، باید شماره تلفن همراه به نام خود در سامانه خدمات غیرحضوری سازمان ثبت یا به روزرسانی شده باشد. این اقدام از طریق سامانه es.tamin.ir و مسیر«تأمین اجتماعی من / تغییر شماره موبایل» امکان پذیر است. 🌐 روز جهانی حمایت از بیما",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-12T04:17:54+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/3992",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-12T08:21:26.544508+00:00"
     }
   ],
   "source_errors": [
