@@ -35,6 +35,32 @@ Deno.serve(async (req: Request) => {
     return json({ error: "invalid_json" }, 400, origin);
   }
 
+  if (body.action === "public_stats") {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/traffic_events?select=id&event_type=eq.page_view`,
+      {
+        method: "GET",
+        headers: {
+          apikey: SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
+          Prefer: "count=exact",
+          Range: "0-0",
+        },
+      },
+    );
+    if (!response.ok) {
+      console.error("public traffic count failed", response.status, await response.text());
+      return json({ error: "stats_unavailable" }, 502, origin);
+    }
+    const contentRange = response.headers.get("content-range") || "";
+    const total = Number(contentRange.split("/").pop());
+    if (!Number.isFinite(total)) return json({ error: "stats_unavailable" }, 502, origin);
+    return new Response(JSON.stringify({ total_page_views: total }), {
+      status: 200,
+      headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" },
+    });
+  }
+
   if (body.action === "track") {
     const eventId = clean(body.event_id, 36);
     const eventType = body.event_type;
