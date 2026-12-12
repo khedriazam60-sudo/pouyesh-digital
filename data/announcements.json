@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-12T10:59:31.445152+00:00",
+  "updated_at": "2026-12-12T12:08:37.676871+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-09ac774c1a0ed08c",
-      "title": "وزیر کار از تازه ترین تصمیم شورای عالی کار برای ترمیم حقوق و معیشت کارگران خبر داد؛ پرداخت «سبد کالایی ۳ میلیون تومانی» به کارگران",
-      "summary": "🎥 وزیر کار از تازه ترین تصمیم شورای عالی کار برای ترمیم حقوق و معیشت کارگران خبر داد؛ پرداخت «سبد کالایی ۳ میلیون تومانی» به کارگران؛ معاف از حق بیمه و تعدیل شونده با تورم 🔺 وزیر تعاون، کار و رفاه اجتماعی از مصوبه جدید شورای عالی کار مبنی بر پرداخت سبد کالایی روزانه معادل ۱۵۰۰ کیلوکالری یا معادل ریالی آن (۳ میلیون تومان) به کارگران خبر داد؛ طرحی که به گفته و",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-10T11:44:00+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/3981",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-12T10:59:06.773096+00:00"
-    },
     {
       "id": "auto-9d9cea6e2f44d52a",
       "title": "به مدت ۵ ساعت در بامداد روز جمعه؛ قطعی برنامه ریزی شده کلیه سامانه های سازمان تأمین اجتماعی",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T10:59:06.773340+00:00"
+      "checked_at": "2026-12-12T12:07:58.636865+00:00"
     },
     {
       "id": "auto-dfbd1691189322f8",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T10:59:06.773519+00:00"
+      "checked_at": "2026-12-12T12:07:58.637106+00:00"
     },
     {
       "id": "auto-97afb58224aa3af3",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T10:59:06.773624+00:00"
+      "checked_at": "2026-12-12T12:07:58.637238+00:00"
     },
     {
       "id": "auto-139d03181481c0e3",
@@ -80,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T10:59:06.773817+00:00"
+      "checked_at": "2026-12-12T12:07:58.637489+00:00"
     }
   ],
   "source_errors": [
@@ -106,7 +90,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
