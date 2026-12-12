@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T08:21:55.528269+00:00",
+  "updated_at": "2026-12-12T09:54:32.235633+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T08:21:26.543949+00:00"
+      "checked_at": "2026-12-12T09:53:53.654784+00:00"
     },
     {
       "id": "auto-9d9cea6e2f44d52a",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T08:21:26.544207+00:00"
+      "checked_at": "2026-12-12T09:53:53.655211+00:00"
     },
     {
       "id": "auto-dfbd1691189322f8",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T08:21:26.544392+00:00"
+      "checked_at": "2026-12-12T09:53:53.655521+00:00"
     },
     {
       "id": "auto-97afb58224aa3af3",
@@ -64,7 +64,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-12T08:21:26.544508+00:00"
+      "checked_at": "2026-12-12T09:53:53.655720+00:00"
+    },
+    {
+      "id": "auto-139d03181481c0e3",
+      "title": "در جلسه بررسی اقدامات حوزه وصول حق بیمه مطرح شد؛ تداوم ارائه خدمات تأمین اجتماعی در ایام تعطیل همزمان با مدیریت مصرف انرژی",
+      "summary": "🔷 در جلسه بررسی اقدامات حوزه وصول حق بیمه مطرح شد؛ تداوم ارائه خدمات تأمین اجتماعی در ایام تعطیل همزمان با مدیریت مصرف انرژی 🔶 استمرار ارائه خدمات بیمه ای تأمین اجتماعی از طریق شعب سازمان در روزهای تعطیل به منظور تأمین منابع از محل وصول حق بیمه و برنامه ریزی در راستای مدیریت مصرف انرژی در سازمان تأمین اجتماعی، در جلسه بررسی اقدامات حوزه وصول حق بیمه مورد تأک",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-12T07:06:09+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/3999",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-12T09:53:53.656059+00:00"
     }
   ],
   "source_errors": [
