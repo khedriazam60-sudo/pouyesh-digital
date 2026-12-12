@@ -14,12 +14,17 @@
     });
   };
 
+  function visitorId() {
+    try { let id = localStorage.getItem("pouyesh_visitor_id"); if (!id) { id = makeId(); localStorage.setItem("pouyesh_visitor_id", id); } return id; } catch (_) { return ""; }
+  }
+
   function send(eventType) {
     const params = new URLSearchParams(location.search);
     const payload = {
       action: "track",
       event_id: makeId(),
       event_type: eventType,
+      visitor_id: visitorId(),
       page_path: path,
       referrer: document.referrer || "",
       utm_source: params.get("utm_source") || "",
