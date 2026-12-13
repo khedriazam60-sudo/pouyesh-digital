@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-13T11:45:56.458270+00:00",
+  "updated_at": "2026-12-13T13:09:56.113535+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-97afb58224aa3af3",
-      "title": "به منظور ثبت جلسات دیالیز بیماران مبتلا که به مراکز درمانی ملکی تأمین اجتماعی و مراکز طرف قرارداد مراجعه می کنند، باید شماره تلفن همراه به",
-      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 به منظور ثبت جلسات دیالیز بیماران مبتلا که به مراکز درمانی ملکی تأمین اجتماعی و مراکز طرف قرارداد مراجعه می کنند، باید شماره تلفن همراه به نام خود در سامانه خدمات غیرحضوری سازمان ثبت یا به روزرسانی شده باشد. این اقدام از طریق سامانه es.tamin.ir و مسیر«تأمین اجتماعی من / تغییر شماره موبایل» امکان پذیر است. 🌐 روز جهانی حمایت از بیما",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-12T04:17:54+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/3992",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-13T11:45:32.035842+00:00"
-    },
     {
       "id": "auto-139d03181481c0e3",
       "title": "در جلسه بررسی اقدامات حوزه وصول حق بیمه مطرح شد؛ تداوم ارائه خدمات تأمین اجتماعی در ایام تعطیل همزمان با مدیریت مصرف انرژی",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T11:45:32.036220+00:00"
+      "checked_at": "2026-12-13T13:09:27.714339+00:00"
     },
     {
       "id": "auto-052ec9684d347e37",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T11:45:32.036604+00:00"
+      "checked_at": "2026-12-13T13:09:27.714738+00:00"
     },
     {
       "id": "auto-b2f36e222471e983",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T11:45:32.037054+00:00"
+      "checked_at": "2026-12-13T13:09:27.715208+00:00"
     }
   ],
   "source_errors": [
