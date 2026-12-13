@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T04:16:47.180800+00:00",
+  "updated_at": "2026-12-13T06:41:12.030395+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T04:16:22.609186+00:00"
+      "checked_at": "2026-12-13T06:40:21.460463+00:00"
     },
     {
       "id": "auto-dfbd1691189322f8",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T04:16:22.609464+00:00"
+      "checked_at": "2026-12-13T06:40:21.460827+00:00"
     },
     {
       "id": "auto-97afb58224aa3af3",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T04:16:22.609615+00:00"
+      "checked_at": "2026-12-13T06:40:21.461025+00:00"
     },
     {
       "id": "auto-139d03181481c0e3",
@@ -64,7 +64,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-13T04:16:22.609880+00:00"
+      "checked_at": "2026-12-13T06:40:21.461378+00:00"
+    },
+    {
+      "id": "auto-052ec9684d347e37",
+      "title": "با هدف تسهیل امور بیمه ای و جلوگیری از وقفه در ارائه خدمات، کارگزاری های رسمی سازمان تأمین اجتماعی در روزهای تعطیل به واسطه برودت هوا و",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 با هدف تسهیل امور بیمه ای و جلوگیری از وقفه در ارائه خدمات، کارگزاری های رسمی سازمان تأمین اجتماعی در روزهای تعطیل به واسطه برودت هوا و مدیریت مصرف انرژی نیز آماده ارائه خدمات به کارفرمایان جهت ارسال لیست و پرداخت حق بیمه هستند. همچنین سامانه خدمات غیرحضوری سازمان تأمین اجتماعی به نشانی es.tamin.ir به صورت شبانه روزی در دسترس کارف",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-13T04:29:37+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4006",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-13T06:40:21.461745+00:00"
     }
   ],
   "source_errors": [
