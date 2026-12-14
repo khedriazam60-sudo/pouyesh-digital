@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:33:13.569919+00:00",
+  "updated_at": "2026-12-14T19:20:25.004449+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T17:32:49.304368+00:00"
+      "checked_at": "2026-12-14T19:19:46.484238+00:00"
     },
     {
       "id": "auto-b2f36e222471e983",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T17:32:49.304841+00:00"
+      "checked_at": "2026-12-14T19:19:46.484691+00:00"
     },
     {
       "id": "auto-372c737bee302d85",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T17:32:49.305143+00:00"
+      "checked_at": "2026-12-14T19:19:46.484970+00:00"
     },
     {
       "id": "auto-e56385f8077cb2d0",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T17:32:49.305329+00:00"
+      "checked_at": "2026-12-14T19:19:46.485124+00:00"
     }
   ],
   "source_errors": [
