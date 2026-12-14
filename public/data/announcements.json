@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:50:01.320612+00:00",
+  "updated_at": "2026-12-14T15:52:20.706548+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T13:49:17.790542+00:00"
+      "checked_at": "2026-12-14T15:51:56.132255+00:00"
     },
     {
       "id": "auto-b2f36e222471e983",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T13:49:17.790889+00:00"
+      "checked_at": "2026-12-14T15:51:56.132724+00:00"
     },
     {
       "id": "auto-372c737bee302d85",
@@ -48,7 +48,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T13:49:17.791081+00:00"
+      "checked_at": "2026-12-14T15:51:56.132998+00:00"
+    },
+    {
+      "id": "auto-e56385f8077cb2d0",
+      "title": "کارفرمایان و بیمه پردازان گرامی",
+      "summary": "🔵 کارفرمایان و بیمه پردازان گرامی؛ 🔷 با توجه به احتمال تعطیلی سراسری در برخی از روزهای پایانی ماه و به منظور جلوگیری از بروز وقفه در دریافت خدمات، شما می توانید از هم اکنون توسط شعب، کارگزاری ها و سامانه خدمات غیرحضوری es.tamin.ir نسبت به ارسال لیست و پرداخت حق بیمه خود اقدام نمایید. 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-14T08:17:03+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4022",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-14T15:51:56.133155+00:00"
     }
   ],
   "source_errors": [
