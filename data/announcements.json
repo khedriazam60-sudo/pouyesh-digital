@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:34:14.725438+00:00",
+  "updated_at": "2026-12-14T09:35:35.281446+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T06:33:46.126299+00:00"
+      "checked_at": "2026-12-14T09:35:11.183638+00:00"
     },
     {
       "id": "auto-b2f36e222471e983",
@@ -32,7 +32,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-14T06:33:46.126803+00:00"
+      "checked_at": "2026-12-14T09:35:11.184014+00:00"
+    },
+    {
+      "id": "auto-372c737bee302d85",
+      "title": "با مصوبه جدید هیأت امنای سازمان تأمین اجتماعی، امکان پوشش بیمه ای کارگران ساختمانی جدید و افزایش شمار بیمه شدگان این گروه فراهم شد",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 با مصوبه جدید هیأت امنای سازمان تأمین اجتماعی، امکان پوشش بیمه ای کارگران ساختمانی جدید و افزایش شمار بیمه شدگان این گروه فراهم شد. همچنین کارگران ساختمانی می توانند با انتخاب سطوح مختلف دستمزد مقطوع، از مزایای بیمه ای بالاتر، مستمری بیشتر در دوران بازنشستگی و حمایت های کوتاه مدت و حوادث ناشی از کار بهره مند شوند. 🔹 کانال رسمی تأم",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-14T04:17:35+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4020",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-14T09:35:11.184237+00:00"
     }
   ],
   "source_errors": [
