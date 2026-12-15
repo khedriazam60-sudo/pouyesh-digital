@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:57:25.894363+00:00",
+  "updated_at": "2026-12-15T19:19:22.760682+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T17:57:00.442809+00:00"
+      "checked_at": "2026-12-15T19:18:43.707469+00:00"
     },
     {
       "id": "auto-372c737bee302d85",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T17:57:00.443066+00:00"
+      "checked_at": "2026-12-15T19:18:43.707708+00:00"
     },
     {
       "id": "auto-e56385f8077cb2d0",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T17:57:00.443206+00:00"
+      "checked_at": "2026-12-15T19:18:43.707819+00:00"
     },
     {
       "id": "auto-1b1b4d9d70242be9",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T17:57:00.443529+00:00"
+      "checked_at": "2026-12-15T19:18:43.708099+00:00"
     },
     {
       "id": "auto-26debbd22293e630",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T17:57:00.443679+00:00"
+      "checked_at": "2026-12-15T19:18:43.708227+00:00"
     }
   ],
   "source_errors": [
@@ -106,7 +106,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
