@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-15T10:46:33.571851+00:00",
+  "updated_at": "2026-12-15T12:27:28.597368+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-052ec9684d347e37",
-      "title": "با هدف تسهیل امور بیمه ای و جلوگیری از وقفه در ارائه خدمات، کارگزاری های رسمی سازمان تأمین اجتماعی در روزهای تعطیل به واسطه برودت هوا و",
-      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 با هدف تسهیل امور بیمه ای و جلوگیری از وقفه در ارائه خدمات، کارگزاری های رسمی سازمان تأمین اجتماعی در روزهای تعطیل به واسطه برودت هوا و مدیریت مصرف انرژی نیز آماده ارائه خدمات به کارفرمایان جهت ارسال لیست و پرداخت حق بیمه هستند. همچنین سامانه خدمات غیرحضوری سازمان تأمین اجتماعی به نشانی es.tamin.ir به صورت شبانه روزی در دسترس کارف",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-13T04:29:37+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4006",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-15T10:46:08.540159+00:00"
-    },
     {
       "id": "auto-b2f36e222471e983",
       "title": "بیمه پردازان گرامی",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T10:46:08.540509+00:00"
+      "checked_at": "2026-12-15T12:26:47.950708+00:00"
     },
     {
       "id": "auto-372c737bee302d85",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T10:46:08.540697+00:00"
+      "checked_at": "2026-12-15T12:26:47.950927+00:00"
     },
     {
       "id": "auto-e56385f8077cb2d0",
@@ -64,7 +48,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-15T10:46:08.540802+00:00"
+      "checked_at": "2026-12-15T12:26:47.951042+00:00"
+    },
+    {
+      "id": "auto-1b1b4d9d70242be9",
+      "title": "مدیرکل وصول حق بیمه سازمان تأمین اجتماعی تشریح کرد: تفاوت های بخشودگی جرائم بیمه ای امسال کارفرمایان با بخشودگی های قبلی",
+      "summary": "🔷 مدیرکل وصول حق بیمه سازمان تأمین اجتماعی تشریح کرد: تفاوت های بخشودگی جرائم بیمه ای امسال کارفرمایان با بخشودگی های قبلی 🔶 ابراهیم کشاورز ضمن تشریح ویژگی های بخشودگی جرائم بیمه ای کارفرمایان در سال جاری، از حذف شروط محدودکننده سنوات گذشته خبر داد و گفت: در مصوبه امسال، تمام کارفرمایان کشور، بدون توجه به نوع فعالیت، شخصیت حقیقی یا حقوقی و سابقه پرداخت حق بی",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-15T10:50:19+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4026",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-15T12:26:47.951347+00:00"
     }
   ],
   "source_errors": [
@@ -90,7 +90,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
