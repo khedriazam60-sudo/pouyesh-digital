@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-16T04:14:46.241958+00:00",
+  "updated_at": "2026-12-16T05:12:05.163075+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-b2f36e222471e983",
-      "title": "بیمه پردازان گرامی",
-      "summary": "🟣 بیمه پردازان گرامی؛ 🔷 اطلاعیه سازمان تأمین اجتماعی درخصوص پرداخت حق بیمه بیمه پردازان غیراجباری 🔸 سازمان تأمین اجتماعی در اطلاعیه ای از کلیه بیمه پردازان (بیمه شدگان غیراجباری) درخواست نمود قبل از پایان هر ماه نسبت به پرداخت حق بیمه خود اقدام نمایند. در پی اختلال در برخی سیستم های بانکی در جنگ اخیر، تعدادی از بیمه شدگان غیراجباری در مهلت مقرر نتوانستند حق ",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-13T09:44:15+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4012",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.759396+00:00"
-    },
     {
       "id": "auto-372c737bee302d85",
       "title": "با مصوبه جدید هیأت امنای سازمان تأمین اجتماعی، امکان پوشش بیمه ای کارگران ساختمانی جدید و افزایش شمار بیمه شدگان این گروه فراهم شد",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.759731+00:00"
+      "checked_at": "2026-12-16T05:11:40.243818+00:00"
     },
     {
       "id": "auto-e56385f8077cb2d0",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.759904+00:00"
+      "checked_at": "2026-12-16T05:11:40.243977+00:00"
     },
     {
       "id": "auto-1b1b4d9d70242be9",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.760318+00:00"
+      "checked_at": "2026-12-16T05:11:40.244323+00:00"
     },
     {
       "id": "auto-26debbd22293e630",
@@ -80,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.760528+00:00"
+      "checked_at": "2026-12-16T05:11:40.244476+00:00"
     },
     {
       "id": "auto-2dff504d39418889",
@@ -96,7 +80,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-16T04:14:21.760862+00:00"
+      "checked_at": "2026-12-16T05:11:40.244739+00:00"
+    },
+    {
+      "id": "auto-628cbebf1e0fbd66",
+      "title": "حق بیمه پرداختی کارفرمایان محترم، صرف تأمین حقوق ماهانه 5 میلیون و 300 هزار بازنشسته و مستمری بگیر، ارائه خدمات درمانی رایگان به ذی نفعان و",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 حق بیمه پرداختی کارفرمایان محترم، صرف تأمین حقوق ماهانه 5 میلیون و 300 هزار بازنشسته و مستمری بگیر، ارائه خدمات درمانی رایگان به ذی نفعان و همچنین توسعه و تجهیز مراکز درمانی سازمان تأمین اجتماعی، با اولویت مناطق کمتر برخوردار می شود. 📝 روز پژوهش و فناوری 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-16T04:06:38+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4032",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-16T05:11:40.244879+00:00"
     }
   ],
   "source_errors": [
