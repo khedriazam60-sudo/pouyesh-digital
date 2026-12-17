@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T04:41:15.194798+00:00",
+  "updated_at": "2026-12-17T05:40:16.172733+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.271402+00:00"
+      "checked_at": "2026-12-17T05:39:51.489245+00:00"
     },
     {
       "id": "auto-1b1b4d9d70242be9",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.271654+00:00"
+      "checked_at": "2026-12-17T05:39:51.489608+00:00"
     },
     {
       "id": "auto-26debbd22293e630",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.271759+00:00"
+      "checked_at": "2026-12-17T05:39:51.489761+00:00"
     },
     {
       "id": "auto-2dff504d39418889",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.271942+00:00"
+      "checked_at": "2026-12-17T05:39:51.490034+00:00"
     },
     {
       "id": "auto-628cbebf1e0fbd66",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.272040+00:00"
+      "checked_at": "2026-12-17T05:39:51.490174+00:00"
     },
     {
       "id": "auto-c42bee95c78f3437",
@@ -96,7 +96,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T04:40:46.272211+00:00"
+      "checked_at": "2026-12-17T05:39:51.490391+00:00"
+    },
+    {
+      "id": "auto-295026e1208f12eb",
+      "title": "سامانه خدمات غیرحضوری سازمان es.tamin.ir در هر ساعت از شبانه روز فعال و برقرار است و کارفرمایان محترم می توانند بدون نیاز به مراجعه به شعبه",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 سامانه خدمات غیرحضوری سازمان es.tamin.ir در هر ساعت از شبانه روز فعال و برقرار است و کارفرمایان محترم می توانند بدون نیاز به مراجعه به شعبه یا کارگزاری در محل کار یا منزل، نسبت به ارسال لیست و پرداخت حق بیمه کارکنان اقدام کنند. 🚕 روز حمل و نقل و رانندگان 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-17T03:49:41+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4040",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-17T05:39:51.490582+00:00"
     }
   ],
   "source_errors": [
