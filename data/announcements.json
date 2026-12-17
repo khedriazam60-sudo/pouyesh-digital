@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-17T03:35:58.084245+00:00",
+  "updated_at": "2026-12-17T04:41:15.194798+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-372c737bee302d85",
-      "title": "با مصوبه جدید هیأت امنای سازمان تأمین اجتماعی، امکان پوشش بیمه ای کارگران ساختمانی جدید و افزایش شمار بیمه شدگان این گروه فراهم شد",
-      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 با مصوبه جدید هیأت امنای سازمان تأمین اجتماعی، امکان پوشش بیمه ای کارگران ساختمانی جدید و افزایش شمار بیمه شدگان این گروه فراهم شد. همچنین کارگران ساختمانی می توانند با انتخاب سطوح مختلف دستمزد مقطوع، از مزایای بیمه ای بالاتر، مستمری بیشتر در دوران بازنشستگی و حمایت های کوتاه مدت و حوادث ناشی از کار بهره مند شوند. 🔹 کانال رسمی تأم",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-14T04:17:35+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4020",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.612214+00:00"
-    },
     {
       "id": "auto-e56385f8077cb2d0",
       "title": "کارفرمایان و بیمه پردازان گرامی",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.612349+00:00"
+      "checked_at": "2026-12-17T04:40:46.271402+00:00"
     },
     {
       "id": "auto-1b1b4d9d70242be9",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.612600+00:00"
+      "checked_at": "2026-12-17T04:40:46.271654+00:00"
     },
     {
       "id": "auto-26debbd22293e630",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.612708+00:00"
+      "checked_at": "2026-12-17T04:40:46.271759+00:00"
     },
     {
       "id": "auto-2dff504d39418889",
@@ -80,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.612903+00:00"
+      "checked_at": "2026-12-17T04:40:46.271942+00:00"
     },
     {
       "id": "auto-628cbebf1e0fbd66",
@@ -96,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.613007+00:00"
+      "checked_at": "2026-12-17T04:40:46.272040+00:00"
     },
     {
       "id": "auto-c42bee95c78f3437",
@@ -112,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-17T03:35:33.613180+00:00"
+      "checked_at": "2026-12-17T04:40:46.272211+00:00"
     }
   ],
   "source_errors": [
