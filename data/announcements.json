@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T04:43:49.179916+00:00",
+  "updated_at": "2026-12-18T05:38:49.701695+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127034+00:00"
+      "checked_at": "2026-12-18T05:38:12.134719+00:00"
     },
     {
       "id": "auto-26debbd22293e630",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127189+00:00"
+      "checked_at": "2026-12-18T05:38:12.134934+00:00"
     },
     {
       "id": "auto-2dff504d39418889",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127448+00:00"
+      "checked_at": "2026-12-18T05:38:12.135279+00:00"
     },
     {
       "id": "auto-628cbebf1e0fbd66",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127580+00:00"
+      "checked_at": "2026-12-18T05:38:12.135453+00:00"
     },
     {
       "id": "auto-c42bee95c78f3437",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127781+00:00"
+      "checked_at": "2026-12-18T05:38:12.135719+00:00"
     },
     {
       "id": "auto-295026e1208f12eb",
@@ -96,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-18T04:43:10.127954+00:00"
+      "checked_at": "2026-12-18T05:38:12.135951+00:00"
     }
   ],
   "source_errors": [
@@ -122,7 +122,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "وزارت آموزش و پرورش",
