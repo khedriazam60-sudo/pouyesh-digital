@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-19T14:28:11.145022+00:00",
+  "updated_at": "2026-12-19T15:01:17.383408+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-26debbd22293e630",
-      "title": "تمدید غیرحضوری کارت هوشمند رانندگان 🔹 رانندگان درون شهری و برون شهری می توانند بدون مراجعه حضوری به شعب تأمین اجتماعی، کارگزاری ها و کافی",
-      "summary": "📹 تمدید غیرحضوری کارت هوشمند رانندگان 🔹 رانندگان درون شهری و برون شهری می توانند بدون مراجعه حضوری به شعب تأمین اجتماعی، کارگزاری ها و کافی نت ها، اعتبار پروانه فعالیت (کارت هوشمند) خود را از طریق سامانه خدمات غیرحضوری سازمان تمدید کنند. 🔸 برای این منظور، با ورود به سامانه خدمات غیرحضوری سازمان تأمین اجتماعی به نشانی es.tamin.ir از مسیر منوی «بیمه شدگان، ران",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-15T11:36:46+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4027",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.951561+00:00"
-    },
     {
       "id": "auto-2dff504d39418889",
       "title": "آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.951859+00:00"
+      "checked_at": "2026-12-19T15:00:53.134154+00:00"
     },
     {
       "id": "auto-628cbebf1e0fbd66",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.952004+00:00"
+      "checked_at": "2026-12-19T15:00:53.134276+00:00"
     },
     {
       "id": "auto-c42bee95c78f3437",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.952227+00:00"
+      "checked_at": "2026-12-19T15:00:53.134451+00:00"
     },
     {
       "id": "auto-295026e1208f12eb",
@@ -80,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.952433+00:00"
+      "checked_at": "2026-12-19T15:00:53.134592+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -96,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.952590+00:00"
+      "checked_at": "2026-12-19T15:00:53.134702+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -112,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-19T14:27:45.952679+00:00"
+      "checked_at": "2026-12-19T15:00:53.134767+00:00"
     }
   ],
   "source_errors": [
