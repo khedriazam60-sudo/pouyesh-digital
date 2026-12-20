@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T04:35:49.481181+00:00",
+  "updated_at": "2026-12-20T05:30:57.328171+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.022968+00:00"
+      "checked_at": "2026-12-20T05:30:32.749328+00:00"
     },
     {
       "id": "auto-628cbebf1e0fbd66",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.023173+00:00"
+      "checked_at": "2026-12-20T05:30:32.749463+00:00"
     },
     {
       "id": "auto-c42bee95c78f3437",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.023450+00:00"
+      "checked_at": "2026-12-20T05:30:32.749657+00:00"
     },
     {
       "id": "auto-295026e1208f12eb",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.023700+00:00"
+      "checked_at": "2026-12-20T05:30:32.749809+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.023892+00:00"
+      "checked_at": "2026-12-20T05:30:32.749927+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -96,7 +96,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T04:35:10.024006+00:00"
+      "checked_at": "2026-12-20T05:30:32.749995+00:00"
+    },
+    {
+      "id": "auto-0a8f23733e4d16b6",
+      "title": "تا پایان مهلت قانونی ارسال لیست و پرداخت حق بیمه آبان ماه کارکنان فقط ۲ روز دیگر فرصت است، کارفرمای محترم چنانچه تاکنون دراین خصوص اقدام",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 تا پایان مهلت قانونی ارسال لیست و پرداخت حق بیمه آبان ماه کارکنان فقط ۲ روز دیگر فرصت است، کارفرمای محترم چنانچه تاکنون دراین خصوص اقدام ننموده اید، لطفاً در مهلت قانونی باقیمانده نسبت به ارسال لیست و پرداخت حق بیمه آبان ماه اقدام نمایید. 🟩 ولادت امام محمدتقی (ع) 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-20T03:57:20+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4048",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-20T05:30:32.750119+00:00"
     }
   ],
   "source_errors": [
