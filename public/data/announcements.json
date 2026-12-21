@@ -1,39 +1,7 @@
 {
-  "updated_at": "2026-12-21T08:38:41.495361+00:00",
+  "updated_at": "2026-12-21T18:45:45.522524+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-f70610ae9b744e6a",
-      "title": "کارفرمایان محترم چنانچه تاکنون موفق به انجام تعهد قانونی خود نشده اید، به منظور پیشگیری از ترافیک در آخرین روز ماه در سامانه خدمات غیرحضوری",
-      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 کارفرمایان محترم چنانچه تاکنون موفق به انجام تعهد قانونی خود نشده اید، به منظور پیشگیری از ترافیک در آخرین روز ماه در سامانه خدمات غیرحضوری es.tamin.ir لطفاً در اسرع وقت نسبت به ارسال لیست و پرداخت حق بیمه کارکنان اقدام کنید . 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-18T04:35:57+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4044",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.678585+00:00"
-    },
-    {
-      "id": "auto-0bd8da65608e6074",
-      "title": "کارفرمایان گرامی با پرداخت حق بیمه کارگران ضمن تأمین منابع لازم برای ارائه تعهدات سازمان از جمله پرداخت مستمری و خدمات درمانی، زمینه ساز",
-      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 کارفرمایان گرامی با پرداخت حق بیمه کارگران ضمن تأمین منابع لازم برای ارائه تعهدات سازمان از جمله پرداخت مستمری و خدمات درمانی، زمینه ساز ایجاد آرامش برای بیمه شدگان، بازنشستگان و خانواده های آنها هستند. 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-19T04:21:42+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4045",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.678731+00:00"
-    },
     {
       "id": "auto-0a8f23733e4d16b6",
       "title": "تا پایان مهلت قانونی ارسال لیست و پرداخت حق بیمه آبان ماه کارکنان فقط ۲ روز دیگر فرصت است، کارفرمای محترم چنانچه تاکنون دراین خصوص اقدام",
@@ -48,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.678987+00:00"
+      "checked_at": "2026-12-21T18:45:08.019996+00:00"
     },
     {
       "id": "auto-3e98603d25f9dbd6",
@@ -64,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.679338+00:00"
+      "checked_at": "2026-12-21T18:45:08.020264+00:00"
     },
     {
       "id": "auto-40f37ec0e3be6761",
@@ -80,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.679790+00:00"
+      "checked_at": "2026-12-21T18:45:08.020571+00:00"
     },
     {
       "id": "auto-b9ce1a27cfd837ae",
@@ -96,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.680435+00:00"
+      "checked_at": "2026-12-21T18:45:08.021050+00:00"
     },
     {
       "id": "auto-9c9d5ec422584996",
@@ -112,7 +80,39 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T08:38:16.680576+00:00"
+      "checked_at": "2026-12-21T18:45:08.021150+00:00"
+    },
+    {
+      "id": "auto-93885d794e618b4b",
+      "title": "آغاز فعالیت کمیته تعیین دستمزد ۱۴۰۶ کارگران در دی ماه 🔺 بخشودگی جرائم تامین اجتماعی کارگاه های آسیب دیده از جنگ در راستای پایداری تولید 🔹",
+      "summary": "🔺 آغاز فعالیت کمیته تعیین دستمزد ۱۴۰۶ کارگران در دی ماه 🔺 بخشودگی جرائم تامین اجتماعی کارگاه های آسیب دیده از جنگ در راستای پایداری تولید 🔹 احمد میدری، وزیر تعاون، کار و رفاه اجتماعی، در نشست با رئیس و اعضای کمیسیون اقتصادی مجلس شورای اسلامی، بر ضرورت تداوم همکاری های کارشناسی دولت و مجلس برای پیگیری مسائل معیشتی مردم، حمایت از تولید و بهبود وضعیت کارگران تأ",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-21T12:01:23+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4064",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-21T18:45:08.021507+00:00"
+    },
+    {
+      "id": "auto-a11c804b0b3ec268",
+      "title": "فراخوان مشارکت الکترونیکی درباره پیش نویس بخشنامه با موضوع صلاحیت سازمان تأمین اجتماعی در رسیدگی به تقاضای اصلاح عنوان شغلی مندرج در لیست",
+      "summary": "🔷 فراخوان مشارکت الکترونیکی درباره پیش نویس بخشنامه با موضوع صلاحیت سازمان تأمین اجتماعی در رسیدگی به تقاضای اصلاح عنوان شغلی مندرج در لیست های حق بیمه و چگونگی وصول مابه التفاوت حق بیمه ناشی از اصلاح عنوان شغلی 🔶 پیش نویس بخشنامه نحوه اجرای دادنامه های شماره ۷۵۷۶ مورخ ۲۲ اردیبهشت ۱۴۰۵ و شماره ۲۲۸۱ مورخ ۲۸ مهر ۱۴۰۵ هیأت عمومی دیوان عدالت اداری با موضوع «صلاح",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-21T16:19:40+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4066",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-21T18:45:08.021757+00:00"
     }
   ],
   "source_errors": [
@@ -138,7 +138,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
