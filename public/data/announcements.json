@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T23:35:20.389324+00:00",
+  "updated_at": "2026-12-21T01:10:30.180834+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.457243+00:00"
+      "checked_at": "2026-12-21T01:10:02.226304+00:00"
     },
     {
       "id": "auto-295026e1208f12eb",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.457448+00:00"
+      "checked_at": "2026-12-21T01:10:02.226584+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.457607+00:00"
+      "checked_at": "2026-12-21T01:10:02.226800+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.457703+00:00"
+      "checked_at": "2026-12-21T01:10:02.226921+00:00"
     },
     {
       "id": "auto-0a8f23733e4d16b6",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.457854+00:00"
+      "checked_at": "2026-12-21T01:10:02.227130+00:00"
     },
     {
       "id": "auto-3e98603d25f9dbd6",
@@ -96,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.458125+00:00"
+      "checked_at": "2026-12-21T01:10:02.227466+00:00"
     },
     {
       "id": "auto-40f37ec0e3be6761",
@@ -112,7 +112,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-20T23:34:52.458443+00:00"
+      "checked_at": "2026-12-21T01:10:02.227890+00:00"
     }
   ],
   "source_errors": [
