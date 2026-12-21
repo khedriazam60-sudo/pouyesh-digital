@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T05:35:07.584857+00:00",
+  "updated_at": "2026-12-21T07:12:02.826638+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813022+00:00"
+      "checked_at": "2026-12-21T07:11:37.366394+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813190+00:00"
+      "checked_at": "2026-12-21T07:11:37.366574+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813273+00:00"
+      "checked_at": "2026-12-21T07:11:37.366669+00:00"
     },
     {
       "id": "auto-0a8f23733e4d16b6",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813426+00:00"
+      "checked_at": "2026-12-21T07:11:37.366840+00:00"
     },
     {
       "id": "auto-3e98603d25f9dbd6",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813673+00:00"
+      "checked_at": "2026-12-21T07:11:37.367118+00:00"
     },
     {
       "id": "auto-40f37ec0e3be6761",
@@ -96,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.813971+00:00"
+      "checked_at": "2026-12-21T07:11:37.367454+00:00"
     },
     {
       "id": "auto-b9ce1a27cfd837ae",
@@ -112,7 +112,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.814427+00:00"
+      "checked_at": "2026-12-21T07:11:37.367973+00:00"
     },
     {
       "id": "auto-9c9d5ec422584996",
@@ -128,7 +128,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T05:34:28.814520+00:00"
+      "checked_at": "2026-12-21T07:11:37.368081+00:00"
     }
   ],
   "source_errors": [
@@ -154,7 +154,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "وزارت آموزش و پرورش",
