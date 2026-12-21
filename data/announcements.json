@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-21T04:30:16.056494+00:00",
+  "updated_at": "2026-12-21T05:35:07.584857+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-c42bee95c78f3437",
-      "title": "آموزش پرداخت سهم یک درهزار مزد ماهانه برای مهارت آموزی کارگران",
-      "summary": "📹 آموزش پرداخت سهم یک درهزار مزد ماهانه برای مهارت آموزی کارگران 🔶 بر اساس بند «ث» تبصره (۲) قانون بودجه سال ۱۴۰۳ و تصویب نامه ۱۴۰۴/۱۱/۱۹ هیأت وزیران، کارفرمایان و صاحبان صنایع مشمول، می بایست از طریق سامانه خدمات غیرحضوری سازمان تأمین اجتماعی به نشانی es.tamin.ir و با استفاده از بخش «لیست هوشمند»، نسبت به پرداخت سهم یک درهزار مزد ماهانه کارگران برای توسعه آ",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-16T06:38:31+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4036",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.720301+00:00"
-    },
     {
       "id": "auto-295026e1208f12eb",
       "title": "سامانه خدمات غیرحضوری سازمان es.tamin.ir در هر ساعت از شبانه روز فعال و برقرار است و کارفرمایان محترم می توانند بدون نیاز به مراجعه به شعبه",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.720582+00:00"
+      "checked_at": "2026-12-21T05:34:28.813022+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.720794+00:00"
+      "checked_at": "2026-12-21T05:34:28.813190+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.720909+00:00"
+      "checked_at": "2026-12-21T05:34:28.813273+00:00"
     },
     {
       "id": "auto-0a8f23733e4d16b6",
@@ -80,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.721109+00:00"
+      "checked_at": "2026-12-21T05:34:28.813426+00:00"
     },
     {
       "id": "auto-3e98603d25f9dbd6",
@@ -96,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.721428+00:00"
+      "checked_at": "2026-12-21T05:34:28.813673+00:00"
     },
     {
       "id": "auto-40f37ec0e3be6761",
@@ -112,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.721839+00:00"
+      "checked_at": "2026-12-21T05:34:28.813971+00:00"
     },
     {
       "id": "auto-b9ce1a27cfd837ae",
@@ -128,7 +112,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T04:29:51.722451+00:00"
+      "checked_at": "2026-12-21T05:34:28.814427+00:00"
+    },
+    {
+      "id": "auto-9c9d5ec422584996",
+      "title": "کارفرمایان محترم؛ با توجه به اینکه امروز، پایان مهلت قانونی پرداخت حق بیمه است، چنانچه تاکنون نسبت به ارسال لیست و پرداخت حق بیمه آبان ماه",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 کارفرمایان محترم؛ با توجه به اینکه امروز، پایان مهلت قانونی پرداخت حق بیمه است، چنانچه تاکنون نسبت به ارسال لیست و پرداخت حق بیمه آبان ماه کارکنان اقدام نکرده اید، فقط تا ساعت ۲۴ امشب فرصت دارید. 🍉 شب یلدا 👨‍👩‍👧‍👦 روز ترویج فرهنگ میهمانی و پیوند با خویشان 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-21T04:12:38+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4056",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-21T05:34:28.814520+00:00"
     }
   ],
   "source_errors": [
@@ -154,7 +154,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
