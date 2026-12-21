@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:25:20.319455+00:00",
+  "updated_at": "2026-12-21T04:30:16.056494+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.270307+00:00"
+      "checked_at": "2026-12-21T04:29:51.720301+00:00"
     },
     {
       "id": "auto-295026e1208f12eb",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.270513+00:00"
+      "checked_at": "2026-12-21T04:29:51.720582+00:00"
     },
     {
       "id": "auto-f70610ae9b744e6a",
@@ -48,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.270661+00:00"
+      "checked_at": "2026-12-21T04:29:51.720794+00:00"
     },
     {
       "id": "auto-0bd8da65608e6074",
@@ -64,7 +64,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.270742+00:00"
+      "checked_at": "2026-12-21T04:29:51.720909+00:00"
     },
     {
       "id": "auto-0a8f23733e4d16b6",
@@ -80,7 +80,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.270890+00:00"
+      "checked_at": "2026-12-21T04:29:51.721109+00:00"
     },
     {
       "id": "auto-3e98603d25f9dbd6",
@@ -96,7 +96,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.271137+00:00"
+      "checked_at": "2026-12-21T04:29:51.721428+00:00"
     },
     {
       "id": "auto-40f37ec0e3be6761",
@@ -112,7 +112,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-21T03:24:41.271435+00:00"
+      "checked_at": "2026-12-21T04:29:51.721839+00:00"
+    },
+    {
+      "id": "auto-b9ce1a27cfd837ae",
+      "title": "توضیحاتی درباره کسورات حقوق بازنشستگان و مستمری بگیران تأمین اجتماعی",
+      "summary": "🔷 توضیحاتی درباره کسورات حقوق بازنشستگان و مستمری بگیران تأمین اجتماعی 🔶 همزمان با فرایند واریز حقوق آذرماه بازنشستگان و مستمری بگیران گرامی سازمان تأمین اجتماعی، پیامکی با عنوان کسر اقساط برای برخی از مستمری بگیران توسط بانک رفاه و بلافاصله بعد از پیامک واریز حقوق ارسال شد. روابط عمومی سازمان تأمین اجتماعی ضمن عذرخواهی از ابهام صورت گرفته و همچنین تبریک فرا",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-20T20:29:59+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4055",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-21T04:29:51.722451+00:00"
     }
   ],
   "source_errors": [
@@ -138,7 +154,7 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "وزارت آموزش و پرورش",
