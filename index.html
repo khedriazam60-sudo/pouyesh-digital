@@ -556,4 +556,23 @@ try {
  }catch(error){output.textContent='در دسترس نیست';output.title='آمار بازدید موقتاً دریافت نشد';}
 })();
 </script>
+
+<script>
+(function addPouyeshContactToEveryService(){
+ const phone="09179143002";
+ const address="شیراز، معالی‌آباد، جنب مسجد شهید دستغیب، طبقه فوقانی کلیدسازی اشکان";
+ const selectors='.service, .proc-item, .tax-item, .civic-card, .edu-card';
+ const style=document.createElement('style');
+ style.textContent='.pouyesh-service-contact{display:block;flex-basis:100%;width:100%;margin-top:13px;padding:10px 12px;border-radius:10px;background:#eaf4f8;color:#24465c;font-size:.82rem;line-height:1.9}.pouyesh-service-contact a{color:#087e76;font-weight:900;text-decoration:none}.pouyesh-service-contact strong{display:block;color:#102a43;margin-bottom:2px}.pouyesh-service-contact .pouyesh-address{display:block}';
+ document.head.append(style);
+ document.querySelectorAll(selectors).forEach(card=>{
+  if(card.querySelector(':scope > .pouyesh-service-contact'))return;
+  const box=document.createElement('div');
+  box.className='pouyesh-service-contact';
+  box.innerHTML='<strong>ارتباط مستقیم با پویش</strong><span>تلفن: <a href="tel:'+phone+'">'+phone+'</a></span><span class="pouyesh-address">نشانی: '+address+'</span>';
+  card.append(box);
+ });
+})();
+</script>
+
 </body></html>
