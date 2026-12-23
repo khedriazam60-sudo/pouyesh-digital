@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-23T01:37:57.592041+00:00",
+  "updated_at": "2026-12-23T08:32:10.455159+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-40f37ec0e3be6761",
-      "title": "قابل توجه بازنشستگان و مستمری بگیران محترم تأمین اجتماعی",
-      "summary": "🟠 قابل توجه بازنشستگان و مستمری بگیران محترم تأمین اجتماعی؛ 🔶 با توجه به اجرای قرارداد جدید بیمه تکمیلی درمان بازنشستگان و مستمری بگیران از ابتدای آذر ۱۴۰۵ حق بیمه مربوط به افرادی که در قرارداد بیمه تکمیلی ثبت نام کرده اند، در طرح پایه بابت هر نفر، ۶۱۵ هزار تومان و در خصوص طرح دو (طلایی) مبلغ ۲ میلیون و ۶۶۵ هزار تومان توسط بانک رفاه از واریزی ها کسر می شود. ",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-20T09:32:13+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4054",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-23T01:37:33.245459+00:00"
-    },
     {
       "id": "auto-b9ce1a27cfd837ae",
       "title": "توضیحاتی درباره کسورات حقوق بازنشستگان و مستمری بگیران تأمین اجتماعی",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-23T01:37:33.245917+00:00"
+      "checked_at": "2026-12-23T08:31:45.735020+00:00"
     },
     {
       "id": "auto-9c9d5ec422584996",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-23T01:37:33.246012+00:00"
+      "checked_at": "2026-12-23T08:31:45.735194+00:00"
     },
     {
       "id": "auto-93885d794e618b4b",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-23T01:37:33.246348+00:00"
+      "checked_at": "2026-12-23T08:31:45.735701+00:00"
     },
     {
       "id": "auto-a11c804b0b3ec268",
@@ -80,7 +64,39 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-23T01:37:33.246573+00:00"
+      "checked_at": "2026-12-23T08:31:45.736076+00:00"
+    },
+    {
+      "id": "auto-c3ab525ffabc5848",
+      "title": "توضیحاتی در خصوص پرداخت مستمری آذر ماه و نحوه کسر سهم بیمه شده در بیمه تکمیلی درمان",
+      "summary": "توضیحاتی در خصوص پرداخت مستمری آذر ماه و نحوه کسر سهم بیمه شده در بیمه تکمیلی درمان 🔶 پرداخت حقوق ۵ میلیون و ۳۰۰ هزار بازنشسته و مستمری بگیر تأمین اجتماعی که از عصر روز شنبه بیست وهشتم آذر آغاز شده بود، به پایان رسید. روابط عمومی سازمان تأمین اجتماعی ضمن تبریک ولادت حضرت علی(ع) و گرامیداشت روز پدر، توضیحاتی را در خصوص پرداخت مستمری آذر ماه و نحوه کسر سهم بیم",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-22T20:08:35+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4072",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-23T08:31:45.737160+00:00"
+    },
+    {
+      "id": "auto-5f82b52db141ddfa",
+      "title": "بیمه شدگان و بازنشستگان گرامی، برای بهره مندی از خدمات غیرحضوری سریع تر و مطلوب تر، اطلاعات حساب بانکی، شماره تلفن همراه و پرونده سلامت",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 بیمه شدگان و بازنشستگان گرامی، برای بهره مندی از خدمات غیرحضوری سریع تر و مطلوب تر، اطلاعات حساب بانکی، شماره تلفن همراه و پرونده سلامت الکترونیک خود را در سامانه خدمات غیرحضوری سازمان به نشانی es.tamin.ir ثبت و در صورت نیاز به روزرسانی کنند. ثبت اطلاعات صحیح و به روز، زمینه ساز ارائه خدمات دقیق تر و تسهیل امور ذینفعان است. 🕋 ولاد",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-23T04:32:02+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4073",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-23T08:31:45.737337+00:00"
     }
   ],
   "source_errors": [
