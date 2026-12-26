@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-26T08:24:07.743298+00:00",
+  "updated_at": "2026-12-26T15:09:35.621235+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-a11c804b0b3ec268",
-      "title": "فراخوان مشارکت الکترونیکی درباره پیش نویس بخشنامه با موضوع صلاحیت سازمان تأمین اجتماعی در رسیدگی به تقاضای اصلاح عنوان شغلی مندرج در لیست",
-      "summary": "🔷 فراخوان مشارکت الکترونیکی درباره پیش نویس بخشنامه با موضوع صلاحیت سازمان تأمین اجتماعی در رسیدگی به تقاضای اصلاح عنوان شغلی مندرج در لیست های حق بیمه و چگونگی وصول مابه التفاوت حق بیمه ناشی از اصلاح عنوان شغلی 🔶 پیش نویس بخشنامه نحوه اجرای دادنامه های شماره ۷۵۷۶ مورخ ۲۲ اردیبهشت ۱۴۰۵ و شماره ۲۲۸۱ مورخ ۲۸ مهر ۱۴۰۵ هیأت عمومی دیوان عدالت اداری با موضوع «صلاح",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-21T16:19:40+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4066",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-26T08:23:24.828642+00:00"
-    },
     {
       "id": "auto-c3ab525ffabc5848",
       "title": "توضیحاتی در خصوص پرداخت مستمری آذر ماه و نحوه کسر سهم بیمه شده در بیمه تکمیلی درمان",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-26T08:23:24.829460+00:00"
+      "checked_at": "2026-12-26T15:09:11.654999+00:00"
     },
     {
       "id": "auto-5f82b52db141ddfa",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-26T08:23:24.829578+00:00"
+      "checked_at": "2026-12-26T15:09:11.655200+00:00"
     },
     {
       "id": "auto-46272cc4b8f8dd15",
@@ -64,7 +48,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-26T08:23:24.829753+00:00"
+      "checked_at": "2026-12-26T15:09:11.655485+00:00"
     },
     {
       "id": "auto-44900a85434a6807",
@@ -80,7 +64,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-26T08:23:24.830010+00:00"
+      "checked_at": "2026-12-26T15:09:11.655878+00:00"
+    },
+    {
+      "id": "auto-fda688995c909a47",
+      "title": "آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر",
+      "summary": "🔷 آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر 🔶 معاون توسعه مدیریت و منابع انسانی سازمان تأمین اجتماعی از آغاز ثبت نام آزمون استخدامی سراسری این سازمان از روز چهارشنبه، ۲۵ آذرماه سال ۱۴۰۵ خبر داد. سازمان تأمین اجتماعی جذب نیروی انسانی مورد نیاز خود در مراکز درمانی سراسر کشور را از طریق آزمون کتبی، مصاحبه و گزینش جذب برنامه ریزی کرده است. ",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-26T06:09:23+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4086",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-26T15:09:11.656366+00:00"
     }
   ],
   "source_errors": [
