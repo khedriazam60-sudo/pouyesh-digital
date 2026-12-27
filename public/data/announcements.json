@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-27T09:57:39.546396+00:00",
+  "updated_at": "2026-12-27T16:53:52.903694+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-44900a85434a6807",
-      "title": "ثبت نام غیرحضوری بیمه تکمیلی بازنشستگان تأمین اجتماعی بازنشستگان و مستمری بگیران تأمین اجتماعی می توانند بدون مراجعه حضوری، از طریق سامانه",
-      "summary": "📹 ثبت نام غیرحضوری بیمه تکمیلی بازنشستگان تأمین اجتماعی بازنشستگان و مستمری بگیران تأمین اجتماعی می توانند بدون مراجعه حضوری، از طریق سامانه خدمات غیرحضوری سازمان به نشانی es.tamin.ir برای ثبت نام بیمه تکمیلی اقدام کنند. برای این منظور، پس از ورود به سامانه، از مسیر زیر اقدام کنید: مستمری بگیران ← خدمات تکمیلی مستمری بگیران ← بیمه تکمیلی و عمر مستمری بگیران ",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-23T10:51:49+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4077",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-27T09:57:14.591789+00:00"
-    },
     {
       "id": "auto-fda688995c909a47",
       "title": "آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-27T09:57:14.592275+00:00"
+      "checked_at": "2026-12-27T16:53:28.550658+00:00"
     }
   ],
   "source_errors": [
