@@ -1,23 +1,7 @@
 {
-  "updated_at": "2026-12-28T09:32:38.411424+00:00",
+  "updated_at": "2026-12-28T20:41:11.518713+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
-    {
-      "id": "auto-fda688995c909a47",
-      "title": "آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر",
-      "summary": "🔷 آغاز فرآیند آزمون استخدام پیمانی سازمان تأمین اجتماعی از ۲۵ آذر 🔶 معاون توسعه مدیریت و منابع انسانی سازمان تأمین اجتماعی از آغاز ثبت نام آزمون استخدامی سراسری این سازمان از روز چهارشنبه، ۲۵ آذرماه سال ۱۴۰۵ خبر داد. سازمان تأمین اجتماعی جذب نیروی انسانی مورد نیاز خود در مراکز درمانی سراسر کشور را از طریق آزمون کتبی، مصاحبه و گزینش جذب برنامه ریزی کرده است. ",
-      "category": "تأمین اجتماعی",
-      "status": "ثبت‌نام فعال",
-      "published_at": "2026-12-26T06:09:23+00:00",
-      "deadline_at": null,
-      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
-      "source_url": "https://t.me/s/tamin_media",
-      "registration_url": "https://t.me/tamin_media/4086",
-      "source_type": "official_telegram_auto_published",
-      "review_required": false,
-      "is_active": true,
-      "checked_at": "2026-12-28T09:32:04.373075+00:00"
-    },
     {
       "id": "auto-03cd86dda26a08fa",
       "title": "اطلاعیه سازمان تأمین اجتماعی در خصوص زمان اجرای طرح بخشودگی جرایم بیمه ای",
@@ -32,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-28T09:32:04.373400+00:00"
+      "checked_at": "2026-12-28T20:40:46.569038+00:00"
     },
     {
       "id": "auto-ea9ee05732f2dfe4",
@@ -48,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-28T09:32:04.373491+00:00"
+      "checked_at": "2026-12-28T20:40:46.569173+00:00"
     }
   ],
   "source_errors": [
