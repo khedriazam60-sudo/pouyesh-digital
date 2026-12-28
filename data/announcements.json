@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T01:31:44.021908+00:00",
+  "updated_at": "2026-12-28T09:32:38.411424+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,39 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-28T01:31:19.480930+00:00"
+      "checked_at": "2026-12-28T09:32:04.373075+00:00"
+    },
+    {
+      "id": "auto-03cd86dda26a08fa",
+      "title": "اطلاعیه سازمان تأمین اجتماعی در خصوص زمان اجرای طرح بخشودگی جرایم بیمه ای",
+      "summary": "🔷 اطلاعیه سازمان تأمین اجتماعی در خصوص زمان اجرای طرح بخشودگی جرایم بیمه ای 🔶 پیرو انتشار خبر پیشنهاد و طرح بخشودگی جرائم بیمه ای کارفرمایان و مراجعات و سوالات کارفرمایان محترم، به اطلاع می رساند: با توجه به اینکه اجرای طرح بخشودگی جرایم بیمه ای منوط به تصویب و ابلاغ مصوبه سران محترم قوا و متعاقب آن، صدور بخشنامه اجرایی مربوطه است، اقدامات و پیگیری های قانون",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-27T15:08:38+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4099",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-28T09:32:04.373400+00:00"
+    },
+    {
+      "id": "auto-ea9ee05732f2dfe4",
+      "title": "بازنشستگان و مستمری بگیران می توانند از طریق سامانه خدمات غیرحضوری تأمین اجتماعی به نشانی es.tamin",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 بازنشستگان و مستمری بگیران می توانند از طریق سامانه خدمات غیرحضوری تأمین اجتماعی به نشانی es.tamin.ir و مسیر «مستمری بگیران / خدمات تکمیلی مستمری بگیران / بیمه تکمیلی و عمر مستمری بگیران» نسبت به ثبت نام بیمه تکمیلی اقدام کنند. 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-28T03:56:25+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4100",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-28T09:32:04.373491+00:00"
     }
   ],
   "source_errors": [
