@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T01:29:17.875925+00:00",
+  "updated_at": "2026-12-30T08:30:36.107357+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,39 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2026-12-30T01:28:52.882188+00:00"
+      "checked_at": "2026-12-30T08:30:11.244770+00:00"
+    },
+    {
+      "id": "auto-d31b7c4b6648e4c9",
+      "title": "در جریان سفر سرپرست سازمان تأمین اجتماعی به استان یزد مطرح شد: استفاده از روش های تأمین مالی نوین برای پروژه های درمانی یزد",
+      "summary": "🔷 در جریان سفر سرپرست سازمان تأمین اجتماعی به استان یزد مطرح شد: استفاده از روش های تأمین مالی نوین برای پروژه های درمانی یزد 🔶 سرپرست سازمان تأمین اجتماعی سه شنبه شب در نشست با استاندار یزد و اعضای مجمع نمایندگان این استان، از مصوبه مولدسازی حدود ۹۰۰ قطعه زمین و ملک این سازمان به ارزش نزدیک به ۱۲۰ همت توسط هیأت امنای سازمان خبر داد و گفت: منابع حاصل از این ",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-29T19:27:13+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4121",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-30T08:30:11.245248+00:00"
+    },
+    {
+      "id": "auto-752230182214f2aa",
+      "title": "برخی از بیمه شدگان به صورت همزمان برای دو یا چند کارفرما کار می کنند، در چنین شرایطی هر کارفرما باید متناسب با کار و مزد فرد، حق بیمه وی را",
+      "summary": "🗓️ امروز با تأمین اجتماعی 🔷 برخی از بیمه شدگان به صورت همزمان برای دو یا چند کارفرما کار می کنند، در چنین شرایطی هر کارفرما باید متناسب با کار و مزد فرد، حق بیمه وی را به صورت جداگانه به سازمان پرداخت کند. 🟩 روز بصیرت و میثاق امت با ولایت 🔹 کانال رسمی تأمین اجتماعی: @Tamin_Media",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2026-12-30T03:53:18+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4122",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2026-12-30T08:30:11.245371+00:00"
     }
   ],
   "source_errors": [
