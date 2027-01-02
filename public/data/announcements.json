@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T22:08:32.652956+00:00",
+  "updated_at": "2027-01-02T02:51:56.790639+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,23 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2027-01-01T22:08:08.228221+00:00"
+      "checked_at": "2027-01-02T02:51:22.250807+00:00"
+    },
+    {
+      "id": "auto-ff77410dffb6cfc3",
+      "title": "به اطلاع می رساند با توجه به غیرفعال بودن موتورهای جستجو، سامانه های پر مراجعه سازمان با آدرس مستقیم در دسترس کاربران است",
+      "summary": "🔴 به اطلاع می رساند با توجه به غیرفعال بودن موتورهای جستجو، سامانه های پر مراجعه سازمان با آدرس مستقیم در دسترس کاربران است. 🔷 پرتال اطلاع رسانی tamin.ir سامانه خدمات غیرحضوری es.tamin.ir پرتال درمان darman.tamin.ir نوبت دهی مراکز درمانی nobat.tamin.ir نسخه نویسی الکترونیک ep.tamin.ir مرکز ارتباطات و نظارت مردمی 1420.tamin.ir 🔹 کانال رسمی تأمین اجتماعی: @Tam",
+      "category": "تأمین اجتماعی",
+      "status": "ثبت‌نام فعال",
+      "published_at": "2027-01-02T01:03:19+00:00",
+      "deadline_at": null,
+      "source_name": "کانال رسمی سازمان تأمین اجتماعی",
+      "source_url": "https://t.me/s/tamin_media",
+      "registration_url": "https://t.me/tamin_media/4151",
+      "source_type": "official_telegram_auto_published",
+      "review_required": false,
+      "is_active": true,
+      "checked_at": "2027-01-02T02:51:22.251409+00:00"
     }
   ],
   "source_errors": [
@@ -30,11 +46,11 @@
     },
     {
       "source": "درگاه ملی مجوزها",
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "سازمان امور مالیاتی کشور",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "سازمان تأمین اجتماعی",
@@ -42,11 +58,11 @@
     },
     {
       "source": "سامانه تدارکات الکترونیکی دولت",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "وزارت آموزش و پرورش",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     }
   ]
 }
