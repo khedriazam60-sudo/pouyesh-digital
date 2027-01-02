@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:51:56.790639+00:00",
+  "updated_at": "2027-01-02T10:02:04.506312+00:00",
   "method": "publisher-rss-and-trusted-official-active-registration-and-shiraz-setad-procurement",
   "items": [
     {
@@ -16,7 +16,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2027-01-02T02:51:22.250807+00:00"
+      "checked_at": "2027-01-02T10:01:29.932379+00:00"
     },
     {
       "id": "auto-ff77410dffb6cfc3",
@@ -32,7 +32,7 @@
       "source_type": "official_telegram_auto_published",
       "review_required": false,
       "is_active": true,
-      "checked_at": "2027-01-02T02:51:22.251409+00:00"
+      "checked_at": "2027-01-02T10:01:29.932953+00:00"
     }
   ],
   "source_errors": [
@@ -46,7 +46,7 @@
     },
     {
       "source": "درگاه ملی مجوزها",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "سازمان امور مالیاتی کشور",
